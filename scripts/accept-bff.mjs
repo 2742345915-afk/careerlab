@@ -9,6 +9,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {randomUUID} from 'node:crypto';
 import {consumeSSE} from '../packages/stream-client/src/index.ts';
 import {acceptanceEnvironment,safeDiagnostic} from './acceptance-env.mjs';
+import {structuredFixture} from './provider-fixture.mjs';
 
 // Real Go+BFF HTTP, with an explicit local provider test double. This verifies
 // contracts/persistence, not the quality or availability of a real model.
@@ -38,7 +39,11 @@ const modelServer=createHTTPServer(async(req,res)=>{
     decision={question:firstQuestion?'测试替身问题：如何保存稳定轮次？':'测试替身追问：事务失败后如何恢复？',kind:firstQuestion?'MAIN':'FOLLOW_UP',stage:'FOUNDATION',evidenceIds:firstQuestion?[]:allowed.filter(id=>id!=='(none)').slice(0,1)};
   }else{
     const context=JSON.parse(contextText);
-    if(role==='careerlab_resume_analysis')decision={claims:[{quote:context.resume.text,anchor:'段落1',project:'持久化练习',skills:['事务'],responsibility:'负责稳定轮次保存',outcomeQuote:null,followUpDirections:['事务提交失败如何恢复'],uncertainty:'明确的本地契约测试替身，非真实模型结论'}]};
+    if(role==='careerlab_input_intent'){
+      assert.deepEqual(Object.keys(context),['text']);
+      decision={intent:'FINISH',confidence:context.text==='I am done with this interview now.'?0.99:0.4};
+    }
+    else if(role==='careerlab_resume_analysis')decision={claims:[{quote:context.resume.text,anchor:'段落1',project:'持久化练习',skills:['事务'],responsibility:'负责稳定轮次保存',outcomeQuote:null,followUpDirections:['事务提交失败如何恢复'],uncertainty:'明确的本地契约测试替身，非真实模型结论'}]};
     else if(role==='careerlab_job_requirements')decision={requirements:[{text:'核对JD明确技能',quote:context.jd,category:'SKILL'}]};
     else if(role==='careerlab_interview_plan')decision={targets:context.interview.plan.slots.map(slot=>({slotId:slot.id,stage:slot.stage,target:`本地测试替身覆盖目标：${slot.target}`,evidenceIds:context.allowedEvidenceIds.slice(0,1)}))};
     else if(role==='careerlab_question_clarification'){
@@ -55,16 +60,15 @@ const modelServer=createHTTPServer(async(req,res)=>{
     else throw new Error(`unexpected structured operation ${role}`);
   }
   if(res.destroyed)return;
-  const message=useTools?{role:'assistant',content:null,tool_calls:[{id:`call-${modelCalls}`,type:'function',function:{name:role,arguments:JSON.stringify(decision)}}]}:{role:'assistant',content:JSON.stringify(decision)};
-  res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({id:`test-${modelCalls}`,object:'chat.completion',created:1,model:'local-contract-fixture',choices:[{index:0,finish_reason:useTools?'tool_calls':'stop',message}],usage:{prompt_tokens:10,completion_tokens:10,total_tokens:20}}));
+  structuredFixture(res,body,role,decision);
   } catch(error) { res.writeHead(500,{'content-type':'application/json'}).end(JSON.stringify({error:{message:error.message}})); }
 });
 async function port(){const s=createServer();s.listen(0,'127.0.0.1');await once(s,'listening');const p=s.address().port;await new Promise(done=>s.close(done));return p}
-async function launch(command,cmdArgs,env,ready){const child=spawn(command,cmdArgs,{cwd:root,env:{...process.env,...env},stdio:['ignore','pipe','pipe'],windowsHide:true});children.push(child);let logs='',spawnError;for(const stream of [child.stdout,child.stderr]){stream.setEncoding('utf8');stream.on('data',text=>{logs=(logs+text).slice(-16000)})}child.on('error',e=>{spawnError=e});for(let n=0;n<600;n++){if(spawnError)throw new Error(safeDiagnostic(spawnError));if(child.exitCode!==null||child.signalCode!==null)throw new Error(safeDiagnostic(logs||'process exited'));try{const r=await fetch(ready,{signal:AbortSignal.timeout(500)});if(r.ok)return child}catch{}await delay(50)}throw new Error(safeDiagnostic(`server readiness failed: ${logs}`))}
+async function launch(command,cmdArgs,env,ready){const child=spawn(command,cmdArgs,{cwd:root,env:{...process.env,...env},stdio:['ignore','pipe','pipe'],windowsHide:true});children.push(child);let logs='',spawnError;child.acceptanceLogs=()=>logs;for(const stream of [child.stdout,child.stderr]){stream.setEncoding('utf8');stream.on('data',text=>{logs=(logs+text).slice(-16000)})}child.on('error',e=>{spawnError=e});for(let n=0;n<600;n++){if(spawnError)throw new Error(safeDiagnostic(spawnError));if(child.exitCode!==null||child.signalCode!==null)throw new Error(safeDiagnostic(logs||'process exited'));try{const r=await fetch(ready,{signal:AbortSignal.timeout(500)});if(r.ok)return child}catch{}await delay(50)}throw new Error(safeDiagnostic(`server readiness failed: ${logs}`))}
 async function stop(child){if(!child||child.exitCode!==null||child.signalCode!==null)return;const ended=once(child,'close');child.kill('SIGTERM');await Promise.race([ended,delay(3000)]);if(child.exitCode===null&&child.signalCode===null){child.kill('SIGKILL');await ended}}
 async function request(method,path,body,status=200,extra={}){const r=await fetch(`${base}/api/v1${path}`,{method,headers:{'content-type':'application/json',Origin:origin,...(cookie?{cookie}:{}),...extra},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(10000)});const text=await r.text();assert.equal(r.status,status,`${method} ${path}: ${text}`);return {body:JSON.parse(text),response:r}}
 async function generation(id,body){const r=await fetch(`${base}/api/v1/interviews/${id}/generate`,{method:'POST',headers:{'content-type':'application/json',Origin:origin,cookie},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});assert.equal(r.status,200,await(r.ok?Promise.resolve(''):r.text()));assert.match(r.headers.get('content-type'),/text\/event-stream/);const events=[];await consumeSSE(r.body,event=>events.push(event));return events}
-async function startBFF(goUrl,modelUrl){const p=await port();base=`http://127.0.0.1:${p}`;bff=await launch(process.execPath,['apps/bff/dist/server.js'],{BFF_PORT:String(p),GO_API_URL:goUrl,SERVICE_TOKEN:serviceToken,ALLOWED_ORIGINS:origin,MODEL_API_KEY:modelUrl?'contract-test-only':'',MODEL_BASE_URL:modelUrl||'',MODEL_NAME:modelUrl?'local-contract-fixture':''},`${base}/health`)}
+async function startBFF(goUrl,modelUrl){const p=await port();base=`http://127.0.0.1:${p}`;bff=await launch(process.execPath,['apps/bff/dist/server.js'],{BFF_PORT:String(p),GO_API_URL:goUrl,SERVICE_TOKEN:serviceToken,ALLOWED_ORIGINS:origin,ENFORCE_SHARED_MODEL_QUOTA:'true',MODEL_API_KEY:modelUrl?'contract-test-only':'',MODEL_BASE_URL:modelUrl||'',MODEL_NAME:modelUrl?'local-contract-fixture':''},`${base}/health`)}
 let failure;
 try{
  const goPort=await port();const goUrl=`http://127.0.0.1:${goPort}`;
@@ -103,11 +107,35 @@ try{
  interview=(await request('POST',`/interviews/${interview.id}/plan/confirm`,{expectedVersion:interview.version,planHash:interview.plan.hash})).body;
  checks.push({name:'Explicit Resume and Plan Agent provider fixtures persist source-bound proposals, replay without another call and require user confirmation',status:'passed'});
  const firstBody={requestId:'fixture-first-question',expectedVersion:interview.version};
- const generated=await generation(interview.id,firstBody);assert.deepEqual(generated.map(e=>e.event),['meta','stage','question','done']);assert.equal(generated.at(-1).persisted,true);
+ const generated=await generation(interview.id,firstBody);assert.deepEqual(generated.filter(e=>e.event!=='delta').map(e=>e.event),['meta','stage','question','done']);assert.equal(generated.at(-1).persisted,true);
+ assert.ok(generated.some(e=>e.event==='delta'&&e.tentative===true));
+ assert.equal(generated.filter(e=>e.event==='delta').map(e=>e.text).join(''),generated.find(e=>e.event==='question').question.text);
  interview=(await request('GET',`/interviews/${interview.id}`)).body;assert.equal(interview.questions.length,1);assert.equal(interview.questions[0].text,'测试替身问题：如何保存稳定轮次？');assert.equal(questionCalls,1);
+ const privateOriginal=Buffer.from('original file fixture; corrected resume text stays separate','utf8'),filePath=`/resumes/${resume.id}/file`;
+ const uploadInput={requestId:'fixture-original-upload',filename:'original.txt',base64:privateOriginal.toString('base64')};
+ const uploaded=(await request('POST',filePath,uploadInput,201)).body;
+ assert.equal(uploaded.file.bytes,privateOriginal.length);assert.equal(uploaded.replayed,false);
+ assert.equal((await request('POST',filePath,uploadInput)).body.replayed,true);
+ assert.equal((await request('GET',filePath)).body.sha256,uploaded.file.sha256);
+ const download=await fetch(base+'/api/v1'+filePath+'/content',{headers:{cookie,Origin:origin}});
+ assert.equal(download.status,200);assert.match(download.headers.get('content-disposition'),/^attachment/);assert.equal(download.headers.get('cache-control'),'no-store');assert.equal(download.headers.get('x-content-type-options'),'nosniff');assert.match(download.headers.get('content-security-policy'),/sandbox/);
+ assert.deepEqual(Buffer.from(await download.arrayBuffer()),privateOriginal);
+ await request('DELETE',filePath);await request('GET',filePath,undefined,404);await request('POST',filePath,uploadInput,409);
+ assert.equal((await request('GET',`/resumes/${resume.id}`)).body.text,resume.text);
+ checks.push({name:'Private MySQL original attachment crosses BFF with idempotent upload, owner metadata and safe download headers; deletion tombstone blocks resurrection and preserves corrected text',status:'passed'});
  const questionTotal=modelCalls;await request('POST',`/interviews/${interview.id}/generate`,firstBody,409);assert.equal(modelCalls,questionTotal);
+ const beforeIntent=structuredClone(interview),intentPath=`/interviews/${interview.id}/intent`;
+ const ruled=(await request('POST',intentPath,{requestId:'intent-rule-repeat',expectedVersion:interview.version,text:'再说一次问题'})).body;
+ assert.equal(ruled.intent,'REPEAT');assert.equal(ruled.source,'RULE');assert.equal(ruled.requiresConfirmation,true);assert.equal(ruled.persisted,false);assert.equal(modelCalls,questionTotal);
+ await request('POST',intentPath,{requestId:'intent-rule-hint',expectedVersion:interview.version,text:'给我提示'},403);assert.equal(modelCalls,questionTotal);
+ const explicit=(await request('POST',intentPath,{requestId:'intent-explicit-answer',expectedVersion:interview.version,text:'结束面试',explicitIntent:'ANSWER'})).body;assert.equal(explicit.intent,'ANSWER');assert.equal(explicit.source,'EXPLICIT');assert.equal(modelCalls,questionTotal);
+ const uncertain=(await request('POST',intentPath,{requestId:'intent-model-ambiguous',expectedVersion:interview.version,text:'这段先保留，等会再考虑结束。'})).body;assert.equal(uncertain.intent,'AMBIGUOUS');assert.equal(uncertain.requiresConfirmation,true);
+ const finishIntent=(await request('POST',intentPath,{requestId:'intent-model-finish',expectedVersion:interview.version,text:'I am done with this interview now.'})).body;assert.equal(finishIntent.intent,'FINISH');assert.equal(finishIntent.requiresConfirmation,true);
+ await request('POST',intentPath,{requestId:'intent-stale-version',expectedVersion:interview.version-1,text:'再说一次问题'},409);
+ assert.deepEqual((await request('GET',`/interviews/${interview.id}`)).body,beforeIntent);
+ checks.push({name:'Input classification uses explicit/rule priority, minimal provider text, formal restrictions and version checks; uncertain and FINISH suggestions require confirmation and never mutate interview',status:'passed'});
  const beforeClarification=structuredClone(interview);
- await request('POST',`/interviews/${interview.id}/assistance`,{requestId:'fixture-formal-hint-denied',kind:'HINT'},403);assert.equal(modelCalls,questionTotal);
+ const beforeForbiddenAssistance=modelCalls;await request('POST',`/interviews/${interview.id}/assistance`,{requestId:'fixture-formal-hint-denied',kind:'HINT'},403);assert.equal(modelCalls,beforeForbiddenAssistance);
  const clarificationBody={requestId:'fixture-formal-clarification',kind:'CLARIFY'};
  const clarified=(await request('POST',`/interviews/${interview.id}/assistance`,clarificationBody)).body;
  assert.equal(clarified.persisted,true);assert.equal(clarified.assistance.kind,'CLARIFY');assert.equal(clarified.assistance.promptVersion,'question-clarification-v1');assert.equal(clarified.interview.assisted,false);
@@ -121,7 +149,8 @@ try{
  assert.equal(answered.interview.turns.length,1);
  const followUp=await generation(interview.id,{requestId:'fixture-saved-answer',expectedVersion:answered.interview.version,runId:answered.run.id});assert.equal(followUp.at(-1).persisted,true,JSON.stringify(followUp));
  interview=(await request('GET',`/interviews/${interview.id}`)).body;assert.equal(interview.questions.length,2);assert.equal(interview.questions[1].kind,'FOLLOW_UP');
- checks.push({name:'Explicit provider fixture → LangGraph structured output → Go commit → SSE done; replay avoids duplicate model call',status:'passed'});
+ assert.ok(followUp.some(e=>e.event==='citation'&&e.persisted===true));
+ checks.push({name:'Explicit upstream SSE provider fixture → tentative question deltas → LangGraph validation → Go commit → persisted citation/done; replay avoids duplicate model call',status:'passed'});
  const cancelId='fixture-cancel-request';const turn=(await request('POST',`/interviews/${interview.id}/turns`,{requestId:cancelId,expectedVersion:interview.version,intent:'ANSWER',text:'失败后读取稳定记录。'})).body;
  pendingModel=true;const entered=new Promise(done=>{waitingForModel=done});const pending=generation(interview.id,{requestId:cancelId,expectedVersion:turn.interview.version,runId:turn.run.id});
  await Promise.race([entered,delay(5000).then(()=>{throw new Error('provider fixture not reached')})]);
@@ -152,7 +181,7 @@ try{
  assert.equal(hintReplay.replayed,true);assert.equal(modelCalls,hintCalls);assert.deepEqual(hintReplay.assistance,hinted.assistance);assert.deepEqual(hintReplay.interview.questions,trainingBefore.questions);
  for(const kind of ['REFERENCE','CLARIFY']){await request('POST',`/interviews/${training.id}/assistance`,{...hintBody,kind},409);assert.equal(modelCalls,hintCalls)}
  checks.push({name:'Training HINT persists assistance provenance through real Go+BFF/provider fixture without answering/advancing; exact replay and changed-kind conflicts avoid another provider call',status:'passed'});
-}catch(error){failure=error}finally{releaseModel?.();for(const child of children.reverse())await stop(child);if(modelServer.listening){modelServer.closeAllConnections();await new Promise(done=>modelServer.close(done))}}
+}catch(error){failure=error}finally{releaseModel?.();for(const child of children.reverse())await stop(child);if(modelServer.listening){modelServer.closeAllConnections();await new Promise(done=>modelServer.close(done))}if(failure)await writeFile(resolve(testDir,'process-diagnostics.txt'),safeDiagnostic(children.map(c=>c.acceptanceLogs?.()??'').join('\n')));}
 const result={status:failure?'failed':'passed',completedAt:new Date().toISOString(),storage:'mysql',redis:true,scope:'Real local Go+BFF HTTP with real MySQL and isolated Redis test database; unconfigured-model failure and seven explicit local Agent provider roles, including formal clarification and training assistance. No external model, no Judge, no browser.',checks,modelFixtureCalls:modelCalls,fixtureRoles:modelRoles,processStopped:children.every(c=>c.exitCode!==null||c.signalCode!==null),...(failure?{error:safeDiagnostic(failure.stack??failure)}:{})};
 if(args.get('--output'))await writeFile(resolve(args.get('--output')),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
 if(failure)throw new Error(safeDiagnostic(failure.stack??failure));

@@ -14,14 +14,16 @@ type PlanTarget struct {
 	EvidenceIDs []string `json:"evidenceIds"`
 }
 type PlanProposal struct {
-	RequestID       string       `json:"requestId"`
-	ExpectedVersion int          `json:"expectedVersion"`
-	InputPlanHash   string       `json:"inputPlanHash"`
-	Model           string       `json:"model"`
-	PromptVersion   string       `json:"promptVersion"`
-	ParameterHash   string       `json:"parameterHash"`
-	Targets         []PlanTarget `json:"targets"`
-	CreatedAt       time.Time    `json:"createdAt"`
+	RetrievalPackage  *EvidencePackage `json:"retrievalPackage,omitempty"`
+	SourceUnavailable bool             `json:"sourceUnavailable,omitempty"`
+	RequestID         string           `json:"requestId"`
+	ExpectedVersion   int              `json:"expectedVersion"`
+	InputPlanHash     string           `json:"inputPlanHash"`
+	Model             string           `json:"model"`
+	PromptVersion     string           `json:"promptVersion"`
+	ParameterHash     string           `json:"parameterHash"`
+	Targets           []PlanTarget     `json:"targets"`
+	CreatedAt         time.Time        `json:"createdAt"`
 }
 
 func planContext(d *Data, i *Interview) map[string]any {
@@ -49,8 +51,9 @@ func planContext(d *Data, i *Interview) map[string]any {
 	return out
 }
 func (s *Server) planAgentRoutes() {
+	s.retrievalValidationRoutes()
 	s.assistanceRoutes()
-	s.route("GET /api/v1/internal/interviews/{id}/plan-context", false, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+	s.route("GET /api/v1/internal/interviews/{id}/plan-context", true, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
 		i, err := ownedInterview(d, u.ID, r.PathValue("id"))
 		if err != nil {
 			return nil, err
@@ -61,7 +64,11 @@ func (s *Server) planAgentRoutes() {
 		if i.Status != "DRAFT" || i.Plan.ConfirmedAt != nil {
 			return nil, fail(409, "PLAN_FROZEN", "计划已确认或面试已开始")
 		}
-		return planContext(d, i), nil
+		out := planContext(d, i)
+		if err := contextEvidence(r.Context(), d, i, "PLAN", out); err != nil {
+			return nil, err
+		}
+		return out, nil
 	})
 	s.route("POST /api/v1/internal/interviews/{id}/plan", true, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
 		i, err := ownedInterview(d, u.ID, r.PathValue("id"))
@@ -93,7 +100,10 @@ func (s *Server) planAgentRoutes() {
 		if len(b.Targets) != len(i.Plan.Slots) || strings.TrimSpace(b.Model) == "" || len(b.Model) > 160 || strings.TrimSpace(b.PromptVersion) == "" || len(b.PromptVersion) > 160 || len(b.ParameterHash) != 64 {
 			return nil, fail(400, "INVALID_PLAN", "规划需绑定模型版本、参数哈希和全部固定槽位")
 		}
-		allow := map[string]bool{}
+		p, allow, err := validateContextEvidence(r.Context(), d, i, "PLAN")
+		if err != nil {
+			return nil, err
+		}
 		for _, v := range planContext(d, i)["allowedEvidenceIds"].([]string) {
 			allow[v] = true
 		}
@@ -111,6 +121,8 @@ func (s *Server) planAgentRoutes() {
 		for n, t := range b.Targets {
 			i.Plan.Slots[n].Target = t.Target
 		}
+		b.RetrievalPackage = p
+		b.SourceUnavailable = false
 		b.CreatedAt = time.Now().UTC()
 		i.PlanProposal = &b
 		i.Plan.Hash = planmodule.Rehash(i.Plan)
@@ -130,6 +142,9 @@ func (s *Server) planAgentRoutes() {
 			return nil, err
 		}
 		if err = expected(i, b.ExpectedVersion); err != nil {
+			return nil, err
+		}
+		if err = ensureSources(d, i); err != nil {
 			return nil, err
 		}
 		if i.Status != "DRAFT" || b.PlanHash != i.Plan.Hash {

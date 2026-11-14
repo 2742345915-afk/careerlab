@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-14T04:19:06.986Z",
+  "checkedAt": "2026-11-14T04:42:57.048Z",
   "ownerLoginStatus": 200,
   "sessionIdentityStatus": 200,
   "consoleCapabilitiesStatus": 200,
@@ -16,7 +16,7 @@
       "source.write"
     ]
   },
-  "logoutStatus": 200,
+  "bootstrapAdminCleared": true,
   "health": {
     "databaseAvailable": true,
     "judgeConfigured": false,
@@ -27,5 +27,32 @@
     "storage": "mysql",
     "version": "0.2.0"
   },
-  "scope": "Real configured business MySQL/Redis with RabbitMQ enabled; HTTP checks only; no browser/model/Judge execution"
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/api/v1/health",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:3000/health",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3001/",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3002/remoteEntry.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3003/remoteEntry.js",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3004/",
+      "status": 200
+    }
+  ],
+  "scope": "Real configured business MySQL/Redis with RabbitMQ enabled after final source restart; HTTP only, no browser/model/Judge execution",
+  "logoutStatus": 200
 }

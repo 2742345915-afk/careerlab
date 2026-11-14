@@ -13,23 +13,25 @@ type Rating struct {
 	Rationale   string   `json:"rationale"`
 }
 type GroupEvaluation struct {
-	GroupID             string            `json:"groupId"`
-	Dimensions          map[string]Rating `json:"dimensions"`
-	Reference           string            `json:"reference"`
-	ReferenceKind       string            `json:"referenceKind"`
-	ReferenceConditions string            `json:"referenceConditions"`
-	Alternatives        []string          `json:"alternatives"`
-	Gaps                []string          `json:"gaps"`
-	Suggestions         []string          `json:"suggestions"`
+	ReferenceEvidenceIDs []string          `json:"referenceEvidenceIds,omitempty"`
+	GroupID              string            `json:"groupId"`
+	Dimensions           map[string]Rating `json:"dimensions"`
+	Reference            string            `json:"reference"`
+	ReferenceKind        string            `json:"referenceKind"`
+	ReferenceConditions  string            `json:"referenceConditions"`
+	Alternatives         []string          `json:"alternatives"`
+	Gaps                 []string          `json:"gaps"`
+	Suggestions          []string          `json:"suggestions"`
 }
 type CodingEvaluation struct {
-	SubmissionID string            `json:"submissionId"`
-	AttemptID    string            `json:"attemptId"`
-	Dimensions   map[string]Rating `json:"dimensions"`
-	Reference    string            `json:"reference"`
-	Alternatives []string          `json:"alternatives"`
-	Gaps         []string          `json:"gaps"`
-	Suggestions  []string          `json:"suggestions"`
+	ReferenceEvidenceIDs []string          `json:"referenceEvidenceIds,omitempty"`
+	SubmissionID         string            `json:"submissionId"`
+	AttemptID            string            `json:"attemptId"`
+	Dimensions           map[string]Rating `json:"dimensions"`
+	Reference            string            `json:"reference"`
+	Alternatives         []string          `json:"alternatives"`
+	Gaps                 []string          `json:"gaps"`
+	Suggestions          []string          `json:"suggestions"`
 }
 type Metadata struct {
 	Model         string `json:"model"`

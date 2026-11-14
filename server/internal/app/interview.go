@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -21,6 +22,9 @@ type runResponse struct {
 }
 
 func ensureSources(d *Data, i *Interview) error {
+	if i.RetrievalInvalidated {
+		return fail(409, "RETRIEVAL_SOURCE_UNAVAILABLE", "本场使用的检索来源已失效，派生内容已遮蔽；原始回答保留，可新建练习")
+	}
 	if i.Deleted {
 		return fail(404, "NOT_FOUND", "记录不存在或无权访问")
 	}
@@ -35,7 +39,7 @@ func ensureSources(d *Data, i *Interview) error {
 	}
 	return nil
 }
-func (s *Server) claimRun(d *Data, i *Interview, rid string) (*Run, error) {
+func (s *Server) claimRun(ctx context.Context, d *Data, i *Interview, rid string) (*Run, error) {
 	if err := requestID(rid); err != nil {
 		return nil, err
 	}
@@ -55,6 +59,12 @@ func (s *Server) claimRun(d *Data, i *Interview, rid string) (*Run, error) {
 		}
 	}
 	run := &Run{ID: id("run"), RequestID: rid, Status: "RUNNING", CreatedAt: now, ExpiresAt: now.Add(120 * time.Second)}
+	p, err := freezeEvidence(ctx, d, i, "QUESTION", run.ID)
+	if err != nil {
+		return nil, err
+	}
+	run.RetrievalPackage = p
+	run.InputVersion = i.Version
 	i.Runs[run.ID] = run
 	return run, nil
 }
@@ -257,7 +267,7 @@ func (s *Server) interviewRoutes() {
 		if i.Plan.ConfirmedAt == nil {
 			return nil, fail(409, "PLAN_CONFIRMATION_REQUIRED", "请先核对并明确确认当前计划")
 		}
-		run, err := s.claimRun(d, i, b.RequestID)
+		run, err := s.claimRun(r.Context(), d, i, b.RequestID)
 		if err != nil {
 			return nil, err
 		}
@@ -265,6 +275,8 @@ func (s *Server) interviewRoutes() {
 			i.Status = "PREPARING"
 		}
 		i.Version++
+		run.InputVersion = i.Version
+		run.RetrievalPackage.InterviewVersion = i.Version
 		i.Requests[b.RequestID] = Receipt{RunID: run.ID, Version: i.Version, Fingerprint: fingerprint}
 		return runResponse{Interview: i, Run: run}, nil
 	})
@@ -335,7 +347,7 @@ func (s *Server) interviewRoutes() {
 		if mainCount(i) < i.QuestionCount || b.Intent != "SKIP" {
 			err = ensureSources(d, i)
 			if err == nil {
-				run, err = s.claimRun(d, i, b.RequestID)
+				run, err = s.claimRun(r.Context(), d, i, b.RequestID)
 			}
 			if err != nil {
 				var apiError *APIError
@@ -388,6 +400,17 @@ func (s *Server) interviewRoutes() {
 			}
 		}
 		out["nextRequiredSlot"] = i.Plan.NextSlot(assigned)
+		for _, run := range i.Runs {
+			if run.Status == "RUNNING" {
+				if run.InputVersion != 0 && run.InputVersion != i.Version {
+					return nil, fail(409, "RUN_CONTEXT_CHANGED", "生成输入版本已变化")
+				}
+				if err := addEvidence(r.Context(), d, i, run.RetrievalPackage, "QUESTION", run.ID, out); err != nil {
+					return nil, err
+				}
+				break
+			}
+		}
 		return out, nil
 	})
 	s.route("POST /api/v1/interviews/{id}/runs/{runId}/result", true, true, s.commitRun)
@@ -445,6 +468,13 @@ func (s *Server) commitRun(w http.ResponseWriter, r *http.Request, d *Data, u us
 	if err = ensureSources(d, i); err != nil {
 		return nil, err
 	}
+	if run.InputVersion != 0 && run.InputVersion != i.Version {
+		return nil, fail(409, "RUN_CONTEXT_CHANGED", "生成输入版本已变化")
+	}
+	items, err := packageEvidence(r.Context(), d, i, run.RetrievalPackage, "QUESTION", run.ID, true)
+	if err != nil {
+		return nil, err
+	}
 	var b struct {
 		Question, Stage, Kind string
 		EvidenceIDs           []string
@@ -481,6 +511,9 @@ func (s *Server) commitRun(w http.ResponseWriter, r *http.Request, d *Data, u us
 	}
 	for _, t := range i.Turns {
 		allowed[t.ID] = true
+	}
+	for _, e := range items {
+		allowed[e.ID] = true
 	}
 	for _, v := range b.EvidenceIDs {
 		if !allowed[v] {
@@ -533,7 +566,7 @@ func (s *Server) commitRun(w http.ResponseWriter, r *http.Request, d *Data, u us
 		}
 		group = slot.ID
 	}
-	q := Question{ID: id("question"), GroupID: group, Text: b.Question, Stage: b.Stage, Kind: b.Kind, EvidenceIDs: b.EvidenceIDs, CreatedAt: time.Now().UTC()}
+	q := Question{RetrievalPackage: run.RetrievalPackage, ID: id("question"), GroupID: group, Text: b.Question, Stage: b.Stage, Kind: b.Kind, EvidenceIDs: b.EvidenceIDs, CreatedAt: time.Now().UTC()}
 	i.Questions = append(i.Questions, q)
 	i.Stage = b.Stage
 	i.Status = "IN_PROGRESS"

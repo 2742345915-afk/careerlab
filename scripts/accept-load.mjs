@@ -11,6 +11,7 @@ import {randomUUID} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {consumeSSE} from '../packages/stream-client/src/index.ts';
 import {acceptanceEnvironment,safeDiagnostic} from './acceptance-env.mjs';
+import {structuredFixture} from './provider-fixture.mjs';
 const root=resolve(import.meta.dirname,'..');
 const args=new Map();for(let i=2;i<process.argv.length;i+=2)args.set(process.argv[i],process.argv[i+1]);
 assert.ok(args.get('--binary'),'--binary required');
@@ -25,8 +26,7 @@ const provider=httpServer(async(req,res)=>{
   assert.equal(role,'careerlab_interview_decision');providerCalls++;active++;peak=Math.max(peak,active);
   await delay(10000);active--;
   const value={question:'并发负载测试替身：如何定义事务提交与重试边界？',stage:'FOUNDATION',kind:'MAIN',evidenceIds:[]};
-  const message=input.tools?.length?{role:'assistant',content:null,tool_calls:[{id:randomUUID(),type:'function',function:{name:role,arguments:JSON.stringify(value)}}]}:{role:'assistant',content:JSON.stringify(value)};
-  res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({id:randomUUID(),object:'chat.completion',created:1,model:'synthetic-load-fixture',choices:[{index:0,message,finish_reason:input.tools?.length?'tool_calls':'stop'}],usage:{prompt_tokens:10,completion_tokens:10,total_tokens:20}}));
+  structuredFixture(res,input,role,value,'synthetic-load-fixture');
  }catch{res.writeHead(500).end()}
 });
 async function port(){const s=tcpServer();s.listen(0,'127.0.0.1');await once(s,'listening');const p=s.address().port;await new Promise(r=>s.close(r));return p}

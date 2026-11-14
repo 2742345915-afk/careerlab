@@ -18,6 +18,7 @@ export function useGeneration(id: string) {
     const mounted = useRef(true);
     useEffect(() => {
         mounted.current = true;
+        setBusy(false);setStopping(false);setError('');setStreamText('');setStage('');
         return () => {
             mounted.current = false;
             const pending = active.current;
@@ -53,8 +54,10 @@ export function useGeneration(id: string) {
         await refresh();
     }
     function captureError(e: unknown, pending: PendingRequest) {
-        if (mounted.current && active.current === pending && !pending.controller.signal.aborted)
+        if (mounted.current && active.current === pending && !pending.controller.signal.aborted){
+            setStreamText('');
             setError(e instanceof Error ? e.message : '请求中断，请检查服务器保存状态。');
+        }
     }
     async function stream(pending: PendingRequest, expectedVersion: number, runId?: string) {
         if (pending.controller.signal.aborted)
@@ -77,6 +80,10 @@ export function useGeneration(id: string) {
         }
         if (!response.body)
             throw new Error('生成服务没有返回事件流');
+        let draft='',batch:ReturnType<typeof setTimeout>|undefined;
+        const clearBatch=()=>{if(batch)clearTimeout(batch);batch=undefined;};
+        const flush=()=>{clearBatch();if(draft&&mounted.current&&active.current===pending){const text=draft;setStreamText(current=>current+text);}draft='';};
+        try{
         await consumeSSE(response.body, (event: StreamEvent) => {
             if (!mounted.current || active.current !== pending)
                 return;
@@ -86,17 +93,23 @@ export function useGeneration(id: string) {
                 throw new Error('生成事件与当前任务不匹配');
             if (event.event === 'stage')
                 setStage(event.stage ?? '处理中');
-            if (event.event === 'delta' && event.text)
-                setStreamText(current => current + event.text);
+            if (event.event === 'delta'){
+                if(event.reset===true){clearBatch();draft='';setStreamText('');}
+                if(event.text){draft+=event.text;if(!batch)batch=setTimeout(flush,33);}
+            }
+            if(event.event==='question')flush();
             if (event.event === 'done') {
+                flush();
                 terminal = true;
                 setStage(event.persisted ? '已保存' : '完成');
             }
             if (event.event === 'error') {
+                clearBatch();draft='';setStreamText('');
                 terminal = true;
                 setError(event.message ?? '生成失败');
             }
         });
+        }finally{clearBatch();draft='';}
         if (!terminal && !pending.controller.signal.aborted)
             throw new Error('事件流中断，请刷新查看服务器已保存的稳定状态。');
     }

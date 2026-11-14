@@ -53,13 +53,21 @@ export class SSEParser {
 export async function consumeSSE(stream: ReadableStream<Uint8Array>, onEvent: (event: StreamEvent) => void): Promise<void> {
   const reader = stream.getReader(); const decoder = new TextDecoder('utf-8', { fatal: true });
   let sequence = -1;
+  let identity:string|undefined;
   const parser = new SSEParser(message => {
     const v: unknown = JSON.parse(message.data);
     if (!v || typeof v !== 'object') throw new Error('无效的事件对象');
     const e = v as StreamEvent;
     if (e.schemaVersion !== 1 || typeof e.event !== 'string' || !['meta','stage','delta','citation','question','done','error'].includes(e.event)
-      || typeof e.interviewId !== 'string' || typeof e.runId !== 'string' || !Number.isSafeInteger(e.sequence)) throw new Error('事件协议不兼容');
+      || typeof e.interviewId !== 'string' || typeof e.runId !== 'string' || !Number.isSafeInteger(e.sequence) || e.sequence<0) throw new Error('事件协议不兼容');
     if (e.event !== message.event || e.sequence <= sequence) throw new Error('事件顺序或类型错误');
+    const current=JSON.stringify([e.interviewId,e.runId]);
+    if(identity!==undefined&&current!==identity)throw new Error('事件所属任务变化');
+    identity=current;
+    if(e.event==='delta'&&(typeof e.text!=='string'||e.text.length>4000||e.reset!==undefined&&typeof e.reset!=='boolean'))throw new Error('无效的增量事件');
+    if(e.event==='citation'&&(!Array.isArray(e.evidenceIds)||e.evidenceIds.length>12||e.evidenceIds.some(id=>typeof id!=='string')))throw new Error('无效的引用事件');
+    if(e.event==='done'&&e.persisted!==true)throw new Error('完成事件缺少持久化确认');
+    if(e.event==='error'&&(typeof e.code!=='string'||typeof e.message!=='string'))throw new Error('无效的错误事件');
     sequence = e.sequence; onEvent(e);
   });
   try {

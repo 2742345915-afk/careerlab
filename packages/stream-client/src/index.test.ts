@@ -22,3 +22,14 @@ test('重复事件序号拒绝', async()=>{
   const stream=new ReadableStream<Uint8Array>({start(c){c.enqueue(new TextEncoder().encode(text));c.close();}});
   await assert.rejects(consumeSSE(stream,()=>{}),/顺序/);
 });
+test('增量字段、完成持久化标识与单连接任务身份均验证',async()=>{
+ const base={schemaVersion:1,interviewId:'i',runId:'r',sequence:0};
+ async function consume(events:unknown[]){
+  const text=events.map((e:any)=>`event: ${e.event}\ndata: ${JSON.stringify(e)}\n\n`).join('');
+  await consumeSSE(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(text));c.close();}}),()=>{});
+ }
+ await assert.rejects(consume([{...base,event:'delta',text:{secret:'not text'}}]),/增量/);
+ await assert.rejects(consume([{...base,event:'done',persisted:false}]),/持久化/);
+ await assert.rejects(consume([{...base,event:'meta'},{...base,event:'delta',runId:'other',sequence:1,text:'x'}]),/任务/);
+ await consume([{...base,event:'delta',text:'',reset:true},{...base,event:'citation',sequence:1,evidenceIds:['authorized']},{...base,event:'done',sequence:2,persisted:true}]);
+});

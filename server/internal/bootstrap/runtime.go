@@ -18,6 +18,7 @@ import (
 	"careerlab/server/internal/app"
 	"careerlab/server/internal/modules/admin"
 	"careerlab/server/internal/modules/coding"
+	"careerlab/server/internal/modules/documentfile"
 	"careerlab/server/internal/modules/knowledge"
 	"careerlab/server/internal/modules/memory"
 	"careerlab/server/internal/modules/modelregistry"
@@ -128,6 +129,7 @@ func New(ctx context.Context, cfg Config, logger *slog.Logger) (*Runtime, error)
 	memoryHandler := memory.New(api.Pool(), api.Authenticate, sources)
 	adminHandler := admin.New(api.Pool(), api.Authenticate)
 	modelRunsHandler := modelregistry.New(api.Pool(), api.Authenticate, cfg.ServiceToken)
+	documentFilesHandler := documentfile.New(api.Pool(), api.Authenticate)
 	retrievalHandler := retrieval.New(api.Pool(), api.Authenticate, cfg.ServiceToken)
 	indexWorker := &knowledge.IndexWorker{DB: api.Pool()}
 	runtime.workers = append(runtime.workers, func(ctx context.Context) error { indexWorker.Run(ctx); return nil })
@@ -222,6 +224,10 @@ func New(ctx context.Context, cfg Config, logger *slog.Logger) (*Runtime, error)
 		// the standard implicit 200 when writing a successful response body.
 		c.Status(http.StatusOK)
 		path := c.Request.URL.Path
+		if strings.HasPrefix(path, "/api/v1/resumes/") && (strings.HasSuffix(path, "/file") || strings.HasSuffix(path, "/file/content")) {
+			documentFilesHandler.ServeHTTP(c.Writer, c.Request)
+			return
+		}
 		if path == "/api/v1/internal/model-runs" {
 			modelRunsHandler.ServeHTTP(c.Writer, c.Request)
 			return

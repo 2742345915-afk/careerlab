@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "completedAt": "2026-11-14T04:42:57.029Z",
+  "scope": "Read-only local HTTP assets, dependency availability, JSX module factories and same-origin API proxy. No browser execution, rendering or end-user flow acceptance.",
+  "checks": [
+    {
+      "name": "shell",
+      "entry": "http://localhost:3001/static/js/index.js",
+      "dependencies": 6,
+      "jsxRuntimeFactories": [
+        "vendors-node_modules_pnpm_rspack_core_1_7_12__swc_helpers_0_5_24_node_modules_rspack_core_dis-4e435f"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "workspace",
+      "entry": "http://localhost:3002/remoteEntry.js",
+      "dependencies": 6,
+      "jsxRuntimeFactories": [
+        "vendors-node_modules_pnpm_rspack_core_1_7_12__swc_helpers_0_5_24_node_modules_rspack_core_dis-65d317"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "interview",
+      "entry": "http://localhost:3003/remoteEntry.js",
+      "dependencies": 6,
+      "jsxRuntimeFactories": [
+        "vendors-node_modules_pnpm_rspack_core_1_7_12__swc_helpers_0_5_24_node_modules_rspack_core_dis-65d317"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "same-origin API proxy 3001",
+      "status": "passed"
+    },
+    {
+      "name": "same-origin API proxy 3004",
+      "status": "passed"
+    }
+  ]
+}

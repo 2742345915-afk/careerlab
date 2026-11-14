@@ -8,14 +8,16 @@ import (
 )
 
 type Assistance struct {
-	RequestID     string    `json:"requestId"`
-	QuestionID    string    `json:"questionId"`
-	Kind          string    `json:"kind"`
-	Text          string    `json:"text"`
-	EvidenceIDs   []string  `json:"evidenceIds"`
-	Model         string    `json:"model"`
-	PromptVersion string    `json:"promptVersion"`
-	CreatedAt     time.Time `json:"createdAt"`
+	RetrievalPackage  *EvidencePackage `json:"retrievalPackage,omitempty"`
+	SourceUnavailable bool             `json:"sourceUnavailable,omitempty"`
+	RequestID         string           `json:"requestId"`
+	QuestionID        string           `json:"questionId"`
+	Kind              string           `json:"kind"`
+	Text              string           `json:"text"`
+	EvidenceIDs       []string         `json:"evidenceIds"`
+	Model             string           `json:"model"`
+	PromptVersion     string           `json:"promptVersion"`
+	CreatedAt         time.Time        `json:"createdAt"`
 }
 
 func assistanceAllowed(d *Data, i *Interview, kind string) error {
@@ -31,7 +33,7 @@ func assistanceAllowed(d *Data, i *Interview, kind string) error {
 	return ensureSources(d, i)
 }
 func (s *Server) assistanceRoutes() {
-	s.route("GET /api/v1/internal/interviews/{id}/assistance-context", false, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+	s.route("GET /api/v1/internal/interviews/{id}/assistance-context", true, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
 		i, err := ownedInterview(d, u.ID, r.PathValue("id"))
 		if err != nil {
 			return nil, err
@@ -66,6 +68,9 @@ func (s *Server) assistanceRoutes() {
 		}
 		out["allowedEvidenceIds"] = allowed
 		out["question"] = currentQuestion(i)
+		if err := contextEvidence(r.Context(), d, i, "TRAINING", out); err != nil {
+			return nil, err
+		}
 		return out, nil
 	})
 	s.route("POST /api/v1/internal/interviews/{id}/assistance", true, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
@@ -120,6 +125,14 @@ func (s *Server) assistanceRoutes() {
 				return nil, fail(409, "CLARIFICATION_LIMIT", "每题最多澄清3次；可重复查看已有记录")
 			}
 		} else {
+			p, public, err := validateContextEvidence(r.Context(), d, i, "TRAINING")
+			if err != nil {
+				return nil, err
+			}
+			b.RetrievalPackage = p
+			for id := range public {
+				allowed[id] = true
+			}
 			for _, v := range planContext(d, i)["allowedEvidenceIds"].([]string) {
 				allowed[v] = true
 			}
@@ -132,6 +145,10 @@ func (s *Server) assistanceRoutes() {
 				return nil, fail(400, "INVALID_EVIDENCE", "辅助引用了未授权资料")
 			}
 		}
+		if b.Kind == "CLARIFY" {
+			b.RetrievalPackage = nil
+		}
+		b.SourceUnavailable = false
 		b.CreatedAt = time.Now().UTC()
 		i.Assistance = append(i.Assistance, b.Assistance)
 		if b.Kind != "CLARIFY" {

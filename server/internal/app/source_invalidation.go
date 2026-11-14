@@ -6,6 +6,7 @@ import (
 	"sort"
 
 	codingmodule "careerlab/server/internal/modules/coding"
+	"careerlab/server/internal/modules/documentfile"
 	"careerlab/server/internal/modules/memory"
 	"careerlab/server/internal/modules/practice"
 )
@@ -34,6 +35,9 @@ func writeSourceInvalidations(ctx context.Context, tx *sql.Tx, before, after Dat
 			}
 		}
 		if current.Deleted {
+			if err := documentfile.DeleteSourceTx(ctx, tx, current.OwnerID, key); err != nil {
+				return err
+			}
 			if err := practice.InvalidateSourceSharesTx(ctx, tx, current.OwnerID, "RESUME_VERSION", key); err != nil {
 				return err
 			}

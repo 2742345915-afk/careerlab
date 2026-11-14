@@ -179,6 +179,17 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
 }
 export const post = <T>(path: string, body: unknown = {}) => request<T>(path, { method: 'POST', body: JSON.stringify(body) });
 export const newRequestId = () => crypto.randomUUID();
+export type InterviewIntent='ANSWER'|'REPEAT'|'CLARIFY'|'HINT'|'REFERENCE'|'FEEDBACK'|'SKIP'|'PAUSE'|'RESUME'|'FINISH';
+export interface IntentDecision {
+    intent: InterviewIntent|'OFF_TOPIC'|'AMBIGUOUS';
+    confidence: number;
+    source: 'EXPLICIT'|'RULE'|'MODEL';
+    requiresConfirmation: boolean;
+    message: string;
+}
+export function classifyInterviewInput(id:string,body:{requestId:string;expectedVersion:number;text:string;explicitIntent?:InterviewIntent},signal?:AbortSignal):Promise<IntentDecision>{
+    return request<IntentDecision>(`/interviews/${encodeURIComponent(id)}/intent`,{method:'POST',body:JSON.stringify(body),signal});
+}
 export const list = async <T>(path: string): Promise<T[]> => {
     const body = await request<{ items: T[] }>(path);
     if (!body || !Array.isArray(body.items))

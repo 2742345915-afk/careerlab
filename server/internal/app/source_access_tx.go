@@ -25,6 +25,10 @@ func (s *Server) ValidateMemorySourcesTx(ctx context.Context, tx *sql.Tx, owner 
 	if err != nil {
 		return err
 	}
+	d.sqlTx = tx
+	if err = maskRetrievalDependencies(ctx, &d); err != nil {
+		return err
+	}
 	for _, ref := range refs {
 		switch ref.Kind {
 		case "RESUME_VERSION":

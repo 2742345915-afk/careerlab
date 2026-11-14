@@ -12,7 +12,7 @@ import (
 )
 
 func assessmentFacts(d *Data, i *Interview) (assessmentmodule.Facts, string, *Submission, *Attempt) {
-	facts := assessmentmodule.Facts{Plan: i.Plan, Groups: map[string]assessmentmodule.GroupFacts{}, SourceAvailable: true}
+	facts := assessmentmodule.Facts{Plan: i.Plan, Groups: map[string]assessmentmodule.GroupFacts{}, SourceAvailable: !i.RetrievalInvalidated}
 	common := assessmentmodule.CitationSet{}
 	if i.ResumeVersionID != "" {
 		v := d.Resumes[i.ResumeVersionID]
@@ -106,7 +106,7 @@ func assessmentFacts(d *Data, i *Interview) (assessmentmodule.Facts, string, *Su
 }
 
 func (s *Server) assessmentRoutes() {
-	s.route("GET /api/v1/internal/interviews/{id}/assessment-context", false, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+	s.route("GET /api/v1/internal/interviews/{id}/assessment-context", true, true, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
 		i, err := ownedInterview(d, u.ID, r.PathValue("id"))
 		if err != nil {
 			return nil, err
@@ -119,6 +119,9 @@ func (s *Server) assessmentRoutes() {
 		}
 		facts, hash, sub, attempt := assessmentFacts(d, i)
 		out := map[string]any{"interview": i, "evidenceHash": hash, "planHash": i.Plan.Hash, "groupEvidence": facts.Groups, "selectedSubmission": sub, "selectedAttempt": attempt, "disclaimer": "本次练习参考分，非录取判断"}
+		if err := contextEvidence(r.Context(), d, i, "REVIEW", out); err != nil {
+			return nil, err
+		}
 		if requestID := r.URL.Query().Get("requestId"); requestID != "" && len(requestID) <= 128 {
 			for _, record := range d.Assessments {
 				if record.OwnerID == u.ID && record.InterviewID == i.ID && record.RequestID == requestID && !record.SourceRedacted {
@@ -178,6 +181,31 @@ func (s *Server) assessmentRoutes() {
 		if input.EvidenceHash != hash {
 			return nil, fail(409, "EVIDENCE_CHANGED", "评价依据发生变化，请重新读取固定证据")
 		}
+		p, public, err := validateContextEvidence(r.Context(), d, i, "REVIEW")
+		if err != nil {
+			return nil, err
+		}
+		checkReferences := func(ids []string) error {
+			if len(ids) > 12 {
+				return fail(400, "INVALID_EVIDENCE", "技术参考引用最多12项")
+			}
+			for _, id := range ids {
+				if !public[id] {
+					return fail(400, "INVALID_EVIDENCE", "技术参考引用不在本次授权检索证据包")
+				}
+			}
+			return nil
+		}
+		for _, g := range record.Groups {
+			if err = checkReferences(g.ReferenceEvidenceIDs); err != nil {
+				return nil, err
+			}
+		}
+		if record.Coding != nil {
+			if err = checkReferences(record.Coding.ReferenceEvidenceIDs); err != nil {
+				return nil, err
+			}
+		}
 		if err = assessmentmodule.ValidateRecord(*record, facts); err != nil {
 			return nil, fail(400, "INVALID_ASSESSMENT", err.Error())
 		}
@@ -187,6 +215,10 @@ func (s *Server) assessmentRoutes() {
 			d.Assessments = map[string]*assessmentmodule.Record{}
 		}
 		d.Assessments[record.ID] = record
+		if i.AssessmentDependencies == nil {
+			i.AssessmentDependencies = map[string]*EvidencePackage{}
+		}
+		i.AssessmentDependencies[record.ID] = p
 		return withStatus(http.StatusCreated, record), nil
 	})
 	s.route("GET /api/v1/reports/{id}", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {

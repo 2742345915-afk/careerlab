@@ -63,14 +63,16 @@ type Job struct {
 	CreatedAt             time.Time        `json:"createdAt"`
 }
 type Question struct {
-	ID          string    `json:"id"`
-	GroupID     string    `json:"groupId"`
-	Text        string    `json:"text"`
-	Stage       string    `json:"stage"`
-	Kind        string    `json:"kind"`
-	EvidenceIDs []string  `json:"evidenceIds"`
-	CreatedAt   time.Time `json:"createdAt"`
-	Answered    bool      `json:"answered"`
+	RetrievalPackage  *EvidencePackage `json:"retrievalPackage,omitempty"`
+	SourceUnavailable bool             `json:"sourceUnavailable,omitempty"`
+	ID                string           `json:"id"`
+	GroupID           string           `json:"groupId"`
+	Text              string           `json:"text"`
+	Stage             string           `json:"stage"`
+	Kind              string           `json:"kind"`
+	EvidenceIDs       []string         `json:"evidenceIds"`
+	CreatedAt         time.Time        `json:"createdAt"`
+	Answered          bool             `json:"answered"`
 }
 type Turn struct {
 	ID         string    `json:"id"`
@@ -82,12 +84,14 @@ type Turn struct {
 	CreatedAt  time.Time `json:"createdAt"`
 }
 type Run struct {
-	ID        string    `json:"id"`
-	RequestID string    `json:"requestId"`
-	Status    string    `json:"status"`
-	ErrorCode string    `json:"errorCode,omitempty"`
-	CreatedAt time.Time `json:"createdAt"`
-	ExpiresAt time.Time `json:"expiresAt"`
+	InputVersion     int              `json:"inputVersion,omitempty"`
+	RetrievalPackage *EvidencePackage `json:"retrievalPackage,omitempty"`
+	ID               string           `json:"id"`
+	RequestID        string           `json:"requestId"`
+	Status           string           `json:"status"`
+	ErrorCode        string           `json:"errorCode,omitempty"`
+	CreatedAt        time.Time        `json:"createdAt"`
+	ExpiresAt        time.Time        `json:"expiresAt"`
 }
 type Receipt struct {
 	RunID           string           `json:"runId"`
@@ -107,43 +111,46 @@ type Complexity struct {
 	Explanation string `json:"explanation"`
 }
 type Interview struct {
-	Deleted              bool               `json:"deleted,omitempty"`
-	DeletedAt            *time.Time         `json:"deletedAt,omitempty"`
-	Direction            string             `json:"direction"`
-	TargetLevel          string             `json:"targetLevel"`
-	Difficulty           string             `json:"difficulty"`
-	Topics               []string           `json:"topics"`
-	Assistance           []Assistance       `json:"assistance"`
-	PlanProposal         *PlanProposal      `json:"planProposal,omitempty"`
-	Plan                 planmodule.Plan    `json:"plan"`
-	OriginalMode         string             `json:"originalMode"`
-	ID                   string             `json:"id"`
-	OwnerID              string             `json:"ownerId"`
-	Version              int                `json:"version"`
-	Mode                 string             `json:"mode"`
-	Duration             int                `json:"duration"`
-	QuestionCount        int                `json:"questionCount"`
-	CodingEnabled        bool               `json:"codingEnabled"`
-	ResumeVersionID      string             `json:"resumeVersionId"`
-	JobID                string             `json:"jobId"`
-	RubricVersion        string             `json:"rubricVersion"`
-	TemplateVersion      string             `json:"templateVersion"`
-	Status               string             `json:"status"`
-	Stage                string             `json:"stage"`
-	Consent              bool               `json:"consent"`
-	Assisted             bool               `json:"assisted"`
-	Questions            []Question         `json:"questions"`
-	Turns                []Turn             `json:"turns"`
-	Runs                 map[string]*Run    `json:"runs"`
-	Requests             map[string]Receipt `json:"requests"`
-	CancelledRequests    map[string]bool    `json:"cancelledRequests"`
-	ProblemID            string             `json:"problemId"`
-	ProblemVersion       string             `json:"problemVersion"`
-	SelectedSubmissionID string             `json:"selectedSubmissionId"`
-	SelectedAttemptID    string             `json:"selectedAttemptId"`
-	CodingSkipped        bool               `json:"codingSkipped"`
-	Complexity           Complexity         `json:"complexity"`
-	CreatedAt            time.Time          `json:"createdAt"`
+	RetrievalPackages      map[string]*EvidencePackage `json:"retrievalPackages,omitempty"`
+	AssessmentDependencies map[string]*EvidencePackage `json:"assessmentDependencies,omitempty"`
+	RetrievalInvalidated   bool                        `json:"retrievalInvalidated,omitempty"`
+	Deleted                bool                        `json:"deleted,omitempty"`
+	DeletedAt              *time.Time                  `json:"deletedAt,omitempty"`
+	Direction              string                      `json:"direction"`
+	TargetLevel            string                      `json:"targetLevel"`
+	Difficulty             string                      `json:"difficulty"`
+	Topics                 []string                    `json:"topics"`
+	Assistance             []Assistance                `json:"assistance"`
+	PlanProposal           *PlanProposal               `json:"planProposal,omitempty"`
+	Plan                   planmodule.Plan             `json:"plan"`
+	OriginalMode           string                      `json:"originalMode"`
+	ID                     string                      `json:"id"`
+	OwnerID                string                      `json:"ownerId"`
+	Version                int                         `json:"version"`
+	Mode                   string                      `json:"mode"`
+	Duration               int                         `json:"duration"`
+	QuestionCount          int                         `json:"questionCount"`
+	CodingEnabled          bool                        `json:"codingEnabled"`
+	ResumeVersionID        string                      `json:"resumeVersionId"`
+	JobID                  string                      `json:"jobId"`
+	RubricVersion          string                      `json:"rubricVersion"`
+	TemplateVersion        string                      `json:"templateVersion"`
+	Status                 string                      `json:"status"`
+	Stage                  string                      `json:"stage"`
+	Consent                bool                        `json:"consent"`
+	Assisted               bool                        `json:"assisted"`
+	Questions              []Question                  `json:"questions"`
+	Turns                  []Turn                      `json:"turns"`
+	Runs                   map[string]*Run             `json:"runs"`
+	Requests               map[string]Receipt          `json:"requests"`
+	CancelledRequests      map[string]bool             `json:"cancelledRequests"`
+	ProblemID              string                      `json:"problemId"`
+	ProblemVersion         string                      `json:"problemVersion"`
+	SelectedSubmissionID   string                      `json:"selectedSubmissionId"`
+	SelectedAttemptID      string                      `json:"selectedAttemptId"`
+	CodingSkipped          bool                        `json:"codingSkipped"`
+	Complexity             Complexity                  `json:"complexity"`
+	CreatedAt              time.Time                   `json:"createdAt"`
 }
 type Attempt = codingmodule.Attempt
 type Submission struct {

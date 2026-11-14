@@ -1,6 +1,6 @@
 {
-  "status": "passed",
-  "completedAt": "2026-11-14T04:15:45.496Z",
+  "status": "failed",
+  "completedAt": "2026-11-14T05:54:05.486Z",
   "storage": "mysql",
   "redis": true,
   "scope": "Real local Go+BFF HTTP with real MySQL and isolated Redis test database; unconfigured-model failure and seven explicit local Agent provider roles, including formal clarification and training assistance. No external model, no Judge, no browser.",
@@ -20,37 +20,15 @@
     {
       "name": "Explicit Resume and Plan Agent provider fixtures persist source-bound proposals, replay without another call and require user confirmation",
       "status": "passed"
-    },
-    {
-      "name": "Formal CLARIFY crosses real Go+BFF and isolated provider fixture with question-only input, preserves independent answers/flow, and replays a complete interview without another call; formal HINT denied",
-      "status": "passed"
-    },
-    {
-      "name": "Explicit provider fixture → LangGraph structured output → Go commit → SSE done; replay avoids duplicate model call",
-      "status": "passed"
-    },
-    {
-      "name": "Cancel during provider fixture blocks a stale question while retaining the saved answer",
-      "status": "passed"
-    },
-    {
-      "name": "Report Agent fixture persists cited dimensions, keeps missing groups null, replays the same assessment and creates exactly one explicitly accepted task",
-      "status": "passed"
-    },
-    {
-      "name": "Training HINT persists assistance provenance through real Go+BFF/provider fixture without answering/advancing; exact replay and changed-kind conflicts avoid another provider call",
-      "status": "passed"
     }
   ],
-  "modelFixtureCalls": 10,
+  "modelFixtureCalls": 4,
   "fixtureRoles": {
     "careerlab_resume_analysis": 1,
     "careerlab_job_requirements": 1,
     "careerlab_interview_plan": 1,
-    "careerlab_interview_decision": 4,
-    "careerlab_question_clarification": 1,
-    "careerlab_review": 1,
-    "careerlab_training_assistance": 1
+    "careerlab_interview_decision": 1
   },
-  "processStopped": true
+  "processStopped": true,
+  "error": "AssertionError [ERR_ASSERTION]: DELETE /resumes/resume_7eb097bf0b1e0e978d0becf95ed3845c/file: {\"statusCode\":400,\"code\":\"FST_ERR_CTP_EMPTY_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body cannot be empty when content-type is set to 'application/json'\"}\n\n400 !== 200\n\n    at request (file:///C:/Users/lin/Documents/Codex/2026-11-13/gen/outputs/careerlab/scripts/accept-bff.mjs:69:327)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///C:/Users/lin/Documents/Codex/2026-11-13/gen/outputs/careerlab/scripts/accept-bff.mjs:123:2"
 }

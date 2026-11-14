@@ -53,6 +53,12 @@ components:
                     type: string
                 requestId:
                     type: string
+                retrievalPackage:
+                    anyOf:
+                        - $ref: '#/components/schemas/AppEvidencePackage'
+                        - type: "null"
+                sourceUnavailable:
+                    type: boolean
                 text:
                     type: string
             type: object
@@ -86,6 +92,28 @@ components:
             type: object
             x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
             x-source-file: server/internal/app/model.go
+        AppEvidencePackage:
+            description: 单场/单角色/固定scope的检索依赖包，只存ref元数据、不存来源正文。发送前和提交时重新解析当前授权版本；不能由模型自选URL/SQL/任意资源。
+            properties:
+                interviewId:
+                    type: string
+                interviewVersion:
+                    type: integer
+                purpose:
+                    type: string
+                refs:
+                    items:
+                        $ref: '#/components/schemas/RetrievalRef'
+                    type: array
+                role:
+                    type: string
+                scope:
+                    type: string
+                strategy:
+                    type: string
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/app/retrieval_evidence.go
         AppGenerationIssue:
             properties:
                 code:
@@ -97,6 +125,12 @@ components:
             x-source-file: server/internal/app/model.go
         AppInterview:
             properties:
+                assessmentDependencies:
+                    additionalProperties:
+                        anyOf:
+                            - $ref: '#/components/schemas/AppEvidencePackage'
+                            - type: "null"
+                    type: object
                 assistance:
                     items:
                         $ref: '#/components/schemas/AppAssistance'
@@ -163,6 +197,14 @@ components:
                     type: object
                 resumeVersionId:
                     type: string
+                retrievalInvalidated:
+                    type: boolean
+                retrievalPackages:
+                    additionalProperties:
+                        anyOf:
+                            - $ref: '#/components/schemas/AppEvidencePackage'
+                            - type: "null"
+                    type: object
                 rubricVersion:
                     type: string
                 runs:
@@ -294,6 +336,12 @@ components:
                     type: string
                 requestId:
                     type: string
+                retrievalPackage:
+                    anyOf:
+                        - $ref: '#/components/schemas/AppEvidencePackage'
+                        - type: "null"
+                sourceUnavailable:
+                    type: boolean
                 targets:
                     items:
                         $ref: '#/components/schemas/AppPlanTarget'
@@ -333,6 +381,12 @@ components:
                     type: string
                 kind:
                     type: string
+                retrievalPackage:
+                    anyOf:
+                        - $ref: '#/components/schemas/AppEvidencePackage'
+                        - type: "null"
+                sourceUnavailable:
+                    type: boolean
                 stage:
                     type: string
                 text:
@@ -473,8 +527,14 @@ components:
                     type: string
                 id:
                     type: string
+                inputVersion:
+                    type: integer
                 requestId:
                     type: string
+                retrievalPackage:
+                    anyOf:
+                        - $ref: '#/components/schemas/AppEvidencePackage'
+                        - type: "null"
                 status:
                     type: string
             type: object
@@ -618,10 +678,11 @@ components:
             x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
             x-source-file: server/internal/modules/assessment/model.go
         AssessmentCitationSet:
-            additionalProperties: true
-            description: 此关联DTO尚未展开；以对应Go类型为准，不能作为闭合生成契约。
+            additionalProperties:
+                type: boolean
+            description: Go CitationSet map[string]bool；键是当前允许的事实证据ID，不能以公共技术参考替代候选人回答证据。
             type: object
-            x-schema-status: partial
+            x-source-file: server/internal/modules/assessment/model.go
         AssessmentCodingArchive:
             properties:
                 attemptId:
@@ -677,6 +738,11 @@ components:
                     type: array
                 reference:
                     type: string
+                referenceEvidenceIds:
+                    description: 仅公共技术参考出处；独立于dimensions.*.evidenceIds，不能作为给候选人维度评分的事实证据。提交时按冻结检索依赖复核当前用途/来源/版本。
+                    items:
+                        type: string
+                    type: array
                 submissionId:
                     type: string
                 suggestions:
@@ -753,6 +819,11 @@ components:
                     type: string
                 referenceConditions:
                     type: string
+                referenceEvidenceIds:
+                    description: 仅公共技术参考出处；独立于dimensions.*.evidenceIds，不能作为给候选人维度评分的事实证据。提交时按冻结检索依赖复核当前用途/来源/版本。
+                    items:
+                        type: string
+                    type: array
                 referenceKind:
                     type: string
                 suggestions:
@@ -1184,6 +1255,98 @@ components:
             required:
                 - action
             type: object
+        DocumentfileDeleteResult:
+            properties:
+                accessRevoked:
+                    const: true
+                onlineFileCleared:
+                    const: true
+                status:
+                    const: DELETED
+            required:
+                - status
+                - accessRevoked
+                - onlineFileCleared
+            type: object
+        DocumentfileMetadata:
+            description: 仅本人元数据；原始字节与用户修正文分别保留，resumeTextHash为绑定时修正文hash。没有永久公开URL。
+            properties:
+                bytes:
+                    maximum: 1.048576e+07
+                    minimum: 1
+                    type: integer
+                createdAt:
+                    format: date-time
+                    type: string
+                filename:
+                    example: original.txt
+                    type: string
+                id:
+                    type: string
+                mediaType:
+                    type: string
+                resumeTextHash:
+                    maxLength: 64
+                    minLength: 64
+                    pattern: ^[a-f0-9]{64}$
+                    type: string
+                resumeVersionId:
+                    type: string
+                sha256:
+                    maxLength: 64
+                    minLength: 64
+                    pattern: ^[a-f0-9]{64}$
+                    type: string
+                status:
+                    const: STORED
+            required:
+                - id
+                - resumeVersionId
+                - filename
+                - mediaType
+                - sha256
+                - resumeTextHash
+                - bytes
+                - status
+                - createdAt
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/modules/documentfile/model.go
+        DocumentfileUploadInput:
+            additionalProperties: false
+            properties:
+                base64:
+                    description: 标准base64；解码后1至10485760字节，TXT/MD须UTF-8，PDF头须%PDF-
+                    example: bXkgb3JpZ2luYWwgdGV4dA==
+                    maxLength: 1.3981016e+07
+                    type: string
+                filename:
+                    description: 规范化后最多180Unicode字符，不含路径/控制字符，仅.txt/.md/.pdf
+                    example: original.txt
+                    type: string
+                requestId:
+                    maxLength: 128
+                    minLength: 8
+                    type: string
+                sha256:
+                    description: 可选原始字节SHA256，服务端始终重算
+                    pattern: ^[a-f0-9]{64}$
+                    type: string
+            required:
+                - requestId
+                - filename
+                - base64
+            type: object
+        DocumentfileUploadResult:
+            properties:
+                file:
+                    $ref: '#/components/schemas/DocumentfileMetadata'
+                replayed:
+                    type: boolean
+            required:
+                - file
+                - replayed
+            type: object
         Error:
             example:
                 error:
@@ -1303,6 +1466,83 @@ components:
             required:
                 - format
                 - content
+            type: object
+        IntentDecision:
+            properties:
+                confidence:
+                    maximum: 1
+                    minimum: 0
+                    type: number
+                expectedVersion:
+                    minimum: 1
+                    type: integer
+                intent:
+                    enum:
+                        - ANSWER
+                        - REPEAT
+                        - CLARIFY
+                        - HINT
+                        - REFERENCE
+                        - FEEDBACK
+                        - SKIP
+                        - PAUSE
+                        - RESUME
+                        - FINISH
+                        - OFF_TOPIC
+                        - AMBIGUOUS
+                message:
+                    type: string
+                persisted:
+                    const: false
+                requiresConfirmation:
+                    description: 所有非ANSWER建议要求显式确认；分类不会自动执行控制。
+                    type: boolean
+                source:
+                    enum:
+                        - EXPLICIT
+                        - RULE
+                        - MODEL
+            required:
+                - intent
+                - confidence
+                - source
+                - requiresConfirmation
+                - message
+                - expectedVersion
+                - persisted
+            type: object
+        IntentInput:
+            additionalProperties: false
+            properties:
+                expectedVersion:
+                    minimum: 1
+                    type: integer
+                explicitIntent:
+                    enum:
+                        - ANSWER
+                        - REPEAT
+                        - CLARIFY
+                        - HINT
+                        - REFERENCE
+                        - FEEDBACK
+                        - SKIP
+                        - PAUSE
+                        - RESUME
+                        - FINISH
+                requestId:
+                    maxLength: 128
+                    minLength: 8
+                    pattern: ^[A-Za-z0-9._:-]+$
+                    type: string
+                text:
+                    description: 按Unicode字符计1至8000，且不能全空白；当前输入作为分类数据，不发送简历/历史/题目。
+                    maxLength: 8000
+                    minLength: 1
+                    type: string
+            required:
+                - requestId
+                - expectedVersion
+                - text
             type: object
         InterviewInput:
             properties:
@@ -2397,6 +2637,8 @@ components:
             x-source-file: server/internal/modules/resume/analysis.go
         RetrievalEvidence:
             properties:
+                allowDerived:
+                    type: boolean
                 contentType:
                     type: string
                 documentId:
@@ -2411,9 +2653,61 @@ components:
                     type: number
                 sourceId:
                     type: string
+                sourceVersion:
+                    type: integer
                 text:
                     type: string
                 title:
+                    type: string
+                version:
+                    type: integer
+                versionId:
+                    type: string
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/modules/retrieval/service.go
+        RetrievalModelEnvelope:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/RetrievalEvidence'
+                    maxItems: 6
+                    type: array
+                purpose:
+                    const: MODEL
+                role:
+                    enum:
+                        - PLAN
+                        - QUESTION
+                        - TRAINING
+                        - REVIEW
+                strategy:
+                    const: MYSQL_FULLTEXT_NGRAM_KEYWORD
+                vectorAvailable:
+                    const: false
+            required:
+                - purpose
+                - role
+                - strategy
+                - vectorAvailable
+                - items
+            type: object
+        RetrievalRef:
+            description: 冻结来源/文档/片段/用途/版本及原文hash依赖；derivedUse=true额外要求来源允许摘要及展示。撤回/换版/用途改变立即使旧包失效。
+            properties:
+                derivedUse:
+                    type: boolean
+                documentId:
+                    type: string
+                id:
+                    type: string
+                purpose:
+                    type: string
+                sourceId:
+                    type: string
+                sourceVersion:
+                    type: integer
+                textHash:
                     type: string
                 version:
                     type: integer
@@ -2437,6 +2731,30 @@ components:
             type: object
             x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
             x-source-file: server/internal/modules/retrieval/service.go
+        RetrievalValidationInput:
+            additionalProperties: false
+            properties:
+                expectedVersion:
+                    minimum: 1
+                    type: integer
+                packageHash:
+                    maxLength: 64
+                    minLength: 64
+                    type: string
+                role:
+                    enum:
+                        - PLAN
+                        - QUESTION
+                        - TRAINING
+                        - REVIEW
+                scope:
+                    type: string
+            required:
+                - role
+                - scope
+                - expectedVersion
+                - packageHash
+            type: object
         RunDecision:
             properties:
                 evidenceIds:
@@ -2504,6 +2822,70 @@ components:
             allOf:
                 - $ref: '#/components/schemas/KnowledgeSourceInput'
                 - $ref: '#/components/schemas/ExpectedVersion'
+        StreamCitation:
+            allOf:
+                - $ref: '#/components/schemas/StreamEnvelope'
+                - properties:
+                    event:
+                        const: citation
+                    evidenceIds:
+                        items:
+                            type: string
+                        maxItems: 12
+                        minItems: 1
+                        type: array
+                    persisted:
+                        const: true
+                  required:
+                    - evidenceIds
+                    - persisted
+                  type: object
+            description: 仅Go成功保存question后发送，列保存题目实际使用的允许证据ID；没有引用时不发送。
+        StreamDelta:
+            allOf:
+                - $ref: '#/components/schemas/StreamEnvelope'
+                - properties:
+                    event:
+                        const: delta
+                    reset:
+                        type: boolean
+                    tentative:
+                        const: true
+                    text:
+                        maxLength: 4000
+                        type: string
+                  required:
+                    - text
+                    - tentative
+                  type: object
+            description: 仅生成中题干字符串增量，尚未经Go提交；reset=true清除上一稿。不得视作正式记录、引用、参考答案或内部推理。
+        StreamEnvelope:
+            properties:
+                event:
+                    enum:
+                        - meta
+                        - stage
+                        - delta
+                        - citation
+                        - question
+                        - done
+                        - error
+                interviewId:
+                    type: string
+                runId:
+                    type: string
+                schemaVersion:
+                    const: 1
+                sequence:
+                    minimum: 0
+                    type: integer
+            required:
+                - event
+                - schemaVersion
+                - interviewId
+                - runId
+                - sequence
+            type: object
         SubmissionInput:
             properties:
                 code:
@@ -2650,7 +3032,7 @@ paths:
             summary: 密码复核并删除本人账号及私人在线内容
             tags:
                 - Account
-            x-source-file: server/internal/app/server.go:215
+            x-source-file: server/internal/app/server.go:227
             x-transport: Go
     /admin/audit:
         get:
@@ -3581,7 +3963,7 @@ paths:
             summary: 登录并创建会话
             tags:
                 - Auth
-            x-source-file: server/internal/app/server.go:213
+            x-source-file: server/internal/app/server.go:225
             x-transport: Go
     /auth/logout:
         post:
@@ -3603,7 +3985,7 @@ paths:
             summary: 撤销当前会话
             tags:
                 - Auth
-            x-source-file: server/internal/app/server.go:214
+            x-source-file: server/internal/app/server.go:226
             x-transport: Go
     /auth/register:
         post:
@@ -3649,7 +4031,7 @@ paths:
             summary: 注册并创建会话
             tags:
                 - Auth
-            x-source-file: server/internal/app/server.go:212
+            x-source-file: server/internal/app/server.go:224
             x-transport: Go
     /files/extract:
         post:
@@ -3685,7 +4067,7 @@ paths:
             summary: BFF提取TXT/MD/文本PDF（不保存文件）
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:72
+            x-source-file: apps/bff/src/server.ts:89
             x-transport: BFF
     /health:
         get:
@@ -3725,7 +4107,7 @@ paths:
             summary: Go健康与配置能力
             tags:
                 - Health
-            x-source-file: server/internal/bootstrap/runtime.go:147
+            x-source-file: server/internal/bootstrap/runtime.go:149
             x-transport: Go
     /internal/interviews/{id}/assessment-context:
         get:
@@ -3749,9 +4131,33 @@ paths:
                             examples:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
-                                    value: {}
+                                    value:
+                                        allowedEvidenceIds: []
+                                        retrievalEvidence:
+                                            items: []
+                                            purpose: MODEL
+                                            role: PLAN
+                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
+                                            vectorAvailable: false
+                                        retrievalValidation:
+                                            expectedVersion: 1
+                                            packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            role: PLAN
+                                            scope: illustrative-value
                             schema:
-                                $ref: '#/components/schemas/PartialObject'
+                                allOf:
+                                    - $ref: '#/components/schemas/PartialObject'
+                                    - properties:
+                                        allowedEvidenceIds:
+                                            items:
+                                                type: string
+                                            type: array
+                                        retrievalEvidence:
+                                            $ref: '#/components/schemas/RetrievalModelEnvelope'
+                                        retrievalValidation:
+                                            $ref: '#/components/schemas/RetrievalValidationInput'
+                                      type: object
+                                description: 此处只展开新增检索字段，不封闭各角色完整上下文。CLARIFY只返回最小题干上下文，不含公共检索/资料/回答历史；TRAINING等角色另按实际处理器构造。
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
@@ -3828,7 +4234,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/assessment.go:138
+            x-source-file: server/internal/app/assessment.go:141
             x-transport: Go
     /internal/interviews/{id}/assistance:
         post:
@@ -3847,9 +4253,9 @@ paths:
                                 summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                 value:
                                     expectedVersion: 1
-                                    kind: illustrative-value
-                                    questionId: example-object-id
                                     requestId: example-request-0001
+                                    retrievalPackage: {}
+                                    sourceUnavailable: false
                         schema:
                             $ref: '#/components/schemas/AssistanceCommit'
                 required: true
@@ -3873,7 +4279,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/assistance.go:71
+            x-source-file: server/internal/app/assistance.go:76
             x-transport: Go
     /internal/interviews/{id}/assistance-context:
         get:
@@ -3901,9 +4307,33 @@ paths:
                             examples:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
-                                    value: {}
+                                    value:
+                                        allowedEvidenceIds: []
+                                        retrievalEvidence:
+                                            items: []
+                                            purpose: MODEL
+                                            role: PLAN
+                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
+                                            vectorAvailable: false
+                                        retrievalValidation:
+                                            expectedVersion: 1
+                                            packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            role: PLAN
+                                            scope: illustrative-value
                             schema:
-                                $ref: '#/components/schemas/PartialObject'
+                                allOf:
+                                    - $ref: '#/components/schemas/PartialObject'
+                                    - properties:
+                                        allowedEvidenceIds:
+                                            items:
+                                                type: string
+                                            type: array
+                                        retrievalEvidence:
+                                            $ref: '#/components/schemas/RetrievalModelEnvelope'
+                                        retrievalValidation:
+                                            $ref: '#/components/schemas/RetrievalValidationInput'
+                                      type: object
+                                description: 此处只展开新增检索字段，不封闭各角色完整上下文。CLARIFY只返回最小题干上下文，不含公共检索/资料/回答历史；TRAINING等角色另按实际处理器构造。
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
@@ -3914,7 +4344,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/assistance.go:34
+            x-source-file: server/internal/app/assistance.go:36
             x-transport: Go
     /internal/interviews/{id}/context:
         get:
@@ -3932,9 +4362,33 @@ paths:
                             examples:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
-                                    value: {}
+                                    value:
+                                        allowedEvidenceIds: []
+                                        retrievalEvidence:
+                                            items: []
+                                            purpose: MODEL
+                                            role: PLAN
+                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
+                                            vectorAvailable: false
+                                        retrievalValidation:
+                                            expectedVersion: 1
+                                            packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            role: PLAN
+                                            scope: illustrative-value
                             schema:
-                                $ref: '#/components/schemas/PartialObject'
+                                allOf:
+                                    - $ref: '#/components/schemas/PartialObject'
+                                    - properties:
+                                        allowedEvidenceIds:
+                                            items:
+                                                type: string
+                                            type: array
+                                        retrievalEvidence:
+                                            $ref: '#/components/schemas/RetrievalModelEnvelope'
+                                        retrievalValidation:
+                                            $ref: '#/components/schemas/RetrievalValidationInput'
+                                      type: object
+                                description: 此处只展开新增检索字段，不封闭各角色完整上下文。CLARIFY只返回最小题干上下文，不含公共检索/资料/回答历史；TRAINING等角色另按实际处理器构造。
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
@@ -3945,7 +4399,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/interview.go:356
+            x-source-file: server/internal/app/interview.go:368
             x-transport: Go
     /internal/interviews/{id}/plan:
         post:
@@ -3963,9 +4417,12 @@ paths:
                             structureOnly:
                                 summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                 value:
-                                    expectedVersion: 1
-                                    inputPlanHash: illustrative-value
                                     requestId: example-request-0001
+                                    retrievalPackage:
+                                        interviewId: example-object-id
+                                        interviewVersion: {}
+                                        role: {}
+                                    sourceUnavailable: false
                         schema:
                             $ref: '#/components/schemas/AppPlanProposal'
                 required: true
@@ -3978,9 +4435,9 @@ paths:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
                                         interview:
-                                            deleted: false
-                                            deletedAt: "2030-01-01T00:00:00Z"
-                                            direction: illustrative-value
+                                            assessmentDependencies: {}
+                                            retrievalInvalidated: false
+                                            retrievalPackages: {}
                                         persisted: false
                                         replayed: false
                             schema:
@@ -4004,7 +4461,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/plan_agent.go:64
+            x-source-file: server/internal/app/plan_agent.go:73
             x-transport: Go
     /internal/interviews/{id}/plan-context:
         get:
@@ -4022,9 +4479,33 @@ paths:
                             examples:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
-                                    value: {}
+                                    value:
+                                        allowedEvidenceIds: []
+                                        retrievalEvidence:
+                                            items: []
+                                            purpose: MODEL
+                                            role: PLAN
+                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
+                                            vectorAvailable: false
+                                        retrievalValidation:
+                                            expectedVersion: 1
+                                            packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            role: PLAN
+                                            scope: illustrative-value
                             schema:
-                                $ref: '#/components/schemas/PartialObject'
+                                allOf:
+                                    - $ref: '#/components/schemas/PartialObject'
+                                    - properties:
+                                        allowedEvidenceIds:
+                                            items:
+                                                type: string
+                                            type: array
+                                        retrievalEvidence:
+                                            $ref: '#/components/schemas/RetrievalModelEnvelope'
+                                        retrievalValidation:
+                                            $ref: '#/components/schemas/RetrievalValidationInput'
+                                      type: object
+                                description: 此处只展开新增检索字段，不封闭各角色完整上下文。CLARIFY只返回最小题干上下文，不含公共检索/资料/回答历史；TRAINING等角色另按实际处理器构造。
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
@@ -4035,7 +4516,59 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/plan_agent.go:51
+            x-source-file: server/internal/app/plan_agent.go:56
+            x-transport: Go
+    /internal/interviews/{id}/retrieval/validate:
+        post:
+            description: 服务token+本人Cookie；复核本场版本、角色scope、证据包hash及当前来源/用途/版本。来源变化立即拒绝；此入口不允许自选检索SQL、URL或私人资料。
+            operationId: postInternalInterviewsIdRetrievalValidate
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        examples:
+                            structureOnly:
+                                summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                value:
+                                    expectedVersion: 1
+                                    packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                    role: PLAN
+                                    scope: illustrative-value
+                        schema:
+                            $ref: '#/components/schemas/RetrievalValidationInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        valid: true
+                            schema:
+                                properties:
+                                    valid:
+                                        const: true
+                                required:
+                                    - valid
+                                type: object
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            security:
+                - serviceToken: []
+                  sessionCookie: []
+            summary: 内部发送模型前复核冻结公共检索依赖
+            tags:
+                - Internal
+            x-internal: true
+            x-source-file: server/internal/app/retrieval_evidence.go:145
             x-transport: Go
     /internal/jobs/{id}/analysis:
         post:
@@ -4170,7 +4703,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/bootstrap/runtime.go:146
+            x-source-file: server/internal/bootstrap/runtime.go:148
             x-transport: Go
     /internal/model-lease:
         post:
@@ -4207,7 +4740,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/bootstrap/runtime.go:179
+            x-source-file: server/internal/bootstrap/runtime.go:181
             x-transport: Go
     /internal/model-runs:
         post:
@@ -4283,7 +4816,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/bootstrap/runtime.go:158
+            x-source-file: server/internal/bootstrap/runtime.go:160
             x-transport: Go
     /internal/resumes/{id}/analysis:
         post:
@@ -4400,7 +4933,7 @@ paths:
             summary: 本人面试列表
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:111
+            x-source-file: server/internal/app/interview.go:121
             x-transport: Go
         post:
             operationId: postInterviews
@@ -4425,9 +4958,9 @@ paths:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
-                                        deleted: false
-                                        deletedAt: "2030-01-01T00:00:00Z"
-                                        direction: illustrative-value
+                                        assessmentDependencies: {}
+                                        retrievalInvalidated: false
+                                        retrievalPackages: {}
                             schema:
                                 $ref: '#/components/schemas/AppInterview'
                     description: Plan and rubric versions frozen
@@ -4436,7 +4969,7 @@ paths:
             summary: 创建未确认的计划与固定配置快照
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:130
+            x-source-file: server/internal/app/interview.go:140
             x-transport: Go
     /interviews/{id}:
         delete:
@@ -4481,9 +5014,9 @@ paths:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
-                                        deleted: false
-                                        deletedAt: "2030-01-01T00:00:00Z"
-                                        direction: illustrative-value
+                                        assessmentDependencies: {}
+                                        retrievalInvalidated: false
+                                        retrievalPackages: {}
                             schema:
                                 $ref: '#/components/schemas/AppInterview'
                     description: Authorized persisted interview
@@ -4494,7 +5027,7 @@ paths:
             summary: 读取正式持久化面试状态
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:122
+            x-source-file: server/internal/app/interview.go:132
             x-transport: Go
     /interviews/{id}/assistance:
         post:
@@ -4534,7 +5067,7 @@ paths:
             summary: BFF训练提示/参考/反馈或受限澄清
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:106
+            x-source-file: apps/bff/src/server.ts:123
             x-transport: BFF
     /interviews/{id}/complexity:
         put:
@@ -4564,9 +5097,9 @@ paths:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
-                                        deleted: false
-                                        deletedAt: "2030-01-01T00:00:00Z"
-                                        direction: illustrative-value
+                                        assessmentDependencies: {}
+                                        retrievalInvalidated: false
+                                        retrievalPackages: {}
                             schema:
                                 $ref: '#/components/schemas/AppInterview'
                     description: User complexity explanation saved
@@ -4577,7 +5110,7 @@ paths:
             summary: 保存本人Big-O解释
             tags:
                 - Interviews
-            x-source-file: server/internal/app/coding.go:144
+            x-source-file: server/internal/app/coding.go:143
             x-transport: Go
     /interviews/{id}/control:
         post:
@@ -4607,9 +5140,9 @@ paths:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
-                                        deleted: false
-                                        deletedAt: "2030-01-01T00:00:00Z"
-                                        direction: illustrative-value
+                                        assessmentDependencies: {}
+                                        retrievalInvalidated: false
+                                        retrievalPackages: {}
                             schema:
                                 $ref: '#/components/schemas/AppInterview'
                     description: State transition accepted
@@ -4620,7 +5153,7 @@ paths:
             summary: 暂停/恢复/切训练/编程/结束/取消
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:355
+            x-source-file: server/internal/app/interview.go:367
             x-transport: Go
     /interviews/{id}/generate:
         post:
@@ -4651,7 +5184,11 @@ paths:
                         text/event-stream:
                             schema:
                                 type: string
-                    description: meta/stage/question/done/error整题结构SSE；连接内sequence递增。done仅Go持久化成功后persisted=true；无逐token delta/citation或跨连接重放。
+                            x-event-schemas:
+                                - $ref: '#/components/schemas/StreamEnvelope'
+                                - $ref: '#/components/schemas/StreamDelta'
+                                - $ref: '#/components/schemas/StreamCitation'
+                    description: meta/stage/delta/question/citation/done/error SSE及注释心跳。delta仅顶层题干草稿tentative=true，可reset；question和citation只在Go提交后发送，done仅Go持久化成功后persisted=true。连接内sequence递增；无跨连接token重放，草稿不等于稳定记录。真实外部模型语义质量未验。
                 "409":
                     description: State conflict
                 "503":
@@ -4661,7 +5198,55 @@ paths:
             summary: BFF动态面试官SSE（整题结构输出）
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:136
+            x-source-file: apps/bff/src/server.ts:185
+            x-transport: BFF
+    /interviews/{id}/intent:
+        post:
+            description: 先按显式按钮/严格规则，不能明确时才调用有界模型分类；低于0.85置信度降为AMBIGUOUS。前后检查当前owner/expectedVersion/状态，正式HINT/REFERENCE/FEEDBACK拒绝403；非ANSWER需另明确确认。未配置模型时规则可用，需模型分类则明确503。requestId用于本次模型追踪，不是持久化分类重放收据。
+            operationId: postInterviewsIdIntent
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        examples:
+                            structureOnly:
+                                summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                value:
+                                    expectedVersion: 1
+                                    requestId: example-request-0001
+                                    text: illustrative-value
+                        schema:
+                            $ref: '#/components/schemas/IntentInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        confidence: 1
+                                        expectedVersion: 1
+                                        intent: ANSWER
+                                        message: illustrative-value
+                                        persisted: false
+                                        requiresConfirmation: false
+                                        source: EXPLICIT
+                            schema:
+                                $ref: '#/components/schemas/IntentDecision'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: BFF当前输入意图建议（不保存回答、不执行操作）
+            tags:
+                - BFF
+            x-source-file: apps/bff/src/server.ts:142
             x-transport: BFF
     /interviews/{id}/plan/confirm:
         post:
@@ -4692,9 +5277,9 @@ paths:
                                 structureOnly:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
-                                        deleted: false
-                                        deletedAt: "2030-01-01T00:00:00Z"
-                                        direction: illustrative-value
+                                        assessmentDependencies: {}
+                                        retrievalInvalidated: false
+                                        retrievalPackages: {}
                             schema:
                                 $ref: '#/components/schemas/AppInterview'
                     description: 成功；响应结构片段以schema为准
@@ -4703,7 +5288,7 @@ paths:
             summary: 用户确认当前计划hash
             tags:
                 - Interviews
-            x-source-file: server/internal/app/plan_agent.go:118
+            x-source-file: server/internal/app/plan_agent.go:132
             x-transport: Go
     /interviews/{id}/plan/generate:
         post:
@@ -4734,9 +5319,9 @@ paths:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
                                         interview:
-                                            deleted: false
-                                            deletedAt: "2030-01-01T00:00:00Z"
-                                            direction: illustrative-value
+                                            assessmentDependencies: {}
+                                            retrievalInvalidated: false
+                                            retrievalPackages: {}
                                         persisted: false
                                         replayed: false
                             schema:
@@ -4756,7 +5341,7 @@ paths:
             summary: BFF Plan Agent定制允许槽位目标
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:97
+            x-source-file: apps/bff/src/server.ts:114
             x-transport: BFF
     /interviews/{id}/report:
         post:
@@ -4791,7 +5376,7 @@ paths:
             summary: 根据已保存评估与固定证据建立报告版本
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:417
+            x-source-file: server/internal/app/interview.go:442
             x-transport: Go
     /interviews/{id}/review:
         post:
@@ -4841,7 +5426,7 @@ paths:
             summary: BFF Report Agent评价并保存评估记录
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:116
+            x-source-file: apps/bff/src/server.ts:133
             x-transport: BFF
     /interviews/{id}/runs/{runId}/failure:
         post:
@@ -4889,7 +5474,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/interview.go:392
+            x-source-file: server/internal/app/interview.go:417
             x-transport: Go
     /interviews/{id}/runs/{runId}/result:
         post:
@@ -4937,7 +5522,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/app/interview.go:391
+            x-source-file: server/internal/app/interview.go:416
             x-transport: Go
     /interviews/{id}/start:
         post:
@@ -4970,14 +5555,14 @@ paths:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
                                         interview:
-                                            deleted: false
-                                            deletedAt: {}
-                                            direction: illustrative-value
+                                            assessmentDependencies: {}
+                                            retrievalInvalidated: false
+                                            retrievalPackages: {}
                                         replayed: false
                                         run:
                                             id: {}
-                                            requestId: example-request-0001
-                                            status: {}
+                                            inputVersion: {}
+                                            retrievalPackage: {}
                             schema:
                                 $ref: '#/components/schemas/RunResponse'
                     description: Idempotent generation run
@@ -4988,7 +5573,7 @@ paths:
             summary: 确认计划后领取幂等生成run
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:223
+            x-source-file: server/internal/app/interview.go:233
             x-transport: Go
     /interviews/{id}/submissions:
         get:
@@ -5021,7 +5606,7 @@ paths:
             summary: 本人不可变代码与受限attempt列表
             tags:
                 - Interviews
-            x-source-file: server/internal/app/coding.go:65
+            x-source-file: server/internal/app/coding.go:64
             x-transport: Go
     /interviews/{id}/submissions/{submissionId}:
         post:
@@ -5089,7 +5674,7 @@ paths:
             summary: 保存不可变提交或新attempt
             tags:
                 - Interviews
-            x-source-file: server/internal/app/coding.go:78
+            x-source-file: server/internal/app/coding.go:77
             x-transport: Go
     /interviews/{id}/turns:
         post:
@@ -5123,9 +5708,9 @@ paths:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value:
                                         interview:
-                                            deleted: {}
-                                            deletedAt: {}
-                                            direction: {}
+                                            assessmentDependencies: {}
+                                            retrievalInvalidated: {}
+                                            retrievalPackages: {}
                                         replayed: false
                                         run: {}
                             schema:
@@ -5150,7 +5735,7 @@ paths:
             summary: 先保存回答再尝试领取下一run
             tags:
                 - Interviews
-            x-source-file: server/internal/app/interview.go:271
+            x-source-file: server/internal/app/interview.go:283
             x-transport: Go
     /jobs:
         get:
@@ -5302,7 +5887,7 @@ paths:
             summary: BFF按本次明确授权分析JD
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:86
+            x-source-file: apps/bff/src/server.ts:103
             x-transport: BFF
     /jobs/{id}/requirements/confirm:
         post:
@@ -5512,7 +6097,7 @@ paths:
             summary: 当前许可公共知识检索
             tags:
                 - Knowledge
-            x-source-file: server/internal/modules/retrieval/service.go:105
+            x-source-file: server/internal/modules/retrieval/service.go:197
             x-transport: Go
     /me:
         get:
@@ -5540,7 +6125,7 @@ paths:
             summary: 当前会话账号
             tags:
                 - Me
-            x-source-file: server/internal/app/server.go:216
+            x-source-file: server/internal/app/server.go:228
             x-transport: Go
     /memory:
         get:
@@ -6892,7 +7477,7 @@ paths:
             summary: 本人报告版本列表
             tags:
                 - Reports
-            x-source-file: server/internal/app/interview.go:418
+            x-source-file: server/internal/app/interview.go:443
             x-transport: Go
     /reports/{id}:
         get:
@@ -6925,7 +7510,7 @@ paths:
             summary: 本人报告及档案
             tags:
                 - Reports
-            x-source-file: server/internal/app/assessment.go:192
+            x-source-file: server/internal/app/assessment.go:224
             x-transport: Go
     /reports/{id}/suggestions/{suggestionId}:
         post:
@@ -6968,7 +7553,7 @@ paths:
             summary: 接受/忽略报告建议草稿
             tags:
                 - Reports
-            x-source-file: server/internal/app/assessment.go:199
+            x-source-file: server/internal/app/assessment.go:231
             x-transport: Go
     /resumes:
         get:
@@ -7149,7 +7734,7 @@ paths:
             summary: BFF Resume Agent生成待确认提案
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:77
+            x-source-file: apps/bff/src/server.ts:94
             x-transport: BFF
     /resumes/{id}/confirm:
         post:
@@ -7243,6 +7828,184 @@ paths:
             tags:
                 - Resumes
             x-source-file: server/internal/app/resources.go:129
+            x-transport: Go
+    /resumes/{id}/file:
+        delete:
+            description: 仅本人Cookie，不授予普通后台capability或内部token额外读取权。MySQL原始BLOB，单文件10MiB、JSON14MiB、每账号100MiB；每版本只一份不可变原文件，精确请求重放，否则409；源/账号删除同事务清字节与识别元数据，墓碑阻止迟到重写。详见docs/file-store.md。
+            operationId: deleteResumesIdFile
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        accessRevoked: true
+                                        onlineFileCleared: true
+                                        status: DELETED
+                            schema:
+                                $ref: '#/components/schemas/DocumentfileDeleteResult'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 删除原文件并保留独立修正文
+            tags:
+                - Resumes
+            x-source-file: server/internal/modules/documentfile/handler.go:109
+            x-transport: Go
+        get:
+            description: 仅本人Cookie，不授予普通后台capability或内部token额外读取权。MySQL原始BLOB，单文件10MiB、JSON14MiB、每账号100MiB；每版本只一份不可变原文件，精确请求重放，否则409；源/账号删除同事务清字节与识别元数据，墓碑阻止迟到重写。详见docs/file-store.md。
+            operationId: getResumesIdFile
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        bytes: 1
+                                        createdAt: "2030-01-01T00:00:00Z"
+                                        filename: original.txt
+                                        id: illustrative-value
+                                        mediaType: illustrative-value
+                                        resumeTextHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                        resumeVersionId: example-object-id
+                                        sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+                                        status: STORED
+                            schema:
+                                $ref: '#/components/schemas/DocumentfileMetadata'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 本人原文件元数据
+            tags:
+                - Resumes
+            x-source-file: server/internal/modules/documentfile/handler.go:81
+            x-transport: Go
+        post:
+            description: 仅本人Cookie，不授予普通后台capability或内部token额外读取权。MySQL原始BLOB，单文件10MiB、JSON14MiB、每账号100MiB；每版本只一份不可变原文件，精确请求重放，否则409；源/账号删除同事务清字节与识别元数据，墓碑阻止迟到重写。详见docs/file-store.md。
+            operationId: postResumesIdFile
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        examples:
+                            structureOnly:
+                                summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                value:
+                                    base64: bXkgb3JpZ2luYWwgdGV4dA==
+                                    filename: original.txt
+                                    requestId: example-request-0001
+                        schema:
+                            $ref: '#/components/schemas/DocumentfileUploadInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        file:
+                                            bytes: 1
+                                            createdAt: "2030-01-01T00:00:00Z"
+                                            filename: original.txt
+                                            id: illustrative-value
+                                            mediaType: illustrative-value
+                                            resumeTextHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            resumeVersionId: example-object-id
+                                            sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            status: STORED
+                                        replayed: false
+                            schema:
+                                $ref: '#/components/schemas/DocumentfileUploadResult'
+                    description: 同请求、文件hash及文本版本精确重放
+                "201":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        file:
+                                            bytes: 1
+                                            createdAt: "2030-01-01T00:00:00Z"
+                                            filename: original.txt
+                                            id: illustrative-value
+                                            mediaType: illustrative-value
+                                            resumeTextHash: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            resumeVersionId: example-object-id
+                                            sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+                                            status: STORED
+                                        replayed: false
+                            schema:
+                                $ref: '#/components/schemas/DocumentfileUploadResult'
+                    description: 新不可变原文件
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 保存本人不可变原始资料文件
+            tags:
+                - Resumes
+            x-source-file: server/internal/modules/documentfile/handler.go:41
+            x-transport: Go
+    /resumes/{id}/file/content:
+        get:
+            description: 每次复核当前owner/账号/源版本；attachment/no-store/nosniff/CSP sandbox，下载前重新核对字节数和SHA256，不生成永久公开URL。四并发下载上限。
+            operationId: getResumesIdFileContent
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/octet-stream:
+                            schema:
+                                format: binary
+                                type: string
+                    description: 本人原始字节，经当前授权和完整性检查；安全attachment，不作页面HTML预览。
+                    headers:
+                        Cache-Control:
+                            schema:
+                                const: no-store
+                        Content-Disposition:
+                            description: attachment及受控文件名
+                            schema:
+                                type: string
+                        Content-Security-Policy:
+                            schema:
+                                const: sandbox; default-src 'none'
+                        X-Content-Type-Options:
+                            schema:
+                                const: nosniff
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 本人受控原文件下载
+            tags:
+                - Resumes
+            x-source-file: server/internal/modules/documentfile/handler.go:89
             x-transport: Go
     /tasks:
         get:

@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-11-14T05:48:14.178Z",
+  "status": "passed",
+  "scope": "Full Go suite with real isolated MySQL/Redis/RabbitMQ credentials. No real Judge/model/browser.",
+  "durationMs": 38108,
+  "passedTests": 93,
+  "skippedTests": [],
+  "failed": [],
+  "checks": [
+    {
+      "command": "vet ./...",
+      "exitCode": 0,
+      "durationMs": 1981
+    },
+    {
+      "command": "build -o C:/Users/lin/Documents/Codex/2026-11-13/gen/work/careerlab-delivery-api.exe ./cmd/api",
+      "exitCode": 0,
+      "durationMs": 1934
+    },
+    {
+      "command": "build -o C:/Users/lin/Documents/Codex/2026-11-13/gen/work/judge-gateway.exe ./cmd/judge-gateway",
+      "exitCode": 0,
+      "durationMs": 1584
+    }
+  ]
+}

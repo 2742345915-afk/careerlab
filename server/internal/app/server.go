@@ -93,22 +93,34 @@ func (s *Server) StorageName() string {
 	return "atomic-json-development"
 }
 func (s *Server) view(ctx context.Context, fn func(Data) error) error {
+	checked := func(d Data) error {
+		if err := maskRetrievalDependencies(ctx, &d); err != nil {
+			return err
+		}
+		return fn(d)
+	}
 	if pg, ok := s.db.(*mysqlStore); ok {
-		return pg.ViewContext(ctx, fn)
+		return pg.ViewContext(ctx, checked)
 	}
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	return s.db.View(fn)
+	return s.db.View(checked)
 }
 func (s *Server) update(ctx context.Context, fn func(*Data) error) error {
+	checked := func(d *Data) error {
+		if err := maskRetrievalDependencies(ctx, d); err != nil {
+			return err
+		}
+		return fn(d)
+	}
 	if pg, ok := s.db.(*mysqlStore); ok {
-		return pg.UpdateContext(ctx, fn)
+		return pg.UpdateContext(ctx, checked)
 	}
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	return s.db.Update(fn)
+	return s.db.Update(checked)
 }
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
