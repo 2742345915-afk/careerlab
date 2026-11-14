@@ -1,0 +1,11 @@
+# Isolated Judge gateway contract
+
+`HTTP` is an authenticated client for an independently deployed execution facility. It never starts a shell, compiler, runtime or container in the Go API/BFF process. Configuring this client does not establish that the remote facility is safe. Deployment still needs separate isolation review, no network, restricted CPU/wall time/memory/processes/files/output, no application mounts or credentials, and hidden-test leakage tests.
+
+The configured gateway URL must use HTTPS; loopback HTTP is accepted for explicit tests. The client sends its server-only bearer credential, denies redirects and limits responses to 64 KiB. Gateway error bodies, stdout, stderr, compile logs, hidden input and expected values are never included in application errors or public attempt records.
+
+`POST /v1/executions` accepts `ExecutionSpec`. `Idempotency-Key` and `idempotencyKey` both contain the immutable attempt ID. The gateway must deduplicate this key, validate its own allowlist for exact runtime images and limits, and execute the server-owned driver with candidate code in `/*{{CANDIDATE_CODE}}*/`. It returns `{ "token": "opaque-safe-token" }`. Tokens may contain only ASCII letters, digits, `_` and `-`, from 8 to 256 characters. The token is stored only in the private dispatch table.
+
+`GET /v1/executions/{token}` returns the restricted `Result` DTO. Every response echoes attempt ID, code hash and exact runtime/test-set/comparator versions. `state` is `QUEUED`, `RUNNING` or `FINISHED`. Terminal outcomes are `PASSED`, `WRONG_ANSWER`, `COMPILE_ERROR`, `RUNTIME_ERROR`, `TIME_LIMIT`, `MEMORY_LIMIT`, `OUTPUT_LIMIT`, `SYSTEM_ERROR` and `CANCELLED`. Terminal results include a 64-character hex result digest, total test count, passed count, nonnegative time and memory. `PASSED` requires every fixed test to pass. The business service rejects mismatches as system errors. No browser-provided URL, driver, tests, comparator or build flags are accepted.
+
+The initial protocol supplies one original missing-integer problem, Go/JavaScript function templates, a fixed integer JSON comparator, three sample cases and a separate formal set. This is a development protocol, not a complete algorithm catalog or security certification. Tests in this repository use explicit doubles; they do not execute candidate code or prove a real Judge correct.

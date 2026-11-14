@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+registry: https://registry.npmjs.org/
+storeDir: .pnpm-store
+cacheDir: .npm-cache
+strictPeerDependencies: true
+saveExact: true
+verifyDepsBeforeRun: false
+allowBuilds:
+  esbuild: true
+  core-js: false

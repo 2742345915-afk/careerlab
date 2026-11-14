@@ -1,0 +1,19 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4.2.2
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: careerlab
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set a generated RabbitMQ password in a local environment file}
+      RABBITMQ_DEFAULT_VHOST: careerlab
+    ports:
+      - "127.0.0.1:5672:5672"
+    volumes:
+      - careerlab-rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+volumes:
+  careerlab-rabbitmq:

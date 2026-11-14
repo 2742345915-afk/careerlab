@@ -1,0 +1,93 @@
+# Deploy only inside a dedicated, reviewed Linux VM/node. This file does not
+# demonstrate an isolation boundary or authorize running it on the business host.
+# All images must be reviewed, digest-pinned operator inputs; no latest defaults.
+name: careerlab-isolated-judge
+services:
+  gateway:
+    profiles: [isolated-node-reviewed]
+    build:
+      context: ../../server
+      dockerfile: ../deploy/judge/Dockerfile.gateway
+      args:
+        GO_BUILDER_IMAGE: ${GO_BUILDER_IMAGE:?set reviewed builder image at sha256 digest}
+        GATEWAY_RUNTIME_IMAGE: ${GATEWAY_RUNTIME_IMAGE:?set reviewed nonroot runtime image at sha256 digest}
+    restart: unless-stopped
+    env_file: gateway.env
+    environment:
+      JUDGE_GATEWAY_ADDR: 0.0.0.0:8090
+      JUDGE0_URL: http://judge0-server:2358
+      JUDGE_GATEWAY_REDIS_URL: redis://gateway-redis:6379/0
+    ports: ["127.0.0.1:8090:8090"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    depends_on: [gateway-redis, judge0-server]
+    networks: [control]
+  gateway-redis:
+    profiles: [isolated-node-reviewed]
+    image: ${REDIS_IMAGE:?set reviewed Redis image at sha256 digest}
+    command: [redis-server, --appendonly, "yes", --appendfsync, always, --maxmemory-policy, noeviction]
+    restart: unless-stopped
+    volumes: [gateway-redis-data:/data]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    networks: [control]
+  judge0-server:
+    profiles: [isolated-node-reviewed]
+    image: ${JUDGE0_IMAGE:?set security-reviewed Judge0 image at sha256 digest}
+    restart: unless-stopped
+    env_file: judge0.env
+    environment:
+      ENABLE_NETWORK: "false"
+      ALLOW_ENABLE_NETWORK: "false"
+      REDIS_HOST: judge0-redis
+      POSTGRES_HOST: judge0-db
+    depends_on: [judge0-db, judge0-redis]
+    networks: [control, sandbox-control]
+  judge0-worker:
+    profiles: [isolated-node-reviewed]
+    image: ${JUDGE0_IMAGE:?set security-reviewed Judge0 image at sha256 digest}
+    command: ["./scripts/workers"]
+    # Judge0/isolate needs elevated isolation setup. This is precisely why the
+    # whole stack belongs on a separate reviewed VM, with no business mounts.
+    privileged: true
+    restart: unless-stopped
+    env_file: judge0.env
+    environment:
+      ENABLE_NETWORK: "false"
+      ALLOW_ENABLE_NETWORK: "false"
+      REDIS_HOST: judge0-redis
+      POSTGRES_HOST: judge0-db
+    depends_on: [judge0-db, judge0-redis]
+    mem_limit: 2g
+    cpus: 2
+    networks: [sandbox-control]
+  judge0-db:
+    profiles: [isolated-node-reviewed]
+    # This is Judge0's third-party execution metadata dependency. CareerLab
+    # business data stays in its configured MySQL database; it is not mounted.
+    image: ${JUDGE0_POSTGRES_IMAGE:?set Judge0-compatible reviewed PostgreSQL image at sha256 digest}
+    restart: unless-stopped
+    env_file: judge0.env
+    volumes: [judge0-db-data:/var/lib/postgresql/data]
+    networks: [sandbox-control]
+  judge0-redis:
+    profiles: [isolated-node-reviewed]
+    image: ${REDIS_IMAGE:?set reviewed Redis image at sha256 digest}
+    restart: unless-stopped
+    command: [redis-server, --appendonly, "yes", --appendfsync, always]
+    volumes: [judge0-redis-data:/data]
+    networks: [sandbox-control]
+networks:
+  control:
+    internal: true
+  sandbox-control:
+    internal: true
+volumes:
+  gateway-redis-data:
+  judge0-db-data:
+  judge0-redis-data:

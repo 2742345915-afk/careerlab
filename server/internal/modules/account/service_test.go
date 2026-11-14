@@ -1,0 +1,172 @@
+package account
+
+import (
+	"context"
+	"errors"
+	"sync"
+	"testing"
+	"time"
+)
+
+type testState struct {
+	users    map[string]Credential
+	sessions map[string]Session
+}
+
+func (s testState) FindByEmail(email string) (Credential, bool) {
+	for _, u := range s.users {
+		if u.Email == email {
+			return u, true
+		}
+	}
+	return Credential{}, false
+}
+func (s testState) FindByID(id string) (Credential, bool) { u, ok := s.users[id]; return u, ok }
+func (s testState) FindSession(hash string) (Session, bool) {
+	v, ok := s.sessions[hash]
+	return v, ok
+}
+func (s testState) SaveCredential(c Credential)              { s.users[c.ID] = c }
+func (s testState) SaveSession(hash string, session Session) { s.sessions[hash] = session }
+func (s testState) DeleteSession(hash string)                { delete(s.sessions, hash) }
+
+type testRepository struct {
+	mu         sync.Mutex
+	state      testState
+	readError  error
+	writeError error
+}
+
+func newTestRepository() *testRepository {
+	return &testRepository{state: testState{users: map[string]Credential{}, sessions: map[string]Session{}}}
+}
+func (r *testRepository) View(ctx context.Context, fn func(Reader) error) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if r.readError != nil {
+		return r.readError
+	}
+	return fn(r.state)
+}
+func (r *testRepository) Update(ctx context.Context, fn func(Writer) error) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	next := testState{users: map[string]Credential{}, sessions: map[string]Session{}}
+	for id, user := range r.state.users {
+		next.users[id] = user
+	}
+	for hash, session := range r.state.sessions {
+		next.sessions[hash] = session
+	}
+	if err := fn(next); err != nil {
+		return err
+	}
+	if r.writeError != nil {
+		return r.writeError
+	}
+	r.state = next
+	return nil
+}
+
+func TestPersistenceFailureDoesNotIssueAccountOrSession(t *testing.T) {
+	repo := newTestRepository()
+	service := New(repo)
+	storageFailure := errors.New("commit failed")
+	repo.writeError = storageFailure
+	result, err := service.Register(context.Background(), Registration{Email: "Alice@example.test", Name: "Alice", Password: "correct-horse-battery-123"})
+	if !errors.Is(err, storageFailure) || result.Token != "" || result.User.ID != "" {
+		t.Fatalf("commit failure leaked authentication: result=%+v err=%v", result, err)
+	}
+	if len(repo.state.users) != 0 || len(repo.state.sessions) != 0 {
+		t.Fatal("registration was partially committed")
+	}
+	repo.writeError = nil
+	auth, err := service.Register(context.Background(), Registration{Email: "Alice@example.test", Name: "Alice", Password: "correct-horse-battery-123"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	repo.writeError = storageFailure
+	result, err = service.Login(context.Background(), Login{Email: auth.User.Email, Password: "correct-horse-battery-123"})
+	if !errors.Is(err, storageFailure) || result.Token != "" || len(repo.state.sessions) != 1 {
+		t.Fatalf("failed login commit issued a session: result=%+v err=%v", result, err)
+	}
+	if err := service.Logout(context.Background(), auth.Token); !errors.Is(err, storageFailure) {
+		t.Fatal(err)
+	}
+	if _, err := service.Authenticate(context.Background(), auth.Token); err != nil {
+		t.Fatal("failed revocation must not pretend it committed")
+	}
+}
+
+func TestConcurrentRegistrationAndExpiringRevokedSessions(t *testing.T) {
+	repo := newTestRepository()
+	service := New(repo)
+	now := time.Date(2026, 11, 14, 0, 0, 0, 0, time.UTC)
+	service.now = func() time.Time { return now }
+	type attempt struct {
+		auth Authentication
+		err  error
+	}
+	results := make(chan attempt, 2)
+	for _, email := range []string{"Alice@example.test", " alice@EXAMPLE.test "} {
+		go func(email string) {
+			a, err := service.Register(context.Background(), Registration{Email: email, Name: " Alice ", Password: "correct-horse-battery-123"})
+			results <- attempt{a, err}
+		}(email)
+	}
+	var auth Authentication
+	success, conflict := 0, 0
+	for i := 0; i < 2; i++ {
+		r := <-results
+		if r.err == nil {
+			success++
+			auth = r.auth
+		} else if errors.Is(r.err, ErrUnavailableAccount) {
+			conflict++
+		} else {
+			t.Fatal(r.err)
+		}
+	}
+	if success != 1 || conflict != 1 || len(repo.state.users) != 1 || len(repo.state.sessions) != 1 {
+		t.Fatal("duplicate normalized email created multiple users or sessions")
+	}
+	if auth.User.Email != "alice@example.test" || auth.User.Name != "Alice" {
+		t.Fatal(auth.User)
+	}
+	if _, exists := repo.state.sessions[auth.Token]; exists {
+		t.Fatal("raw token persisted")
+	}
+	if _, err := service.Authenticate(context.Background(), auth.Token); err != nil {
+		t.Fatal(err)
+	}
+	now = auth.ExpiresAt
+	if _, err := service.Authenticate(context.Background(), auth.Token); !errors.Is(err, ErrUnauthenticated) {
+		t.Fatal("session valid at exact expiry", err)
+	}
+	now = now.Add(-time.Second)
+	if err := service.Logout(context.Background(), auth.Token); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.Authenticate(context.Background(), auth.Token); !errors.Is(err, ErrUnauthenticated) {
+		t.Fatal("revoked session still authenticated", err)
+	}
+}
+
+func TestStorageReadFailureIsNotDisguisedAsInvalidPassword(t *testing.T) {
+	repo := newTestRepository()
+	storageFailure := errors.New("database unavailable")
+	repo.readError = storageFailure
+	service := New(repo)
+	if _, err := service.Login(context.Background(), Login{Email: "alice@example.test", Password: "invalid-password"}); !errors.Is(err, storageFailure) {
+		t.Fatal(err)
+	}
+	if _, err := service.Authenticate(context.Background(), "server-issued-token"); !errors.Is(err, storageFailure) {
+		t.Fatal(err)
+	}
+}

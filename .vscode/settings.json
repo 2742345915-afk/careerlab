@@ -1,0 +1,29 @@
+{
+  "go.goroot": "C:/Users/lin/AppData/Local/Programs/Go",
+  "go.toolsGopath": "C:/Users/lin/go",
+  "go.alternateTools": {
+    "go": "C:/Users/lin/AppData/Local/Programs/Go/bin/go.exe",
+    "gopls": "C:/Users/lin/go/bin/gopls.exe",
+    "dlv": "C:/Users/lin/go/bin/dlv.exe"
+  },
+  "go.useLanguageServer": true,
+  "go.toolsEnvVars": {
+    "GOPROXY": "https://goproxy.cn,direct"
+  },
+  "terminal.integrated.env.windows": {
+    "PATH": "C:/Users/lin/AppData/Local/Programs/Go/bin;C:/Users/lin/go/bin;${env:PATH}"
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestOnTriggerCharacters": true
+  }
+}

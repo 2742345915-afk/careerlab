@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Go: test all",
+      "type": "process",
+      "command": "C:/Users/lin/AppData/Local/Programs/Go/bin/go.exe",
+      "args": ["test", "./..."],
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "group": "test",
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "Go: build API",
+      "type": "process",
+      "command": "C:/Users/lin/AppData/Local/Programs/Go/bin/go.exe",
+      "args": ["build", "-o", "${workspaceFolder}/server/careerlab-api.exe", "./cmd/api"],
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$go"]
+    }
+  ]
+}

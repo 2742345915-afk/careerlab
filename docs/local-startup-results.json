@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-14T04:19:06.986Z",
+  "ownerLoginStatus": 200,
+  "sessionIdentityStatus": 200,
+  "consoleCapabilitiesStatus": 200,
+  "capabilities": {
+    "items": [
+      "audit.read",
+      "catalog.publish",
+      "catalog.write",
+      "grant.write",
+      "knowledge.import",
+      "knowledge.publish",
+      "knowledge.read",
+      "knowledge.review",
+      "source.write"
+    ]
+  },
+  "logoutStatus": 200,
+  "health": {
+    "databaseAvailable": true,
+    "judgeConfigured": false,
+    "modelConfigured": false,
+    "outboxWorkerConfigured": true,
+    "redisAvailable": true,
+    "status": "ok",
+    "storage": "mysql",
+    "version": "0.2.0"
+  },
+  "scope": "Real configured business MySQL/Redis with RabbitMQ enabled; HTTP checks only; no browser/model/Judge execution"
+}

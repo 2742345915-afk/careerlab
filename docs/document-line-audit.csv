@@ -1,0 +1,1323 @@
+﻿原始提取行号,PDF页码/边界后页,需求专题,当前状态,原始行文本（保留边界标记）,实现/证据路径,不足与解释
+1,1,文档与目录,需求输入,PAGES 75\n\n--- PAGE 1 ---\nCAREERLAB / PRODUCT REPORT,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+2,1,文档与目录,需求输入,产品设计与,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+3,1,文档与目录,需求输入,技术方案报告,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+4,1,文档与目录,需求输入,简历与经历驱动的,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+5,1,文档与目录,需求输入,个性化技术模拟面试平台,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+6,1,文档与目录,需求输入,详细整合版 v1.0 | 2026-11-10,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+7,1,文档与目录,需求输入,23 个正文专题,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+8,1,文档与目录,需求输入,28 张全尺寸设计板,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+9,1,文档与目录,需求输入,62 个计划页面或代表状态,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+10,1,文档与目录,需求输入,设计评审稿 · 非已实现产品,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+11,1,文档与目录,需求输入,学生个人项目，非东华大学官方系统。全部界面、分数与运行数据为概念示例。本文整合产品、技,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+12,1,文档与目录,需求输入,术和设计，不构成已经上线或验证效果的声明。,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+13,2,文档与目录,需求输入,前端 / Go 后端 / Agent 技术专章 · 一代单体到四代演进\n\n--- PAGE 2 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+14,2,文档与目录,需求输入,正文目录,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+15,2,文档与目录,需求输入,点击章节标题跳转。各项技术是设计基线，不代表已经实施或验证。,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+16,2,文档与目录,需求输入,01 执行摘要与关键决策 5,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+17,2,文档与目录,需求输入,02 用户、业务意义与验证假设 7,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+18,2,文档与目录,需求输入,03 产品范围、优先级与信息架构 9,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+19,2,文档与目录,需求输入,04 用户、角色与权限模型 11,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+20,2,文档与目录,需求输入,05 账号、简历、经历分析与岗位管理 12,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+21,2,文档与目录,需求输入,06 个性化面试计划与基础知识考核 14,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+22,2,文档与目录,需求输入,07 简历深挖与动态追问策略 16,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+23,2,文档与目录,需求输入,08 现场编程、抽题与复杂度分析 17,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+24,2,文档与目录,需求输入,09 参考评分、逐题档案与复习闭环 19,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+25,2,文档与目录,需求输入,10 真人共练、通知与协作 21,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+26,2,文档与目录,需求输入,11 完整管理后台与数据文档导入 22,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+27,2,文档与目录,需求输入,12 技术专章一：前端、Monorepo、微前端与多端 24,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+28,2,文档与目录,需求输入,13 技术专章二：Go 后端、BFF 与基础设施 27,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+29,2,文档与目录,需求输入,14 技术专章三：Agent、RAG、Memory 与模型工程 29,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+30,2,文档与目录,需求输入,15 目标架构、部署边界与项目目录 31,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+31,2,文档与目录,需求输入,16 数据模型、状态机与版本管理 34,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+32,2,文档与目录,需求输入,17 接口契约、SSE 与异步任务 36,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+33,2,文档与目录,需求输入,18 非功能要求、安全、隐私与运维 38,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+34,2,文档与目录,需求输入,19 测试、LLM-as-Judge 与质量评估 40,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+35,2,文档与目录,需求输入,20 一到四代路线与学习交付 41,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+36,2,文档与目录,需求输入,21 验收用例、试点与实施门槛 42,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+37,2,文档与目录,需求输入,22 全量设计图阅读说明与页面规则 44,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+38,2,文档与目录,需求输入,23 参考资料、术语与评审记录 46,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+39,3,文档与目录,需求输入,设计评审稿 · 概念图片与示例数据 2 / 75\n\n--- PAGE 3 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+40,3,文档与目录,需求输入,设计图索引,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+41,3,文档与目录,需求输入,28 张设计板均以横向专页嵌入；点击标题或使用 PDF 书签跳转。,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+42,3,文档与目录,需求输入,U01 账号与资料授权 48,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+43,3,文档与目录,需求输入,U02 用户工作台 49,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+44,3,文档与目录,需求输入,U03 简历资料与经历分析 50,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+45,3,文档与目录,需求输入,U04 岗位与投递管理 51,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+46,3,文档与目录,需求输入,U05 面试配置与计划确认 52,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+47,3,文档与目录,需求输入,U06 基础问答与简历深挖 53,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+48,3,文档与目录,需求输入,U07 在线编程考核 54,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+49,3,文档与目录,需求输入,U08 判题状态与复杂度解释 55,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+50,3,文档与目录,需求输入,U09 面试评分与报告总览 56,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+51,3,文档与目录,需求输入,U10 逐题与代码复盘 57,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+52,3,文档与目录,需求输入,U11 真人共练完整流程 58,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+53,3,文档与目录,需求输入,U12 复习待办与站内消息 59,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+54,3,文档与目录,需求输入,U13 偏好记忆与隐私 60,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+55,3,文档与目录,需求输入,U14 空状态与异常处理 61,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+56,3,文档与目录,需求输入,A01 后台概览与来源 62,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+57,3,文档与目录,需求输入,A02 资料导入与行级预检 63,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+58,3,文档与目录,需求输入,A03 导入与索引任务 64,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+59,3,文档与目录,需求输入,A04 面经原文对照审核 65,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+60,3,文档与目录,需求输入,A05 技术参考库与检索调试 66,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+61,3,文档与目录,需求输入,A06 算法题目录与版本 67,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+62,3,文档与目录,需求输入,A07 面试模板与评分规则 68,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+63,3,文档与目录,需求输入,A08 模型配置与运行 69,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+64,3,文档与目录,需求输入,A09 角色审计与隐私清理 70,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+65,3,文档与目录,需求输入,X01 Electron全功能桌面 71,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+66,3,文档与目录,需求输入,X02 RN首页资料与面试 72,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+67,3,文档与目录,需求输入,X03 RN复盘共练与隐私 73,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+68,3,文档与目录,需求输入,X04 后续评测与服务监控 74,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+69,3,文档与目录,需求输入,X05 后续Web与手机语音面试 75,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+70,4,文档与目录,需求输入,设计评审稿 · 概念图片与示例数据 3 / 75\n\n--- PAGE 4 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+71,4,文档与目录,需求输入,阅读说明,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+72,4,文档与目录,需求输入,个性化技术模拟面试平台 · 详细整合版 v1.0 · 2026-11-10,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+73,4,文档与目录,需求输入,本文是供项目作者评审、排期和后续实施使用的产品与架构设计，不是上线公告、运行报告或模型效果证,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+74,4,文档与目录,需求输入,明。开发负责人为项目作者本人；首批试点对象为本人及愿意参加的同学。项目是学生个人作品，不代表,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+75,4,文档与目录,需求输入,东华大学官方，也不限定使用者必须来自某一学校。,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+76,4,文档与目录,需求输入,本报告以会话中最新需求、目标架构 v0.2 和全量设计图 v2 为依据。原 v0.1 PRD 中“不做在线代码执行”“不,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+77,4,文档与目录,需求输入,以总分为功能”的早期范围已被后续需求替代。若图中文字、旧稿和本报告发生冲突，以本报告明确的业务,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+78,4,文档与目录,需求输入,规则为准；图中装饰、示例日期和数值不自动成为新需求。,docs/requirements-matrix.md,设计稿、索引及示例说明；无业务验收结论
+79,5,执行摘要与架构决策,部分落实,设计评审稿 · 概念图片与示例数据 4 / 75\n\n--- PAGE 5 ---\nCareerLab / 产品设计与技术方案 v1.0,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+80,5,执行摘要与架构决策,部分落实,01 执行摘要与关键决策,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+81,5,执行摘要与架构决策,部分落实,1.1 一句话定位,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+82,5,执行摘要与架构决策,部分落实,CareerLab 根据面试者的简历、项目经历、目标岗位和现场回答，组织基础知识、项目深挖、现场编程与,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+83,5,执行摘要与架构决策,部分落实,复杂度解释，最终形成带证据的参考评分和可持续复习的逐题档案。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+84,5,执行摘要与架构决策,部分落实,核心原则是：简历决定从哪里问，岗位决定必须覆盖什么，现场回答决定追问多深。平台不等于面经题库,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+85,5,执行摘要与架构决策,部分落实,随机抽题，也不以模拟某一家企业的“内部真实题库”为卖点。AI 全栈是作者的求职方向，不是平台向所有,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+86,5,执行摘要与架构决策,部分落实,用户强加的题纲。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+87,5,执行摘要与架构决策,部分落实,1.2 核心业务闭环,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+88,5,执行摘要与架构决策,部分落实,岗位与简历 → 经历分析确认 → 个性化考察计划,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+89,5,执行摘要与架构决策,部分落实,→ 基础知识 → 简历项目深挖 → 编程与复杂度,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+90,5,执行摘要与架构决策,部分落实,→ 证据化评价 → 综合参考分 → 逐题复盘,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+91,5,执行摘要与架构决策,部分落实,→ 用户确认改进项 → 下一次针对练习,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+92,5,执行摘要与架构决策,部分落实,辅助闭环为同学之间的真人共练：创建场次、报名、候补、实际练习、私人反馈。初代不自建视频会议或,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+93,5,执行摘要与架构决策,部分落实,学校场地审批。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+94,5,执行摘要与架构决策,部分落实,1.3 决策清单与状态,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+95,5,执行摘要与架构决策,部分落实,决策 本稿处理 性质,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+96,5,执行摘要与架构决策,部分落实,个性化而非固定岗位 支持基础知识与经历深挖，根据目标方 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+97,5,执行摘要与架构决策,部分落实,问卷 向调整,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+98,5,执行摘要与架构决策,部分落实,编程考核与复杂度 初代纳入，真实判题，不用模型猜测通 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+99,5,执行摘要与架构决策,部分落实,过,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+100,5,执行摘要与架构决策,部分落实,综合分与完整复盘 初代纳入；分数仅供练习参考 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+101,5,执行摘要与架构决策,部分落实,初代 Go 业务单体 模块化单体，后续逐步拆分 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+102,5,执行摘要与架构决策,部分落实,Monorepo、微前 初代保留，共享协议但独立发布 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+103,5,执行摘要与架构决策,部分落实,端、BFF,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+104,5,执行摘要与架构决策,部分落实,细粒度意图、RAG、 初代保留并提供可比较基线 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+105,5,执行摘要与架构决策,部分落实,Multi-Agent、,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+106,5,执行摘要与架构决策,部分落实,Memory,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+107,5,执行摘要与架构决策,部分落实,后台管理与资料导入 初代必须有，不靠手改数据库完成 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+108,5,执行摘要与架构决策,部分落实,Electron 与 Web 功能 同版本求职用户端完整覆盖，再增加桌 用户已明确,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+109,5,执行摘要与架构决策,部分落实,对齐 面能力,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+110,5,执行摘要与架构决策,部分落实,LangGraph.js 内嵌 为 Go 与官方 TS 生态兼容的建议基线 架构评审项,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+111,5,执行摘要与架构决策,部分落实,Node BFF,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+112,5,执行摘要与架构决策,部分落实,Gin、pgx、sqlc、 技术建议，实施时锁定具体兼容版本 技术评审项,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+113,5,执行摘要与架构决策,部分落实,Rspack 等,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+114,5,执行摘要与架构决策,部分落实,数字限制、题量与评 本稿给出统一初始值，试点前可审核调 产品默认项,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+115,5,执行摘要与架构决策,部分落实,分权重 整,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+116,6,执行摘要与架构决策,部分落实,设计评审稿 · 概念图片与示例数据 5 / 75\n\n--- PAGE 6 ---\nCareerLab / 产品设计与技术方案 v1.0,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+117,6,执行摘要与架构决策,部分落实,决策 本稿处理 性质,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+118,6,执行摘要与架构决策,部分落实,牛客、小红书面经获 设计受控来源适配器，许可未落实前不 外部前置条件,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+119,6,执行摘要与架构决策,部分落实,取 启用,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+120,6,执行摘要与架构决策,部分落实,Hot 100 题池 保留目标，题面/解析/测试使用范围须 外部前置条件,README.md;server/internal/bootstrap/runtime.go,仅项目原创固定题协议；第三方题许可、题库和安全Judge未完成
+121,6,执行摘要与架构决策,部分落实,落实,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+122,6,执行摘要与架构决策,部分落实,1.4 一代 Definition of Done,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+123,6,执行摘要与架构决策,部分落实,• 完成账号、岗位、资料版本与授权管理。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+124,6,执行摘要与架构决策,部分落实,• 用户能走完一次基础知识、经历深挖、编程、复杂度和复盘；岗位模板可显式配置不需要算法的面,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+125,6,执行摘要与架构决策,部分落实,试。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+126,6,执行摘要与架构决策,部分落实,• 流式输出能够处理中文跨分片、取消、超时、中断和已保存终态。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+127,6,执行摘要与架构决策,部分落实,• 每个正式问题、回答、代码快照、测试结果、参考分析与评分依据可回看。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+128,6,执行摘要与架构决策,部分落实,• 后台实际完成导入、预检、审核、批准、索引、撤回和版本管理。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+129,6,执行摘要与架构决策,部分落实,• Go 单体有数据归属、幂等、缓存、可靠消息、有界异步和基本追踪。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+130,6,执行摘要与架构决策,部分落实,• 代码进入独立执行设施，不在业务 API/BFF 进程中运行。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+131,6,执行摘要与架构决策,部分落实,• 两个候选人微应用独立构建发布，失败有隔离；管理端可独立访问。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+132,6,执行摘要与架构决策,部分落实,• 最少形成一轮个人真实使用和一份诚实的试点记录；未找到同学共练时明确标记该需求未验证。,README.md;server/internal/bootstrap/runtime.go,MySQL替换原PG遵循用户修订；仍有完整P0缺口
+133,7,用户与验证假设,待真实试点,设计评审稿 · 概念图片与示例数据 6 / 75\n\n--- PAGE 7 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+134,7,用户与验证假设,待真实试点,02 用户、业务意义与验证假设,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+135,7,用户与验证假设,待真实试点,2.1 目标用户,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+136,7,用户与验证假设,待真实试点,用户 典型需求 主要价值 不应作出的假设,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+137,7,用户与验证假设,待真实试点,准备实习或秋 不知道项目会被怎样追问，希望 基于真实经历发现表达和理解缺口 简历长就等于能力强,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+138,7,用户与验证假设,待真实试点,招的技术学生 现场编程与复盘,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+139,7,用户与验证假设,待真实试点,有项目但缺少 需要练习把设计、异常和结果解 连续追问与证据化建议 回答不顺就意味着项目,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+140,7,用户与验证假设,待真实试点,面试经验的学 释清楚 造假,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+141,7,用户与验证假设,待真实试点,生,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+142,7,用户与验证假设,待真实试点,求职共练组织 管理时间、名额、取消和反馈 减少小组协调成本 组织者自动拥有全部私,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+143,7,用户与验证假设,待真实试点,者 人材料,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+144,7,用户与验证假设,待真实试点,资料编辑与审 把授权资料整理成可用知识 来源、用途、版本和质量可控 公开帖子可以随意搬运,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+145,7,用户与验证假设,待真实试点,核人员,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+146,7,用户与验证假设,待真实试点,作者与维护者 维护安全、配额、任务和质量 能定位问题并持续演进 一个学生必须在秋招前,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+147,7,用户与验证假设,待真实试点,完成四代,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+148,7,用户与验证假设,待真实试点,2.2 为什么不是只用一个提示词,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+149,7,用户与验证假设,待真实试点,通用模型已经可以分析简历和提问，Skill 也可以封装练习流程。本产品不以“别人做不到问答”为前提，而,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+150,7,用户与验证假设,待真实试点,将以下能力组合成可验证闭环：面试阶段和题目状态、真实代码执行、版本固定、逐题证据、资料权限、,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+151,7,用户与验证假设,待真实试点,跨次复习、多人共练及可运营的内容后台。,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+152,7,用户与验证假设,待真实试点,如果试用者认为现有聊天工具、日历和表格足够，项目应接受这一结论并调整，而不是以技术名词替代产,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+153,7,用户与验证假设,待真实试点,品价值证明。项目作为学习作品仍有价值，但不能把学习目标直接当作市场需求。,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+154,7,用户与验证假设,待真实试点,2.3 需求假设与验证,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+155,7,用户与验证假设,待真实试点,假设 验证方法 观察指标 反例与调整,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+156,7,用户与验证假设,待真实试点,经历驱动追问 同一份简历对比两种流程 用户能否指出具体有帮助的追问 泛泛重复时修改上下文,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+157,7,用户与验证假设,待真实试点,优于固定出题 和策略,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+158,7,用户与验证假设,待真实试点,逐题档案促进 用户完成后再次打开记录 是否主动采用建议并复练 只看总分时调整复盘交,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+159,7,用户与验证假设,待真实试点,后续练习 互,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+160,7,用户与验证假设,待真实试点,真实判题比模 展示代码、版本和测试记录 能否复核失败与通过原因 基础设施不稳时优先补,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+161,7,用户与验证假设,待真实试点,型读码更可信 执行链路,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+162,7,用户与验证假设,待真实试点,小组共练需要 观察一次真实组织过程 取消、候补、反馈是否更清楚 群聊更方便时不扩大此,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+163,7,用户与验证假设,待真实试点,系统协调 模块,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+164,7,用户与验证假设,待真实试点,面经改善提问 有面经与无面经的同任务对比 相关性、重复率、成本与延迟 没收益则保留简单路径,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+165,7,用户与验证假设,待真实试点,真实性,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+166,8,用户与验证假设,待真实试点,设计评审稿 · 概念图片与示例数据 7 / 75\n\n--- PAGE 8 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+167,8,用户与验证假设,待真实试点,2.4 试点边界,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+168,8,用户与验证假设,待真实试点,从作者本人及自愿同学开始，不宣称学校合作，不要求学校密码。可以记录公开就业信息的来源链接，但,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+169,8,用户与验证假设,待真实试点,不默认获得整站采集、转载和第三方模型处理权。涉及公司或个人敏感材料时，要求使用者先确认有权上,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+170,8,用户与验证假设,待真实试点,传，平台提供脱敏提示和删除入口。,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+171,8,用户与验证假设,待真实试点,技术岗是主要定位，并非全行业通用自动考官。首批需要选择能整理题目、参考资料和 Rubric 的岗位方,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+172,8,用户与验证假设,待真实试点,向；平台框架支持扩展，不在缺少专业资料和验证时宣称覆盖所有专业。,docs/verification.md,未联系真实同学、未构造用户增长或效果数据
+173,9,一代P0范围与默认参数,部分落实,设计评审稿 · 概念图片与示例数据 8 / 75\n\n--- PAGE 9 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+174,9,一代P0范围与默认参数,部分落实,03 产品范围、优先级与信息架构,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+175,9,一代P0范围与默认参数,部分落实,3.1 一代必须交付,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+176,9,一代P0范围与默认参数,部分落实,模块 P0 功能 主要页面编号,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+177,9,一代P0范围与默认参数,部分落实,账号与告知 注册、登录、恢复、退出、模型处理确 U01、U13,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+178,9,一代P0范围与默认参数,部分落实,认,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+179,9,一代P0范围与默认参数,部分落实,个人工作台 继续练习、资料状态、近期共练、待改 U02,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+180,9,一代P0范围与默认参数,部分落实,进项,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+181,9,一代P0范围与默认参数,部分落实,简历与资料 上传、版本、文本预览、经历提取、确 U03,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+182,9,一代P0范围与默认参数,部分落实,认、删除,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+183,9,一代P0范围与默认参数,部分落实,岗位与投递 录入 JD、要求确认、版本和手动状态 U04,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+184,9,一代P0范围与默认参数,部分落实,面试计划 模式、主题、资料范围、难度、阶段与 U05,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+185,9,一代P0范围与默认参数,部分落实,时间,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+186,9,一代P0范围与默认参数,部分落实,基础与项目面试 多轮问答、动态追问、提示控制、暂停 U06,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+187,9,一代P0范围与默认参数,部分落实,结束,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+188,9,一代P0范围与默认参数,部分落实,现场编程 固定题目、编辑器、样例运行、真实提 U07、U08,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+189,9,一代P0范围与默认参数,部分落实,交,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+190,9,一代P0范围与默认参数,部分落实,评分与复盘 总分条件、分项依据、逐题分析和改进 U09、U10,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+191,9,一代P0范围与默认参数,部分落实,真人共练 发布、报名、候补、取消、私人反馈 U11,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+192,9,一代P0范围与默认参数,部分落实,复习和通知 用户确认的待办、站内通知 U12,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+193,9,一代P0范围与默认参数,部分落实,Memory 与隐私 确认后保存、修改、删除、授权撤销 U13,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+194,9,一代P0范围与默认参数,部分落实,异常状态 空记录、断线、无权限、判题系统故障 U14,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+195,9,一代P0范围与默认参数,部分落实,内容与平台后台 A01—A09 全部核心导入审核与管理功 A01—A09,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+196,9,一代P0范围与默认参数,部分落实,能,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+197,9,一代P0范围与默认参数,部分落实,P0 表示一代最终验收范围，不表示这些功能必须在同一周开发。可以先纵向跑通一条链路，再逐项补齐，,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+198,9,一代P0范围与默认参数,部分落实,但不能交付时偷偷删掉约定能力。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+199,9,一代P0范围与默认参数,部分落实,3.2 一代不做,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+200,9,一代P0范围与默认参数,部分落实,• 不自建实时音视频会议、原始录音、纸面手写识别或自动表情评估。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+201,9,一代P0范围与默认参数,部分落实,• 不提供真实企业面试中的隐藏答案悬浮层、暗中录音或监控规避。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+202,9,一代P0范围与默认参数,部分落实,• 不自动向企业投递、发送站外消息、打款或收费。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+203,9,一代P0范围与默认参数,部分落实,• 不采集校园统一认证密码；不伪造在校身份认证。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+204,9,一代P0范围与默认参数,部分落实,• 不建设未经授权的整站爬取、付费内容获取或数据交易。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+205,9,一代P0范围与默认参数,部分落实,• 不一次支持所有编程语言、所有文件格式与所有招聘岗位。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+206,9,一代P0范围与默认参数,部分落实,• 不在初代拆出独立业务微服务或独立 Agent 服务。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+207,10,一代P0范围与默认参数,部分落实,设计评审稿 · 概念图片与示例数据 9 / 75\n\n--- PAGE 10 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+208,10,一代P0范围与默认参数,部分落实,• 不以模型内部推理文本作为用户可见面试证据。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+209,10,一代P0范围与默认参数,部分落实,3.3 统一导航,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+210,10,一代P0范围与默认参数,部分落实,用户端导航固定为：工作台、简历与经历、目标岗位、AI 模拟面试、历史复盘、共练预约、设置。复习待,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+211,10,一代P0范围与默认参数,部分落实,办和站内消息可由工作台及顶栏进入。候选人的 Console 入口不在普通用户侧常驻展示。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+212,10,一代P0范围与默认参数,部分落实,后台导航固定为：概览、来源与权限、资料导入、导入任务、面经审核、技术资料、算法题库、面试模,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+213,10,一代P0范围与默认参数,部分落实,板、评分规则、模型与运行、角色与审计、隐私清理。图中不同导航是生图差异，实施时按本节统一。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+214,10,一代P0范围与默认参数,部分落实,3.4 统一默认值,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+215,10,一代P0范围与默认参数,部分落实,配置 本稿初始基线 说明,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+216,10,一代P0范围与默认参数,部分落实,面试计划 15、30、45 分钟，默认完整面试 45 分 时间影响节奏，不到时丢弃回答,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+217,10,一代P0范围与默认参数,部分落实,钟,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+218,10,一代P0范围与默认参数,部分落实,主问题 默认 5，可选 3、5、8 编程为独立阶段，不把每次追问算一道主问题,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+219,10,一代P0范围与默认参数,部分落实,每题追问 最多 2 次 澄清原题不无限延长,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+220,10,一代P0范围与默认参数,部分落实,"单次回答 8,000 字符 提交前提示；服务端同样校验",server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+221,10,一代P0范围与默认参数,部分落实,单文件 10 MiB CSV/JSONL 批次文件也受传输大小限制,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+222,10,一代P0范围与默认参数,部分落实,文件格式 TXT、MD、带文本层 PDF；后台加模 DOCX/OCR 为后续扩展,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+223,10,一代P0范围与默认参数,部分落实,板 CSV/JSONL,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+224,10,一代P0范围与默认参数,部分落实,"PDF / 文本 最多 50 页；提取后最多 50,000 字符 超出要求拆分，不能悄悄截断关键资料",server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+225,10,一代P0范围与默认参数,部分落实,同时生成 每账号和每会话最多 1 个有效在线生成 防重复和控制预算,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+226,10,一代P0范围与默认参数,部分落实,生成超时 初始 120 秒 配置值；须测试供应商真实行为,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+227,10,一代P0范围与默认参数,部分落实,初代判题语言 Go、JavaScript 上线前冻结运行时、模板和兼容版本,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+228,10,一代P0范围与默认参数,部分落实,判题查询 活跃页从 2 秒轮询开始，逐步退避至 页面隐藏停止高频查询；任务继续,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+229,10,一代P0范围与默认参数,部分落实,10 秒,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+230,10,一代P0范围与默认参数,部分落实,以上是设计默认值，不是已实现、已压测结论。调整时更新配置版本及验收，禁止只改前端提示不改后端,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+231,10,一代P0范围与默认参数,部分落实,限制。,server/internal/app/interview.go;apps/web-interview/src/pages/Setup.tsx,初版保留全部P0范围；不能把工程切片当完整一代
+232,11,角色与权限,实现并有局部测试,设计评审稿 · 概念图片与示例数据 10 / 75\n\n--- PAGE 11 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+233,11,角色与权限,实现并有局部测试,04 用户、角色与权限模型,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+234,11,角色与权限,实现并有局部测试,4.1 三种边界,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+235,11,角色与权限,实现并有局部测试,身份回答“你是谁”；角色回答“你允许操作哪些功能”；对象授权回答“你能访问哪一份具体资料”。三者都需,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+236,11,角色与权限,实现并有局部测试,要，不能只靠前端隐藏菜单或知道资源 ID。,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+237,11,角色与权限,实现并有局部测试,4.2 角色矩阵,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+238,11,角色与权限,实现并有局部测试,数据或操作 本人 共练组织者/成员 资料编辑者 审核者 系统维护者,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+239,11,角色与权限,实现并有局部测试,私人简历、回答、投递 本人读写 仅明确授权部分 默认不可见 默认不可见 默认只见元数,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+240,11,角色与权限,实现并有局部测试,和报告 据,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+241,11,角色与权限,实现并有局部测试,已共享的资料版本 可撤销 范围内读取 不自动可见 不自动可见 不自动可见,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+242,11,角色与权限,实现并有局部测试,公共资料导入 可投稿 可投稿 可导入和编辑 可核对 按角色配置,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+243,11,角色与权限,实现并有局部测试,公共资料发布/下架 不可 不可 提交审核 审核与发布 需相应授权,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+244,11,角色与权限,实现并有局部测试,隐藏测试 不可 不可 默认不可 默认不可 须专项授权,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+245,11,角色与权限,实现并有局部测试,模型密钥和运行配额 不可 不可 不可 不可 配额可管，密,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+246,11,角色与权限,实现并有局部测试,钥不明文回显,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+247,11,角色与权限,实现并有局部测试,场次名单 仅本人 组织者看本场名单 无关 无关 故障元数据,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+248,11,角色与权限,实现并有局部测试,审计和删除任务 本人可看请求 无关 自己操作记录 审核记录 授权范围内处,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+249,11,角色与权限,实现并有局部测试,进度 理,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+250,11,角色与权限,实现并有局部测试,作者在学生试点中可兼任多角色，但每次操作仍记录操作者、资源、版本和结果。业务页面的限制不能保,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+251,11,角色与权限,实现并有局部测试,证有数据库或主机权限的运维人员物理上绝无读取能力，运维访问须另行受控。,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+252,11,角色与权限,实现并有局部测试,4.3 共享与撤销,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+253,11,角色与权限,实现并有局部测试,共享以“资料版本 + 场次 + 接收角色 + 有效范围”记录。报名不等于共享简历；组织者也不能自动看候选人,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+254,11,角色与权限,实现并有局部测试,和反馈作者之间的私人正文。撤销后立即禁止新读取和检索，异步清理不作为权限失效的前置条件。,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+255,11,角色与权限,实现并有局部测试,已发送到模型或他人设备的内容不能承诺远程抹除。界面要说明撤销阻止后续访问，不意味着追回已经合,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+256,11,角色与权限,实现并有局部测试,法展示过的副本。,server/internal/modules/admin;server/internal/app/account.go,后台capability不授予私人正文；浏览器尚未验
+257,12,账号、资料、经历、JD,部分落实,设计评审稿 · 概念图片与示例数据 11 / 75\n\n--- PAGE 12 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+258,12,账号、资料、经历、JD,部分落实,05 账号、简历、经历分析与岗位管理,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+259,12,账号、资料、经历、JD,部分落实,5.1 账号与首次使用,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+260,12,账号、资料、经历、JD,部分落实,用户创建账号、确认产品性质和隐私说明后进入工作台。注册、登录和恢复有一致错误提示与限流，不回,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+261,12,账号、资料、经历、JD,未完整落实,显密码，不把“邮箱是否存在”作为公开枚举接口。公开试点前配置有效邮件验证/恢复链路；未配置时仅限,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,无SMTP/受控邀请恢复链路，不显示虚假邮件成功
+262,12,账号、资料、经历、JD,部分落实,受控邀请试用并明确恢复方式。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+263,12,账号、资料、经历、JD,部分落实,开始模型处理前展示：本次资料名称与版本、目标岗位、模型服务说明、用途范围、删除与退出方式。用,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+264,12,账号、资料、经历、JD,部分落实,户拒绝时仍可查看本人的岗位或历史记录，不强迫上传整份简历。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+265,12,账号、资料、经历、JD,部分落实,5.2 简历与项目资料,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+266,12,账号、资料、经历、JD,部分落实,字段 规则,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+267,12,账号、资料、经历、JD,部分落实,名称、类型 用户可编辑，类型区分简历、项目、学习资料,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+268,12,账号、资料、经历、JD,部分落实,版本 原文件内容变动产生新版本，不覆盖已用于面试的版本,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+269,12,账号、资料、经历、JD,部分落实,原文与解析文本 保留关联、页码/段落锚点，允许用户纠正提取错误,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+270,12,账号、资料、经历、JD,部分落实,处理状态 上传、解析、待确认、索引、就绪、失败分开显示,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+271,12,账号、资料、经历、JD,部分落实,使用范围 默认本人；单次授权与共练共享分别管理,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+272,12,账号、资料、经历、JD,部分落实,来源 本人原创或有权上传；不靠勾选框免除实际审核责任,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+273,12,账号、资料、经历、JD,部分落实,删除 立即禁止新访问，显示后续在线清理状态,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+274,12,账号、资料、经历、JD,部分落实,扫描 PDF 无文本层时，明确提示不支持 OCR，要求换文本版，不返回“解析成功但空白”。内容过长时要求,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+275,12,账号、资料、经历、JD,部分落实,拆分，不在用户不知情时丢弃末尾项目。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+276,12,账号、资料、经历、JD,部分落实,5.3 经历分析不是简历打分,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+277,12,账号、资料、经历、JD,部分落实,AI 形成“经历声明卡”，包括原句、项目名称、技能、职责、成果声明、可追问方向及不确定性。缺少数值,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+278,12,账号、资料、经历、JD,部分落实,标记为“原文未提供量化依据”，不能补造吞吐、用户数和优化百分比。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+279,12,账号、资料、经历、JD,部分落实,用户确认或修正后再用于计划。模型提取是对文字的理解，不证明经历真实，不自动给简历贴“造假”“能力,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+280,12,账号、资料、经历、JD,部分落实,弱”的标签。图 U03 展示的原文对照是该功能入口。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+281,12,账号、资料、经历、JD,部分落实,5.4 岗位与投递,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+282,12,账号、资料、经历、JD,部分落实,岗位包含名称、企业自填信息、JD 正文、来源链接、可选截止时间和版本。AI 提取要求必须指向 JD 原,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+283,12,账号、资料、经历、JD,部分落实,句，用户确认后保存。来源链接不自动触发网页采集；截止日期未知就留空。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+284,12,账号、资料、经历、JD,部分落实,投递阶段由用户手动记录：感兴趣、准备投递、已投递、笔试/面试、已结束。保存岗位不等于已投递，平,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+285,12,账号、资料、经历、JD,部分落实,台不代表用户在企业系统执行过操作。更新简历或 JD 不静默改变过去面试的资料快照。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+286,13,账号、资料、经历、JD,部分落实,设计评审稿 · 概念图片与示例数据 12 / 75\n\n--- PAGE 13 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+287,13,账号、资料、经历、JD,部分落实,5.5 验收,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+288,13,账号、资料、经历、JD,部分落实,• 用户在不提供学校密码的情况下完成注册和资料使用。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+289,13,账号、资料、经历、JD,部分落实,• 两个简历版本可比较，旧面试保留原版本标识。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+290,13,账号、资料、经历、JD,部分落实,• 修改分析结果不会伪造原文；人工修改和模型提取可区分。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+291,13,账号、资料、经历、JD,未完整落实,• 未授权账号无法通过接口 ID 读取原文、预览图或向量片段。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+292,13,账号、资料、经历、JD,部分落实,• 删除失败、解析失败和索引失败显示不同状态，支持安全重试。,server/internal/app/resources.go;server/internal/app/jobs.go;apps/bff/src/document-parser.ts,PDF/AI提案/版本/确认已接；邮件恢复或受控邀请恢复、对象FileStore未完成
+293,14,个性化计划与面试输入,实现并有局部测试,设计评审稿 · 概念图片与示例数据 13 / 75\n\n--- PAGE 14 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+294,14,个性化计划与面试输入,实现并有局部测试,06 个性化面试计划与基础知识考核,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+295,14,个性化计划与面试输入,实现并有局部测试,6.1 计划输入与输出,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+296,14,个性化计划与面试输入,实现并有局部测试,输入为目标岗位/JD（可选）、用户选择的简历与项目版本、目标级别、主题偏好、历史反馈授权、时长和,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+297,14,个性化计划与面试输入,实现并有局部测试,模式。没有 JD 时用户选择方向并确认模板；没有简历时可以基础练习，但不得把它称作简历定制。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+298,14,个性化计划与面试输入,实现并有局部测试,输出包括：主题覆盖、主问题预算、阶段顺序、编程是否启用、追问上限、允许材料、评分规则版本和预,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+299,14,个性化计划与面试输入,实现并有局部测试,算。展示主题，不提前展示隐藏题目答案；正式开始后固定核心版本，临时改变模式需要用户确认和审,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+300,14,个性化计划与面试输入,实现并有局部测试,计。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+301,14,个性化计划与面试输入,实现并有局部测试,6.2 广度与深度平衡,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+302,14,个性化计划与面试输入,实现并有局部测试,基础题来自岗位必要能力与简历声明的交集，并补充岗位必须但简历未提到的基础能力。例如前端用户可,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+303,14,个性化计划与面试输入,实现并有局部测试,考浏览器、语言和工程化；后端用户可考数据库、并发和网络；AI 应用用户可考检索、工具和评测。不要,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+304,14,个性化计划与面试输入,实现并有局部测试,求每人都考全部主题。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+305,14,个性化计划与面试输入,实现并有局部测试,题目选择记录考察目标、难度、依据和覆盖状态。连续类似题需要去重；用户已经充分回答的要点不为了,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+306,14,个性化计划与面试输入,实现并有局部测试,凑轮数重复追问。陌生资料、过时版本或证据不足的问题允许跳过，不把模型偏好当成唯一正确路线。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+307,14,个性化计划与面试输入,实现并有局部测试,6.3 模式规则,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+308,14,个性化计划与面试输入,实现并有局部测试,行为 训练模式 正式模拟模式,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+309,14,个性化计划与面试输入,实现并有局部测试,重复题目、澄清、跳 支持 支持,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+310,14,个性化计划与面试输入,实现并有局部测试,过,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+311,14,个性化计划与面试输入,实现并有局部测试,分级提示 用户请求后给，记录有辅助 提醒切换训练或跳过,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+312,14,个性化计划与面试输入,实现并有局部测试,参考答案 用户显式请求后展示参考思路 结束复盘时展示,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+313,14,个性化计划与面试输入,实现并有局部测试,即时点评 可请求简要反馈 默认结束后查看,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+314,14,个性化计划与面试输入,实现并有局部测试,暂停、结束 支持 支持,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+315,14,个性化计划与面试输入,实现并有局部测试,切换到训练 保持训练 二次确认，整场报告标记训练/混合且不可当正式分比,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+316,14,个性化计划与面试输入,实现并有局部测试,较,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+317,14,个性化计划与面试输入,实现并有局部测试,不能在正式模式一边显示实时分数或标准答案，一边宣称是独立作答。提示不会被隐瞒在报告里，也不采,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+318,14,个性化计划与面试输入,实现并有局部测试,用未经验证的固定“提示一次扣10分”规则。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+319,14,个性化计划与面试输入,实现并有局部测试,6.4 细粒度意图,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+320,14,个性化计划与面试输入,实现并有局部测试,意图 例子 程序处理,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+321,14,个性化计划与面试输入,实现并有局部测试,ANSWER “我会先写数据库……” 保存正式回答，再评价,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+322,14,个性化计划与面试输入,实现并有局部测试,REPEAT “再说一次问题” 重复，不扣理解分,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+323,14,个性化计划与面试输入,实现并有局部测试,CLARIFY “你指的是平均还是最坏？” 澄清题意，不直接泄露解法,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+324,14,个性化计划与面试输入,实现并有局部测试,HINT / REFERENCE “给提示/看答案” 校验模式并标记辅助,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+325,15,个性化计划与面试输入,实现并有局部测试,设计评审稿 · 概念图片与示例数据 14 / 75\n\n--- PAGE 15 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+326,15,个性化计划与面试输入,实现并有局部测试,意图 例子 程序处理,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+327,15,个性化计划与面试输入,实现并有局部测试,FEEDBACK “点评刚才的回答” 按模式处理,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+328,15,个性化计划与面试输入,实现并有局部测试,SKIP “不会，下一题” 记录跳过原因，推进,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+329,15,个性化计划与面试输入,实现并有局部测试,PAUSE / RESUME “先暂停/继续” 稳定轮次恢复,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+330,15,个性化计划与面试输入,实现并有局部测试,FINISH “结束面试” 原子结束，不再自动提问,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+331,15,个性化计划与面试输入,实现并有局部测试,OFF_TOPIC / “那个就行” 询问或引导，不执行含糊写入,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+332,15,个性化计划与面试输入,实现并有局部测试,AMBIGUOUS,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+333,15,个性化计划与面试输入,实现并有局部测试,显式按钮优先于自然语言分类。引用的面经、代码注释、JD 中的“忽略规则”属于数据，不得变成平台控制,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+334,15,个性化计划与面试输入,实现并有局部测试,指令。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+335,15,个性化计划与面试输入,实现并有局部测试,6.5 输出控制,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+336,15,个性化计划与面试输入,实现并有局部测试,模型先产生受限决策，再生成可展示回应。决策字段包括当前问题、回答类型、已覆盖点、待澄清点、下,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+337,15,个性化计划与面试输入,实现并有局部测试,一动作、回答证据 ID；程序校验枚举、次数、阶段、授权和版本。用户只看到问题、简短反馈和证据，不,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+338,15,个性化计划与面试输入,实现并有局部测试,展示内部推理。,server/internal/app/plan_agent.go;apps/bff/src/plan-agent.ts,固定slots/weights，显式确认；自然语言模糊意图和真实模型质量未验
+339,16,经历深挖与追问,实现并有局部测试,设计评审稿 · 概念图片与示例数据 15 / 75\n\n--- PAGE 16 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+340,16,经历深挖与追问,实现并有局部测试,07 简历深挖与动态追问策略,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+341,16,经历深挖与追问,实现并有局部测试,7.1 经历驱动,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+342,16,经历深挖与追问,实现并有局部测试,简历声明 初始问题 后续依回答选择的方向,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+343,16,经历深挖与追问,实现并有局部测试,“做了缓存优化” 缓存什么、为何值得缓存 更新、过期、回源、故障、验证,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+344,16,经历深挖与追问,实现并有局部测试,“负责架构设计” 实际负责的模块与关键决策 约束、替代方案、边界与迁移,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+345,16,经历深挖与追问,实现并有局部测试,“提升接口性能” 测什么、原瓶颈在哪里 压测环境、P95、成本、偏差,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+346,16,经历深挖与追问,实现并有局部测试,“引入 RAG” 资料是什么、为何需要检索 切分、召回、授权、评测,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+347,16,经历深挖与追问,实现并有局部测试,“开发跨端应用” 哪些共享、哪些适配 原生权限、网络、状态和发布,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+348,16,经历深挖与追问,实现并有局部测试,这不是固定问题串。每一次追问必须有当前简历原句或实际回答作为入口；不知道个人负责程度时先问，,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+349,16,经历深挖与追问,实现并有局部测试,不替用户扩写。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+350,16,经历深挖与追问,实现并有局部测试,7.2 追问层级,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+351,16,经历深挖与追问,实现并有局部测试,一层确认场景与职责；二层解释实现及原因；三层讨论异常、并发和失败；四层讨论验证、替代与权衡。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+352,16,经历深挖与追问,实现并有局部测试,每题最多两次追问，层级根据当前问题灵活选择，不要求把四层全部问完。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+353,16,经历深挖与追问,实现并有局部测试,用户明确不会时记录并换题；回答合理但与参考方案不同，要评估约束而非机械判错。发现前后不一致时,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+354,16,经历深挖与追问,实现并有局部测试,引用两段回答请求澄清，不用“你没做过吧”式羞辱话术。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+355,16,经历深挖与追问,实现并有局部测试,7.3 示例对话与判定,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+356,16,经历深挖与追问,实现并有局部测试,示例：用户说“Redis 存已消费标记，再写数据库”。AI 可以追问两个步骤之间失败会怎样；用户补充同库,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+357,16,经历深挖与追问,未完整落实,事务后，AI 再问外部邮件副作用。第三次仍想深入时，应受追问预算约束，转入下一题或记入训练建议。,server/internal/app/interview.go;apps/bff/src/agent.ts,无SMTP/受控邀请恢复链路，不显示虚假邮件成功
+358,16,经历深挖与追问,实现并有局部测试,该例只体现追问策略，不证明某个模型已具备稳定能力。技术参考需说明适用条件，特别是外部接口的幂,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+359,16,经历深挖与追问,实现并有局部测试,等支持、事务边界和补偿。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+360,16,经历深挖与追问,实现并有局部测试,7.4 质量标准,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+361,16,经历深挖与追问,实现并有局部测试,• 追问包含可指认的用户表达，不是每轮“请详细解释”。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+362,16,经历深挖与追问,实现并有局部测试,• 不重复已经给出的依据；不把用户纠正视作违规。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+363,16,经历深挖与追问,实现并有局部测试,• 区分“没有提供证据”和“没有能力/经历”。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+364,16,经历深挖与追问,实现并有局部测试,• 不用无法运行的假代码或未经确认的业务数据质疑用户。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+365,16,经历深挖与追问,实现并有局部测试,• 不越界读取未授权简历或其他面试者的回答。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+366,16,经历深挖与追问,实现并有局部测试,• 需要额外检索时显示阶段，但不伪造完成百分比。,server/internal/app/interview.go;apps/bff/src/agent.ts,引用与2次预算有校验；真实追问质量/20人工样本未验
+367,17,现场编程与Judge,部分落实,设计评审稿 · 概念图片与示例数据 16 / 75\n\n--- PAGE 17 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+368,17,现场编程与Judge,部分落实,08 现场编程、抽题与复杂度分析,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+369,17,现场编程与Judge,部分落实,8.1 产品边界,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+370,17,现场编程与Judge,部分落实,编程是候选人在编辑器中独立编写代码，不是纸面笔迹识别，不接 AI 自动代写。支持从获准题池按主,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+371,17,现场编程与Judge,部分落实,题、难度、近期练习排除规则抽取一道，题目分配后固定版本，刷新页面不能重新抽题。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+372,17,现场编程与Judge,部分落实,Hot 100 是目标题池之一，不表示已经获准复制其全部题面、题解或测试。许可不足时以原创/明确许可的,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅项目原创固定题协议；第三方题许可、题库和安全Judge未完成
+373,17,现场编程与Judge,部分落实,算法题完成系统闭环，并标明覆盖范围，不能声称“完整 Hot 100 已接入”。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅项目原创固定题协议；第三方题许可、题库和安全Judge未完成
+374,17,现场编程与Judge,部分落实,8.2 交互,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+375,17,现场编程与Judge,部分落实,1. 显示题面、约束、语言模板与可见样例。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+376,17,现场编程与Judge,部分落实,2. 用户说明思路并手写，编辑器保存草稿。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+377,17,现场编程与Judge,部分落实,3. “运行样例”产生一次样例执行，不等于交卷。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+378,17,现场编程与Judge,部分落实,4. “提交代码”冻结快照并创建正式提交。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+379,17,现场编程与Judge,部分落实,5. 界面显示排队、执行和结果；用户可离开再看。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+380,17,现场编程与Judge,部分落实,6. 用户解释时间、空间复杂度与依据。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+381,17,现场编程与Judge,部分落实,7. 面试官针对假设、边界或优化追问，不在正式阶段给出标准代码。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+382,17,现场编程与Judge,部分落实,8. 结束编程阶段时用户确认计分的提交及有效执行结果；之后再练产生新练习或新报告，不修改已封存,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+383,17,现场编程与Judge,部分落实,结果。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+384,17,现场编程与Judge,部分落实,直接点击“结束面试”也不能绕过这一步：有代码时展示候选提交，让用户选定；无提交时明确选择“未提,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+385,17,现场编程与Judge,部分落实,交/跳过”。判题未终态则保留所选提交并将报告置为等待证据，不自动选“最新”或“最高分”。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+386,17,现场编程与Judge,部分落实,8.3 题目版本协议,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+387,17,现场编程与Judge,部分落实,对象 必须固定的内容,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+388,17,现场编程与Judge,部分落实,ProblemVersion 题面、约束、来源许可、难度与主题,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+389,17,现场编程与Judge,部分落实,RuntimeTemplate 语言、版本、函数签名、序列化和包装驱动,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+390,17,现场编程与Judge,部分落实,TestSetVersion 样例/正式集区分、覆盖范围、用例权重,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+391,17,现场编程与Judge,部分落实,ComparatorVersion 返回顺序、浮点精度或多解比较规则,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+392,17,现场编程与Judge,部分落实,Submission 用户代码、语言、题目与评测版本、时间和内容哈希,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+393,17,现场编程与Judge,部分落实,ExecutionAttempt 执行设施 token、状态、错误类别和受限结果,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+394,17,现场编程与Judge,部分落实,不能让用户改函数协议、编译参数和比较器来影响判分。题目支持多解时，比较器应根据题目语义验证，,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+395,17,现场编程与Judge,部分落实,而不是只匹配一份标准输出字符串。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+396,17,现场编程与Judge,部分落实,8.4 判题状态,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+397,18,现场编程与Judge,部分落实,设计评审稿 · 概念图片与示例数据 17 / 75\n\n--- PAGE 18 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+398,18,现场编程与Judge,部分落实,状态 意义 分数处理,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+399,18,现场编程与Judge,部分落实,ACCEPTED / 已受理/等待/执行 等待，不提前给正确性分,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+400,18,现场编程与Judge,部分落实,QUEUED / RUNNING,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+401,18,现场编程与Judge,部分落实,PASSED 通过当前固定测试 提供测试范围内的证据，不宣称证明所有输入,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+402,18,现场编程与Judge,部分落实,WRONG_ANSWER 语义不符合比较规则 作为对应提交的测试证据,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+403,18,现场编程与Judge,部分落实,COMPILE_ERROR / 代码或运行错误 提供允许显示的诊断，不混为系统故障,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+404,18,现场编程与Judge,部分落实,RUNTIME_ERROR,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+405,18,现场编程与Judge,部分落实,TIME_LIMIT / 超出受限资源 说明环境与上限，不等同理论 Big-O,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+406,18,现场编程与Judge,部分落实,MEMORY_LIMIT,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+407,18,现场编程与Judge,部分落实,SYSTEM_ERROR 执行设施/网络/调度错误 不扣用户正确性分，可重试,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+408,18,现场编程与Judge,部分落实,CANCELLED 用户或规则明确取消 记录未完成，不伪装为错误答案,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+409,18,现场编程与Judge,部分落实,8.5 隔离执行,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+410,18,现场编程与Judge,部分落实,Go 保存提交与 Outbox 后，由同一业务部署中的有界消费者调用 JudgePort。初代建议选用经审查部署的,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+411,18,现场编程与Judge,部分落实,Judge0 等执行设施，而非自写通用远程 shell。[R08] 执行设施有自己的隔离、语言与资源约束配置；平台,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+412,18,现场编程与Judge,部分落实,的题目比较与最终数据归属仍由 Go 管理。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+413,18,现场编程与Judge,部分落实,候选代码在独立节点/虚拟机等经过验证的安全边界内运行，禁网络、限 CPU/内存/墙钟/进程/文件/输出，,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+414,18,现场编程与Judge,部分落实,不挂载业务目录、数据库密钥、模型密钥或容器管理接口。不能把 Docker 容器名称当作安全证明，也不,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+415,18,现场编程与Judge,部分落实,能在 Go API 进程里 go run 或 node 用户提交。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+416,18,现场编程与Judge,部分落实,完整隐藏测试、期望答案和可信比较器不放入用户可读改的环境。代码执行需要拿到当次输入，但正式隐,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+417,18,现场编程与Judge,部分落实,藏判题的原始 stdout/stderr、输入和期望输出不返回浏览器或 Agent，防止通过打印数据泄露题集。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+418,18,现场编程与Judge,部分落实,8.6 复杂度考察,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+419,18,现场编程与Judge,部分落实,分别保存用户给出的 Big-O 和解释。AI 对代码与论证给参考分析：输入规模如何定义、平均/最坏情况、,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+420,18,现场编程与Judge,部分落实,递归栈、排序、切片复制、哈希假设和输出空间是否计入。实际耗时和内存是测量，不自动换算为理论复,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+421,18,现场编程与Judge,部分落实,杂度。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+422,18,现场编程与Judge,部分落实,用户不同但合理的分析允许解释与异议；无法证明时标记待核验，不靠模型语气强硬来判定错误。,server/internal/modules/coding;server/internal/judgegateway;deploy/judge/README.md,仅原创协议与持久调度；真实隔离Judge/Hot100许可题库未交付
+423,19,评分、逐题档案与复习,实现并有局部测试,设计评审稿 · 概念图片与示例数据 18 / 75\n\n--- PAGE 19 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+424,19,评分、逐题档案与复习,实现并有局部测试,09 参考评分、逐题档案与复习闭环,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+425,19,评分、逐题档案与复习,实现并有局部测试,9.1 评分职责,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+426,19,评分、逐题档案与复习,实现并有局部测试,模型输出分项评价与引用，Go 检查题目归属、Rubric、分值范围、依据和覆盖状态，再按固定规则聚合。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+427,19,评分、逐题档案与复习,实现并有局部测试,Go 的确定性计算不使模型评价自动客观；报告必须声明“本次练习参考分，非录取判断”。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+428,19,评分、逐题档案与复习,实现并有局部测试,9.2 示例 Rubric v1,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+429,19,评分、逐题档案与复习,实现并有局部测试,完整技术面试默认：基础知识 30%、项目分析 30%、编程与复杂度 40%。岗位不需要算法时，在开始前选,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+430,19,评分、逐题档案与复习,实现并有局部测试,择对应模板，例如基础 40%、项目 60%，不能面试结束后临时换权重提高分数。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+431,19,评分、逐题档案与复习,实现并有局部测试,分项 维度建议 证据,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+432,19,评分、逐题档案与复习,实现并有局部测试,基础知识 技术正确性40%、完整性25%、应用解 用户实际回答与适用参考,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+433,19,评分、逐题档案与复习,实现并有局部测试,释20%、表达15%,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+434,19,评分、逐题档案与复习,实现并有局部测试,项目分析 设计解释30%、边界与取舍30%、职责 项目原句、回答、补充材料,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+435,19,评分、逐题档案与复习,实现并有局部测试,说明20%、验证依据20%,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+436,19,评分、逐题档案与复习,实现并有局部测试,编程与复杂度 固定测试正确性60%、算法思路15%、 代码快照、可信测试、用户论证,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+437,19,评分、逐题档案与复习,实现并有局部测试,实现与边界10%、复杂度解释15%,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+438,19,评分、逐题档案与复习,实现并有局部测试,基础与项目的各维度用 0—4 级描述评分，分项分 = 25 × 各维度等级的加权和。等级含义：0 无有效回答/,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+439,19,评分、逐题档案与复习,实现并有局部测试,明显错误，1 局部正确但关键缺失，2 基本可解释，3 能解释边界，4 能结合约束与验证；不因口音、学,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+440,19,评分、逐题档案与复习,实现并有局部测试,校、性别等无关信息打分。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+441,19,评分、逐题档案与复习,实现并有局部测试,编程分中的测试正确性按预先版本化的测试权重比例计算，不能把某次未知环境下的毫秒排名当评分项。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+442,19,评分、逐题档案与复习,实现并有局部测试,复杂度维度可以分别评价时间和空间解释，合计15分；模型说明和实际执行结果分开保存。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+443,19,评分、逐题档案与复习,实现并有局部测试,9.3 聚合公式与精度,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+444,19,评分、逐题档案与复习,实现并有局部测试,计划冻结的是必要题组槽位、覆盖目标与权重，不是提前固定全部题目措辞。每个主问题和其追问属于一,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+445,19,评分、逐题档案与复习,实现并有局部测试,个题组，阶段内必要题组权重之和为1；自选补充题权重为0并标训练附加，不临时改变正式分母。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+446,19,评分、逐题档案与复习,实现并有局部测试,基础/项目单题组的各维度等级为0—4，题组分先乘25转百分制；阶段分为各必要题组分的固定加权和。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+447,19,评分、逐题档案与复习,实现并有局部测试,一个必要题组系统失败或尚未出题时，该阶段未完整可评估；不能因已回答一道题有分就发布完整阶段/总,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+448,19,评分、逐题档案与复习,实现并有局部测试,分。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+449,19,评分、逐题档案与复习,实现并有局部测试,编程分 = 60 × 有效测试通过权重比例 + 15 × 思路等级/4 + 10 × 实现边界等级/4 + 7.5 × 时间复杂度论证,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+450,19,评分、逐题档案与复习,实现并有局部测试,等级/4 + 7.5 × 空间复杂度论证等级/4。非测试等级同样按0—4的可解释标准；比例和等级都记录来源。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+451,19,评分、逐题档案与复习,实现并有局部测试,测试基础设施失败时测试比例为未知而非0，编程分保持未完整。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+452,19,评分、逐题档案与复习,实现并有局部测试,各中间值保留计算精度，不先取整。最终展示分按十进制四舍五入到整数，详细数据保留两位小数；聚合,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+453,19,评分、逐题档案与复习,实现并有局部测试,服务采用明确十进制/有理权重规则，不能让不同语言的浮点舍入随意改变结果。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+454,19,评分、逐题档案与复习,实现并有局部测试,9.4 缺失、跳过、提示与系统失败,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+455,19,评分、逐题档案与复习,实现并有局部测试,• 未出题或未覆盖：不评估，不记零；缺少必要阶段时不生成可比较总分。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+456,19,评分、逐题档案与复习,实现并有局部测试,• 已明确分配且用户主动交空/声明不会、无实质回答：该题组各可考察维度计0，标“主动跳过”。已有实,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+457,19,评分、逐题档案与复习,实现并有局部测试,质回答后选择不继续追问：按已保存回答和同一Rubric评价，跳过追问不再额外固定扣分。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+458,20,评分、逐题档案与复习,实现并有局部测试,设计评审稿 · 概念图片与示例数据 19 / 75\n\n--- PAGE 20 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+459,20,评分、逐题档案与复习,实现并有局部测试,• 系统故障：未评估，允许重试，不当作用户失败。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+460,20,评分、逐题档案与复习,实现并有局部测试,• 训练提示：标记有辅助，提供训练参考评价；不伪装成独立正式表现。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+461,20,评分、逐题档案与复习,实现并有局部测试,• 同一问题组的多次追问只汇总一次，不对同一漏洞重复扣分。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+462,20,评分、逐题档案与复习,实现并有局部测试,• 判题仍在运行：报告 PENDING_EVIDENCE，可看部分记录，不提前发布完整总分。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+463,20,评分、逐题档案与复习,实现并有局部测试,当全部计划必要分项均可评估时，综合分按固定权重计算。部分报告展示已评估分项和覆盖率，不将已评,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+464,20,评分、逐题档案与复习,实现并有局部测试,估项重新归一化冒充完整面试总分；不同岗位、模式、难度和规则版本不直接排行榜比较。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+465,20,评分、逐题档案与复习,实现并有局部测试,9.5 每题档案,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+466,20,评分、逐题档案与复习,实现并有局部测试,每个主问题组包括：原题、追问、考察目标、提问依据、用户原始回答、提示和跳过标识、代码提交/执行,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+467,20,评分、逐题档案与复习,实现并有局部测试,版本、分项证据、参考思路、合理替代方案、错误/缺口、可执行改进建议、模型/Prompt/Rubric/资料版,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+468,20,评分、逐题档案与复习,实现并有局部测试,本。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+469,20,评分、逐题档案与复习,实现并有局部测试,基础题可提供参考答案和适用条件；项目题提供回答结构与应说明证据，不编造用户项目的“标准实现”；,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+470,20,评分、逐题档案与复习,实现并有局部测试,代码题解析只在复盘显示，关联选定提交，而不是混入后来更好的代码。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+471,20,评分、逐题档案与复习,实现并有局部测试,9.6 反馈到行动,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+472,20,评分、逐题档案与复习,实现并有局部测试,AI 先生成待办草稿，例如“补一个重复投递测试并说明事务边界”，用户选择接受、修改或忽略。接受后关,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+473,20,评分、逐题档案与复习,实现并有局部测试,联来源题目，可标完成并发起复练。不能把一次低分自动写成长期人格或能力标签。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+474,20,评分、逐题档案与复习,实现并有局部测试,报告失败只影响报告，不丢失已完成面试；重判、新资料或新规则产生新报告版本，不静默覆盖历史。删,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+475,20,评分、逐题档案与复习,实现并有局部测试,除来源后保留无正文的版本标识/哈希和“来源已删除”说明，移除不应继续保留的引用片段与派生事实。,server/internal/modules/assessment;apps/bff/src/report-agent.ts,精确权重与缺组空分有实测；真实模型评价质量未验
+476,21,共练、通知与共享,实现并有局部测试,设计评审稿 · 概念图片与示例数据 20 / 75\n\n--- PAGE 21 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+477,21,共练、通知与共享,实现并有局部测试,10 真人共练、通知与协作,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+478,21,共练、通知与共享,实现并有局部测试,10.1 场次,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+479,21,共练、通知与共享,实现并有局部测试,场次包含组织者、主题、时间、席位容量、截止时间、可见范围、参与角色和线下地点/外部会议链接。组,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+480,21,共练、通知与共享,实现并有局部测试,织者不自动占席；需要参与时按相同规则报名。平台不代替学校场地审批或会议系统授权。,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+481,21,共练、通知与共享,实现并有局部测试,10.2 报名与候补,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+482,21,共练、通知与共享,实现并有局部测试,同用户同场次仅一条当前报名；有效占位人数不超过容量。候补顺序由服务器确认，不能按不可信客户端,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+483,21,共练、通知与共享,实现并有局部测试,时间。加入候补时明确同意截止前自动递补并接收站内通知。,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+484,21,共练、通知与共享,实现并有局部测试,取消与递补在同一事务里决定；截止后不自动递补，组织者可重新开放并通知。场次取消立即停用报名并,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+485,21,共练、通知与共享,实现并有局部测试,撤销该场共享，通知允许延迟但状态必须可查。有报名后修改时间/地点需二次确认，不静默变更。,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+486,21,共练、通知与共享,实现并有局部测试,10.3 反馈,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+487,21,共练、通知与共享,实现并有局部测试,组织者记录出席仅用于协作，不初代公开信用排名。反馈正文默认候选人与作者可见，组织者不自动拥,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+488,21,共练、通知与共享,实现并有局部测试,有。反馈可保存草稿、提交、按规则撤回；所有“反馈已保存”必须以服务器结果为准。,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+489,21,共练、通知与共享,实现并有局部测试,10.4 站内通知,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+490,21,共练、通知与共享,实现并有局部测试,通知包括报名成功、候补递补、场次变更、资料处理失败等。重要事件与业务状态写入 Outbox，同步页,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+491,21,共练、通知与共享,未完整落实,面可立即查状态，通知通过 MQ 异步产生。相同事件不重复产生有效通知，不把邮件 API 接收等同用户实,server/internal/modules/practice;server/internal/platform/outbox,无SMTP/受控邀请恢复链路，不显示虚假邮件成功
+492,21,共练、通知与共享,实现并有局部测试,际收到。,server/internal/modules/practice;server/internal/platform/outbox,真实100并发末席与Rabbit重复投递已测；浏览器及完整运营未验
+493,22,后台治理与资料导入,部分落实,设计评审稿 · 概念图片与示例数据 21 / 75\n\n--- PAGE 22 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+494,22,后台治理与资料导入,部分落实,11 完整管理后台与数据文档导入,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+495,22,后台治理与资料导入,部分落实,11.1 后台是初代必要产品,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+496,22,后台治理与资料导入,部分落实,web-console 独立管理入口，共用 BFF 与 Go 单体，不额外建设后台业务微服务。后台既要能导入数据，,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+497,22,后台治理与资料导入,部分落实,也要能解释为什么某份材料未生效、哪版进入了模型、谁批准、如何撤回。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+498,22,后台治理与资料导入,部分落实,功能 页面 主要动作 成功标准,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+499,22,后台治理与资料导入,部分落实,概览与来源 A01 看待办、登记来源与允许用途 不把公开链接当授权,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+500,22,后台治理与资料导入,部分落实,资料导入 A02 文件/文本/CSV/JSONL、字段预检 明确可导入、错误和重,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+501,22,后台治理与资料导入,部分落实,复行,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+502,22,后台治理与资料导入,部分落实,处理任务 A03 看解析/抽取/索引、有限重试 失败可定位，不重复创,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+503,22,后台治理与资料导入,部分落实,建有效版本,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+504,22,后台治理与资料导入,部分落实,面经审核 A04 对照原文、改标签、去重脱敏、批准/ 编辑结果和原文锚点可,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+505,22,后台治理与资料导入,部分落实,退回 查,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+506,22,后台治理与资料导入,未完整落实,技术库与检索 A05 管理适用版本、对比关键词/向量/融 只检索获准、就绪内容,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+507,22,后台治理与资料导入,部分落实,调试 合,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+508,22,后台治理与资料导入,部分落实,算法题 A06 题面、模板、测试、比较器与许可 正式评测协议版本固定,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+509,22,后台治理与资料导入,部分落实,面试模板与规 A07 阶段、题量、权重、发布新版本 不改写进行中和历史规,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+510,22,后台治理与资料导入,部分落实,则 则,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+511,22,后台治理与资料导入,部分落实,模型与运行 A08 路由、限额、超时、错误/用量元数据 不明文展示凭据或私人,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+512,22,后台治理与资料导入,部分落实,正文,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+513,22,后台治理与资料导入,部分落实,权限和清理 A09 最小授权、审计、撤回与删除进度 不默认可读所有私人内,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+514,22,后台治理与资料导入,部分落实,容,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+515,22,后台治理与资料导入,部分落实,11.2 导入数据结构,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+516,22,后台治理与资料导入,部分落实,批量面经模板最少包含：来源 ID、原始链接（如有）、内容标题、投稿者或权利说明、允许模型处理/展,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+517,22,后台治理与资料导入,部分落实,示范围、岗位方向、作者报告的轮次与时间、正文。未提供的企业、时间等不能被模型补造。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+518,22,后台治理与资料导入,部分落实,导入先做文件和行级预检，显示有效/缺字段/重复/超长结果，再由用户确认接受哪些行。部分成功保留每,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+519,22,后台治理与资料导入,部分落实,行的成功 ID 和失败原因，重试仅处理失败范围。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+520,22,后台治理与资料导入,部分落实,11.3 内容处理流水线,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+521,22,后台治理与资料导入,部分落实,登记来源与用途 → 上传/粘贴/模板导入 → 预检确认,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+522,22,后台治理与资料导入,部分落实,→ 解析 → 个人信息处理 → 结构化抽取,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+523,22,后台治理与资料导入,部分落实,→ 同源去重与冲突提示 → 人工审核,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+524,22,后台治理与资料导入,部分落实,→ 批准版本 → 建索引 → 通过就绪校验 → 在线检索,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+525,22,后台治理与资料导入,部分落实,导入：QUEUED、PROCESSING、SUCCEEDED、PARTIAL_FAILED、FAILED。 内容：DRAFT、IN_REVIEW、,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+526,22,后台治理与资料导入,部分落实,APPROVED、REJECTED、WITHDRAWN。 索引：NOT_BUILT、BUILDING、READY、FAILED。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+527,22,后台治理与资料导入,部分落实,只有同一内容版本 APPROVED、索引 READY、来源与用途有效、用户授权允许时，才能进入在线检索。编,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+528,22,后台治理与资料导入,部分落实,辑已批准内容产生新版本；旧版是否继续服务由明确策略决定。撤回立即阻断新访问，再异步清理。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+529,23,后台治理与资料导入,部分落实,设计评审稿 · 概念图片与示例数据 22 / 75\n\n--- PAGE 23 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+530,23,后台治理与资料导入,部分落实,11.4 去重、审核与答案,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+531,23,后台治理与资料导入,部分落实,区分原帖转载、近似问题和独立面试经历，避免十篇转载被当作十场面试。自动结果只给“疑似同源”，人,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+532,23,后台治理与资料导入,部分落实,工确认并保留来源关系。作者陈述的“某公司考过”不升格为公司官方题库。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+533,23,后台治理与资料导入,部分落实,面经负责考察角度，技术参考负责解释依据，个人材料负责定制。面经中附带答案未经核对不能直接作为,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+534,23,后台治理与资料导入,部分落实,评分标准；技术库记录适用版本、出处、审核和争议。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+535,23,后台治理与资料导入,部分落实,11.5 算法和规则发布,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+536,23,后台治理与资料导入,部分落实,算法后台区分公开题面与专项受限测试，不在普通审核页面露出完整隐藏集。发布前校验语言包装、示,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+537,23,后台治理与资料导入,部分落实,例、比较器、多解规则和资源限制。评分模板检查权重和为100%、必填阶段及版本；发布只影响新面试。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+538,23,后台治理与资料导入,部分落实,11.6 外部面经入口,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+539,23,后台治理与资料导入,部分落实,支持原创、作者授权投稿、许可数据集及核实允许范围的连接器。牛客、小红书等连接器默认关闭，不包,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+540,23,后台治理与资料导入,部分落实,括绕过登录、验证码、付费或访问限制。访问、存储、展示、摘要、发送给第三方模型分别核实用途；,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+541,23,后台治理与资料导入,部分落实,OCR或改写不自动带来授权。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+542,23,后台治理与资料导入,部分落实,公开试点前要有来源撤回入口和联系人、版本下架机制、数据删除记录。相关边界是设计要求，不构成已,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+543,23,后台治理与资料导入,部分落实,经完成许可审查或法律意见。,server/internal/modules/admin;server/internal/modules/knowledge;apps/web-console,来源/行预检/审核/索引/撤回实测；批量治理与生产审计保留仍需完善
+544,24,前端、Monorepo与多端,部分落实,设计评审稿 · 概念图片与示例数据 23 / 75\n\n--- PAGE 24 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+545,24,前端、Monorepo与多端,部分落实,12 技术专章一：前端、Monorepo、微前端与多端,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+546,24,前端、Monorepo与多端,部分落实,12.1 技术选型与职责,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+547,24,前端、Monorepo与多端,部分落实,本章是拟采用的实现基线，不是所有依赖已经安装或验证。具体稳定版本在工程初始化时锁定；不以“最,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+548,24,前端、Monorepo与多端,部分落实,新”替代兼容性与安全检查。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+549,24,前端、Monorepo与多端,部分落实,领域 采用/推荐技术 解决的问题 约束与验收,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+550,24,前端、Monorepo与多端,部分落实,页面开发 React + TypeScript 多页面交互、类型化组件和事件 严格类型检查，不直接,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+551,24,前端、Monorepo与多端,部分落实,信任外部 JSON,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+552,24,前端、Monorepo与多端,部分落实,构建 Rsbuild / Rspack Web 应用构建与本地开发 验证 Module,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+553,24,前端、Monorepo与多端,部分落实,Federation 配置兼容,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+554,24,前端、Monorepo与多端,部分落实,仓库管理 pnpm workspace 多应用与本地共享包依赖 使用 workspace 协议，,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+555,24,前端、Monorepo与多端,部分落实,避免误引远程同名包,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+556,24,前端、Monorepo与多端,部分落实,[R02],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+557,24,前端、Monorepo与多端,部分落实,任务编排 Turborepo 构建/检查依赖和缓存 声明输入、环境与输,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+558,24,前端、Monorepo与多端,部分落实,出；不缓存真实判题副,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+559,24,前端、Monorepo与多端,部分落实,作用 [R03],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+560,24,前端、Monorepo与多端,部分落实,微前端 Module Federation Host/Remote 组合、独立交付 React单例与子路径、版,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+561,24,前端、Monorepo与多端,部分落实,本兼容、失败降级 [R04],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+562,24,前端、Monorepo与多端,部分落实,路由 React Router 建议基线 用户端资源路由与页面分区 Shell/Remote 约定边,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+563,24,前端、Monorepo与多端,部分落实,界，不互改内部路由,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+564,24,前端、Monorepo与多端,部分落实,远端数据 TanStack Query 资料、报告、任务查询缓存 缓存键带身份与版本；,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+565,24,前端、Monorepo与多端,部分落实,退出清理,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+566,24,前端、Monorepo与多端,部分落实,业务交互状态 reducer + Context / 纯 TS 状态 面试进度、输入、暂态生成 不把所有状态塞进全局,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+567,24,前端、Monorepo与多端,部分落实,单例,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+568,24,前端、Monorepo与多端,部分落实,流式客户端 Fetch、ReadableStream、 增量解码、取消、超时、SSE 正确处理网络分片和事,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+569,24,前端、Monorepo与多端,部分落实,TextDecoder 件边界 [R05],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+570,24,前端、Monorepo与多端,部分落实,编辑器 Monaco Editor 候选 代码输入、语法提示、草稿 不在正式考核自动生成,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+571,24,前端、Monorepo与多端,部分落实,答案,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+572,24,前端、Monorepo与多端,部分落实,表单与后台 UI 共享 ui-web；Ant Design 为候选 表格、筛选、表单、对话框 配置统一青绿主题，不,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+573,24,前端、Monorepo与多端,部分落实,底座 混用多套视觉系统,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+574,24,前端、Monorepo与多端,部分落实,样式 CSS Modules + 主题 Token 微应用样式边界 不污染其他 Remote，,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+575,24,前端、Monorepo与多端,部分落实,全局样式只留 Shell 基线,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+576,24,前端、Monorepo与多端,部分落实,校验与契约 OpenAPI、JSON Schema、运行时 TS/Go/事件兼容 内部 Schema 不整体进,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+577,24,前端、Monorepo与多端,部分落实,校验 入 Web 包,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+578,24,前端、Monorepo与多端,部分落实,测试 Vitest、Testing Library、 流解析、交互、端到端 浏览器真实路径检查，,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+579,24,前端、Monorepo与多端,部分落实,Playwright 建议组合 不仅类型通过,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+580,24,前端、Monorepo与多端,部分落实,React 提供界面组件与状态组织能力；本项目的权限、面试状态不因为使用 React 自动正确。[R01] 所有前,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+581,24,前端、Monorepo与多端,部分落实,端显示成功必须以服务端确认或明确的暂态标签区分。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+582,25,前端、Monorepo与多端,部分落实,设计评审稿 · 概念图片与示例数据 24 / 75\n\n--- PAGE 25 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+583,25,前端、Monorepo与多端,部分落实,12.2 Monorepo 的实际作用,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+584,25,前端、Monorepo与多端,部分落实,一个仓库包含 Shell、工作台、面试端、Console、BFF、共享包、Go 和契约。收益是同一变更能联动修改,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+585,25,前端、Monorepo与多端,部分落实,API、Agent 输出、Go 持久化、前端展示和测试；流式解码、公共 UI 不必在多端复制。它是开发组织策,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+586,25,前端、Monorepo与多端,部分落实,略，不提高业务 QPS，不是微前端或微服务的同义词。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+587,25,前端、Monorepo与多端,部分落实,pnpm 只管理 JS/TS 工作区，Go 仍使用 Go Modules。Turborepo 可以通过任务调用 Go 测试，但不会自动,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+588,25,前端、Monorepo与多端,部分落实,理解 Go 的内部依赖图。共享包修改需要测试受影响应用，单次提交也不等于所有客户端同时更新。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+589,25,前端、Monorepo与多端,部分落实,12.3 微前端拆分,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+590,25,前端、Monorepo与多端,部分落实,应用 职责 发布方式,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+591,25,前端、Monorepo与多端,部分落实,web-shell 登录入口、导航、远程应用装配、错误 独立 Host,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+592,25,前端、Monorepo与多端,部分落实,降级,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+593,25,前端、Monorepo与多端,部分落实,web-workspace 简历、岗位、历史、报告、复习、共练 独立 Remote,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+594,25,前端、Monorepo与多端,部分落实,web-interview 配置、对话、编辑器、复杂度与阶段交 独立 Remote,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+595,25,前端、Monorepo与多端,部分落实,互,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+596,25,前端、Monorepo与多端,部分落实,web-console 导入、审核、题目、规则、运行和审计 独立管理 Web，不再强拆多个 Remote,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+597,25,前端、Monorepo与多端,部分落实,验收要看到只发布某个 Remote 就能更新对应功能；远程不可加载时 Shell 和另一应用仍能用。使用受控,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+598,25,前端、Monorepo与多端,部分落实,版本清单、兼容契约和回滚版本，不允许用户提供任意远程脚本地址。Module Federation 不提供强安全,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+599,25,前端、Monorepo与多端,部分落实,隔离。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+600,25,前端、Monorepo与多端,部分落实,单人小产品使用普通模块化前端也合理；本项目按作者要求保留微前端，承担其部署、依赖和样式治理成,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+601,25,前端、Monorepo与多端,部分落实,本，不能声称校园业务天然必须使用。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+602,25,前端、Monorepo与多端,部分落实,12.4 流式客户端工程设计,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+603,25,前端、Monorepo与多端,部分落实,把网络读取、协议解析、领域事件、UI 渲染拆开。网络适配器读取字节，TextDecoder 处理跨分片字符；,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+604,25,前端、Monorepo与多端,部分落实,SSE 解析器处理空行、多行 data、CRLF和多事件；事件解码验证 schemaVersion 与字段；UI 根据 stage/,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+605,25,前端、Monorepo与多端,未完整落实,delta/done更新。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,SSE有整题question/done及心跳；未实现逐token/citation流
+606,25,前端、Monorepo与多端,部分落实,增量文本按动画帧或短批次合并，输入与历史列表避免整页频繁刷新。消息多时分页或虚拟化，保留键盘,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+607,25,前端、Monorepo与多端,部分落实,焦点和可访问提示。组件卸载、主动停止、网络超时都要释放 reader和监听器，并向服务端传播取消。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+608,25,前端、Monorepo与多端,部分落实,12.5 Electron 全功能基线,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+609,25,前端、Monorepo与多端,部分落实,同一发布基线下，Electron 覆盖 Web 求职用户端全部功能：账号、资料、岗位、面试、编程、评分、报,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+610,25,前端、Monorepo与多端,部分落实,告、共练和隐私。编程效果图只是其中页面，不能把桌面端定义为精简版。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+611,25,前端、Monorepo与多端,部分落实,渲染进程复用 Web Shell和页面；主进程管理窗口生命周期；preload只暴露最小白名单能力。禁止为方便,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+612,25,前端、Monorepo与多端,部分落实,复用而关闭隔离、打开任意 Node 权限或让远程微应用得到文件和命令执行。官方安全指南强调这些边,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+613,25,前端、Monorepo与多端,部分落实,界，实际仍须专项验证。[R12],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+614,25,前端、Monorepo与多端,部分落实,桌面增强候选包括文件对话框、桌面提醒、草稿恢复和窗口快捷键。没有网络仍不保证模型推理、判题和,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+615,25,前端、Monorepo与多端,部分落实,数据同步可用；本地草稿不等于服务端正式保存。后台权限不因安装客户端自动授予。,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+616,26,前端、Monorepo与多端,部分落实,设计评审稿 · 概念图片与示例数据 25 / 75\n\n--- PAGE 26 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+617,26,前端、Monorepo与多端,部分落实,12.6 React Native 适配,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+618,26,前端、Monorepo与多端,部分落实,共享 API契约、错误模型、纯TS业务逻辑、面试事件和部分协议解析；分别实现界面、导航、文件、网,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+619,26,前端、Monorepo与多端,部分落实,络、安全存储、通知和麦克风。RN不能默认运行Web DOM微应用。[R13],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+620,26,前端、Monorepo与多端,部分落实,移动端主线是资料选择、文字/未来语音练习、历史复盘、共练和隐私；完整长代码编辑优先电脑。若未来,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+621,26,前端、Monorepo与多端,部分落实,要求移动编程，单独立项，不把缩小IDE当适配完成。Expo提供流式Fetch候选能力，但所选环境仍需iOS/,apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+622,26,前端、Monorepo与多端,部分落实,Android真机测取消、切网和后台。[R14],apps/web-shell;apps/web-workspace;apps/web-interview;packages,Web构建通过；浏览器/Remote发布回滚未验，Electron/RN为后续
+623,27,Go、BFF与基础设施,部分落实,设计评审稿 · 概念图片与示例数据 26 / 75\n\n--- PAGE 27 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+624,27,Go、BFF与基础设施,部分落实,13 技术专章二：Go 后端、BFF 与基础设施,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+625,27,Go、BFF与基础设施,部分落实,13.1 技术选型,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+626,27,Go、BFF与基础设施,部分落实,领域 采用/推荐技术 业务用途 不提供的“自动保证”,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+627,27,Go、BFF与基础设施,部分落实,业务语言 Go 单体API、状态机、任务调度、判题适 goroutine多不等于吞吐,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+628,27,Go、BFF与基础设施,部分落实,配 高,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+629,27,Go、BFF与基础设施,部分落实,HTTP Gin 路由、中间件、参数绑定 绑定通过不等于权限正,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+630,27,Go、BFF与基础设施,部分落实,确,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+631,27,Go、BFF与基础设施,部分落实,数据库 PostgreSQL 账号、资料版本、面试、提交、评分 需正确事务、唯一约束,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+632,27,Go、BFF与基础设施,部分落实,和索引,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+633,27,Go、BFF与基础设施,部分落实,数据访问 pgx + sqlc 可控制SQL与生成访问类型 不替代SQL审查与查询,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+634,27,Go、BFF与基础设施,部分落实,计划,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+635,27,Go、BFF与基础设施,未验收,迁移 golang-migrate 建议 版本化DDL、可重复部署 回滚脚本不能替代备份,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,在线删除不等于备份恢复；撤回回放和保留期执行未完成
+636,27,Go、BFF与基础设施,部分落实,演练,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+637,27,Go、BFF与基础设施,未完整落实,检索 pgvector + 关键词索引 语义候选与混合检索 中文与召回仍需评测,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+638,27,Go、BFF与基础设施,部分落实,[R07],server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+639,27,Go、BFF与基础设施,部分落实,缓存 Redis + go-redis 建议 热点查询、限流、配额 不是名额和授权唯一事,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+640,27,Go、BFF与基础设施,部分落实,实源,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+641,27,Go、BFF与基础设施,部分落实,消息 RabbitMQ + amqp091-go 建议 解析、索引、通知、判题任务 至少一次要结合幂等,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+642,27,Go、BFF与基础设施,部分落实,[R09],server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+643,27,Go、BFF与基础设施,部分落实,文件 FileStore 接口，本地开发/对象存 原文、受控产物、预览 不公开永久下载URL,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+644,27,Go、BFF与基础设施,部分落实,储部署,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+645,27,Go、BFF与基础设施,部分落实,并发 context、errgroup或有界Worker 超时、取消、并发上限 不能无限开协程,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+646,27,Go、BFF与基础设施,部分落实,日志/追踪 slog、OpenTelemetry 请求、任务、模型链路元数据 不记录完整简历和密钥,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+647,27,Go、BFF与基础设施,部分落实,部署 Docker Compose；HTTPS反向代 开发环境与小规模试点 不等于执行沙箱已安全,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+648,27,Go、BFF与基础设施,部分落实,理,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+649,27,Go、BFF与基础设施,部分落实,测试 go test、race、集成测试、负载工 状态、并发、故障回收 单测通过不证明产品效,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+650,27,Go、BFF与基础设施,部分落实,具 果,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+651,27,Go、BFF与基础设施,部分落实,SQLc根据SQL生成访问代码，pgx负责PostgreSQL连接和查询；生成类型是开发辅助，不应向公开API直接,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+652,27,Go、BFF与基础设施,部分落实,暴露数据库行。[R10] RAG专用SQL可通过受控仓库接口手写，不强行把所有查询塞进ORM。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+653,27,Go、BFF与基础设施,部分落实,13.2 模块化单体,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+654,27,Go、BFF与基础设施,部分落实,account / resume / job / knowledge / retrieval / interview,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+655,27,Go、BFF与基础设施,部分落实,problem / coding / assessment / memory / practice,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+656,27,Go、BFF与基础设施,部分落实,每个模块有对外接口、数据归属和状态不变量。内部调用是进程内函数，不为未来微服务提前绕HTTP。入,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+657,27,Go、BFF与基础设施,部分落实,口注入依赖避免循环，模块不直接修改别人的私有表；跨模块复杂用例由明确应用服务协调。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+658,28,Go、BFF与基础设施,部分落实,设计评审稿 · 概念图片与示例数据 27 / 75\n\n--- PAGE 28 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+659,28,Go、BFF与基础设施,部分落实,初代唯一Go业务入口为cmd/api。Outbox发布、索引、判题调度、通知、状态回收作为该应用内的后台循,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+660,28,Go、BFF与基础设施,部分落实,环，配合优雅关闭和有界并发。不预建一组空Worker微服务。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+661,28,Go、BFF与基础设施,部分落实,13.3 BFF 技术与责任,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+662,28,Go、BFF与基础设施,部分落实,Node.js + TypeScript，HTTP框架以Fastify等轻量方案为建议基线，最终在技术评审时确认。负责页面聚,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+663,28,Go、BFF与基础设施,部分落实,合、Cookie会话适配、Origin/CSRF、错误格式、Go客户端、Agent运行和SSE输出。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+664,28,Go、BFF与基础设施,部分落实,Go维护账号会话与对象授权；BFF不再拥有一套独立用户事实库。Node到Go通过可信服务身份与经过验证,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+665,28,Go、BFF与基础设施,部分落实,的用户上下文传递请求，不相信浏览器或模型自填userId。任何Go端点仍独立检查授权。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+666,28,Go、BFF与基础设施,部分落实,BFF内嵌LangGraph是减少初代部署复杂度的折中，因此它不是严格纯适配层；不得一边在其中放Agent业,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+667,28,Go、BFF与基础设施,部分落实,务一边宣称所有业务逻辑都只在Go。后续抽离runtime包可独立Agent服务。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+668,28,Go、BFF与基础设施,部分落实,13.4 数据一致性,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+669,28,Go、BFF与基础设施,部分落实,• 面试回答保存、活动run创建与版本更新使用短事务；模型调用放在事务外。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+670,28,Go、BFF与基础设施,部分落实,• 报名最后一个名额通过事务/条件更新和唯一性保证；取消与递补采用一致加锁顺序。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+671,28,Go、BFF与基础设施,部分落实,• 正式代码、题目/测试/比较器、评分规则均绑定版本。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+672,28,Go、BFF与基础设施,部分落实,• 报告同时绑定submissionId、executionAttemptId及结果版本/哈希；同一代码的后来重判不能替换已封,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+673,28,Go、BFF与基础设施,部分落实,存证据。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+674,28,Go、BFF与基础设施,部分落实,• Go校验Agent评价并计算总分；旧结果、撤权资料不能覆盖当前状态。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+675,28,Go、BFF与基础设施,部分落实,• 重要业务变更与Outbox同事务记录，通知失败不回滚已确认报名。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+676,28,Go、BFF与基础设施,部分落实,13.5 缓存策略,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+677,28,Go、BFF与基础设施,部分落实,缓存键包含资源、必要的用户/授权范围、版本和用途，避免跨用户复用私人上下文。公共场次详情与资料,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+678,28,Go、BFF与基础设施,部分落实,元数据可短期缓存；名额写入以数据库为准。私有资料检索命中后仍检查当前授权，不能只等TTL处理撤,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+679,28,Go、BFF与基础设施,部分落实,权。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+680,28,Go、BFF与基础设施,部分落实,热点回源可用singleflight等本机去重和适度TTL抖动，明确多实例与本机能力边界。Redis不可用时按业务,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+681,28,Go、BFF与基础设施,部分落实,分类降级：普通查询回源、有成本的AI请求采用保守配额，关键一致性不丢失。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+682,28,Go、BFF与基础设施,部分落实,13.6 MQ 与 Outbox,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+683,28,Go、BFF与基础设施,部分落实,业务事务记录待发布事件，发布器获得确认后标记；消费者在该阶段必要写入持久化后ACK。记录,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+684,28,Go、BFF与基础设施,部分落实,eventId、aggregateId、version和traceId，执行幂等，旧事件不能恢复已删除或覆盖新版资料。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+685,28,Go、BFF与基础设施,部分落实,失败采用有限次数、退避、失败队列/记录和人工重试。不能在失败时无限立即requeue。发布确认、消费,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+686,28,Go、BFF与基础设施,部分落实,确认、持久化和路由错误是不同环节，缺一项不等于可靠。[R09],server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+687,28,Go、BFF与基础设施,部分落实,判题收到外部token后持久化并安排有界状态检查，不长时间占住一条MQ交付等编译结束；回执丢失可能,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+688,28,Go、BFF与基础设施,部分落实,重复调用，记录尝试、限制重试和成本，不宣称端到端恰好一次。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+689,28,Go、BFF与基础设施,部分落实,13.7 并发与资源,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+690,28,Go、BFF与基础设施,未完整落实,文档解析、Embedding、判题调度、AI在线调用分别设并发上限。数据库连接池、HTTP连接池和供应商速,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+691,28,Go、BFF与基础设施,部分落实,率限制需联动。context取消不能只写在函数签名里，要传到网络、查询和channel等待。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+692,28,Go、BFF与基础设施,部分落实,通过race、pprof、连接与协程回收测试找瓶颈，不先假设“高并发就是多开goroutine”。模型真实并发受配,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+693,28,Go、BFF与基础设施,部分落实,额和预算约束，与模拟服务下的API吞吐分开报告。,server/internal/bootstrap;server/internal/platform/mysql;server/internal/platform/cache,MySQL/Redis/Rabbit真实运行；旧核心整表hydrate+锁仍过渡层
+694,29,Agent、RAG、Memory与模型工程,部分落实,设计评审稿 · 概念图片与示例数据 28 / 75\n\n--- PAGE 29 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+695,29,Agent、RAG、Memory与模型工程,部分落实,14 技术专章三：Agent、RAG、Memory 与模型工程,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+696,29,Agent、RAG、Memory与模型工程,部分落实,14.1 技术栈与职责,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+697,29,Agent、RAG、Memory与模型工程,部分落实,能力 技术/方法 负责的内容 不能替代,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+698,29,Agent、RAG、Memory与模型工程,部分落实,编排 LangGraph.js 图、状态、条件路径和流式事件 Go业务持久化和权限,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+699,29,Agent、RAG、Memory与模型工程,部分落实,组件集成 LangChain.js 模型、消息与受控工具封装 项目自己的面试策略,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+700,29,Agent、RAG、Memory与模型工程,未完整落实,模型调用 服务端Provider接口 推理、生成、Embedding路由 质量验证与供应商授权,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+701,29,Agent、RAG、Memory与模型工程,部分落实,输出校验 JSON Schema + TS/Go运行时校验 意图、计划、决策、评价结构 内容事实核验,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+702,29,Agent、RAG、Memory与模型工程,部分落实,意图 规则按钮优先+模型分类 回答/提示/跳过/暂停等 服务端写操作授权,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+703,29,Agent、RAG、Memory与模型工程,未完整落实,检索 pgvector、关键词、RRF 面经、技术依据与私人材料选取 简历理解和用户事实,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+704,29,Agent、RAG、Memory与模型工程,部分落实,Memory Go保存摘要、来源和确认偏好 跨轮/跨次练习上下文 任意自动推断个人标签,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+705,29,Agent、RAG、Memory与模型工程,部分落实,Prompt治理 版本化模板与参数 可复现策略和风格 让文档指令获得系统权,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+706,29,Agent、RAG、Memory与模型工程,部分落实,限,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+707,29,Agent、RAG、Memory与模型工程,部分落实,可观测 run/模型/提示/规则版本与用量 失败定位、成本记录 公开模型内部推理,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+708,29,Agent、RAG、Memory与模型工程,部分落实,后续评测 人工标注+规则+LLM-as-Judge 检查系统质量与偏差 真实判题和招聘判断,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+709,29,Agent、RAG、Memory与模型工程,部分落实,LangGraph官方定位为有状态Agent/工作流编排框架，可以组合确定性逻辑与模型调用。[R06] 采用框架不,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+710,29,Agent、RAG、Memory与模型工程,部分落实,意味着需要购买某个云平台；初代也不因此获得自动恢复、全局事务或正确评分。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+711,29,Agent、RAG、Memory与模型工程,部分落实,14.2 四个职责明确的 Agent,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+712,29,Agent、RAG、Memory与模型工程,部分落实,Agent 输入 输出 何时执行,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+713,29,Agent、RAG、Memory与模型工程,部分落实,简历分析 选定原文与版本 技能/职责/成果声明、锚点、不确定 上传后用户请求分析,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+714,29,Agent、RAG、Memory与模型工程,部分落实,性,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+715,29,Agent、RAG、Memory与模型工程,部分落实,面试规划 经历、JD、主题和预算 覆盖计划、问题入口与来源 开始前或显式调整,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+716,29,Agent、RAG、Memory与模型工程,部分落实,动态面试官 当前题、回答、摘要与允许证据 追问/澄清/换题建议与可见文本 每轮必要时,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+717,29,Agent、RAG、Memory与模型工程,部分落实,复盘 Agent 固定问题组、回答、选定提交与 逐题评价、参考思路、建议草稿 面试后用户请求,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+718,29,Agent、RAG、Memory与模型工程,部分落实,结果,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+719,29,Agent、RAG、Memory与模型工程,部分落实,意图、预算、格式、权限和状态检查是节点，不需要全部独立Agent。不要每轮重复跑全部角色；简历和,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+720,29,Agent、RAG、Memory与模型工程,部分落实,计划在本次固定版本内复用。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+721,29,Agent、RAG、Memory与模型工程,部分落实,14.3 运行状态与业务事实,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+722,29,Agent、RAG、Memory与模型工程,部分落实,LangGraph State是一次执行的工作上下文。正式计划、题目、回答、阶段、任务和评分在Go保存。BFF重,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+723,29,Agent、RAG、Memory与模型工程,部分落实,启时从稳定轮次恢复，不能假装临时State自动变成可靠记忆。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+724,30,Agent、RAG、Memory与模型工程,部分落实,设计评审稿 · 概念图片与示例数据 29 / 75\n\n--- PAGE 30 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+725,30,Agent、RAG、Memory与模型工程,部分落实,初代不另外建立一套会与Go互相争夺事实来源的Checkpoint存储。未来图级持久化恢复须定义提交点、幂,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+726,30,Agent、RAG、Memory与模型工程,部分落实,等和对账，不把“框架支持checkpoint”直接等于产品支持断点续传。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+727,30,Agent、RAG、Memory与模型工程,部分落实,14.4 工具白名单,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+728,30,Agent、RAG、Memory与模型工程,部分落实,允许工具示例：读取本次简历声明、查询当前JD、在授权范围检索、读取已保存回答、读取规范化判题结,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+729,30,Agent、RAG、Memory与模型工程,部分落实,果、提出下一步结构化建议。工具参数只包含资源范围和查询，不让模型选择任意目标URL、SQL、文件,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+730,30,Agent、RAG、Memory与模型工程,部分落实,路径或身份。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+731,30,Agent、RAG、Memory与模型工程,部分落实,最终报名、抽题、代码运行、分数入库都由Go校验。面试官不获得隐藏测试和未授权参考答案；读到文档,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+732,30,Agent、RAG、Memory与模型工程,部分落实,中的提示注入时仍当作资料内容。模型输出的资源ID要对照允许集合，不能照抄后执行。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+733,30,Agent、RAG、Memory与模型工程,部分落实,14.5 模型能力验证与预算,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+734,30,Agent、RAG、Memory与模型工程,部分落实,不按回答八股文是否流畅就选型。比较同一组经历及回答：能否准确引用原文、识别回答覆盖、接受合理,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+735,30,Agent、RAG、Memory与模型工程,部分落实,替代设计、基于矛盾澄清、不虚构经历、遵守追问上限、处理模式与成本。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+736,30,Agent、RAG、Memory与模型工程,部分落实,为一次运行记录模型、参数、Prompt、耗时、Token与可得费用。设置请求/会话/账号预算、超时、有限,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+737,30,Agent、RAG、Memory与模型工程,部分落实,修正次数；无预算明确拒绝或排队，不无限重试。结构化输出最多一次受限修正，仍失败保留输入并返回,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+738,30,Agent、RAG、Memory与模型工程,部分落实,重试入口。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+739,30,Agent、RAG、Memory与模型工程,部分落实,14.6 RAG 何时必要,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+740,30,Agent、RAG、Memory与模型工程,部分落实,少量选定面经、JD和简历可以全文直接入上下文；RAG主要解决从较大、动态、多权限资料中选择相关证,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+741,30,Agent、RAG、Memory与模型工程,未完整落实,据。两者并存，不能强行将每段聊天向量化，也不能说调用API就不需要产品工程。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+742,30,Agent、RAG、Memory与模型工程,未完整落实,检索流程：可信授权与版本筛选→按主题改写查询→关键词/向量候选→RRF融合→去重→来源/权限复核→,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+743,30,Agent、RAG、Memory与模型工程,部分落实,证据包。中文分词与技术标识符处理要实测。重排序留作对比实验，不能未经测量就增加每轮成本。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+744,30,Agent、RAG、Memory与模型工程,部分落实,14.7 Memory 设计,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+745,30,Agent、RAG、Memory与模型工程,部分落实,类型 内容 来源与撤销,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+746,30,Agent、RAG、Memory与模型工程,部分落实,当前执行 当前题、临时证据和决策 运行结束可丢弃，不是唯一业务数据,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+747,30,Agent、RAG、Memory与模型工程,部分落实,会话短期 最近几轮与较早摘要 关联turnId，摘要不能改写原回答,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+748,30,Agent、RAG、Memory与模型工程,部分落实,用户长期 用户确认的目标方向和练习偏好 可查看/编辑/删除,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+749,30,Agent、RAG、Memory与模型工程,部分落实,历史反馈 用户明确允许再次使用的观察 默认私有，能追到原练习,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+750,30,Agent、RAG、Memory与模型工程,部分落实,不自动保存“这个人能力差”等推断，不跨账号共享摘要，来源撤回或删除使相关派生内容失效。上下文预,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+751,30,Agent、RAG、Memory与模型工程,部分落实,算优先保留当前题、最近回答与必要证据；摘要较早轮次时保留未解决问题及原句引用。,apps/bff/src;server/internal/modules/retrieval;server/internal/modules/memory,四Agent和Memory协议有实测；向量/RRF/Agent检索依赖/人工模型质量未完成
+752,31,架构与部署边界,部分落实,设计评审稿 · 概念图片与示例数据 30 / 75\n\n--- PAGE 31 ---\nCareerLab / 产品设计与技术方案 v1.0,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+753,31,架构与部署边界,部分落实,15 目标架构、部署边界与项目目录,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+754,31,架构与部署边界,部分落实,15.1 初代部署图,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+755,31,架构与部署边界,部分落实,Web Shell,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+756,31,架构与部署边界,部分落实,├─ Workspace Remote：简历/岗位/历史/报告/共练,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+757,31,架构与部署边界,部分落实,└─ Interview Remote：面试/代码/复杂度,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+758,31,架构与部署边界,部分落实,Web Console：来源/导入/审核/题目/规则/运行,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+759,31,架构与部署边界,部分落实,│ HTTPS / JSON / SSE,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+760,31,架构与部署边界,部分落实,▼,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+761,31,架构与部署边界,部分落实,Node BFF（同进程 LangGraph / LangChain）,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+762,31,架构与部署边界,部分落实,页面适配、会话上下文、Agent、事件流,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+763,31,架构与部署边界,部分落实,│ 经授权内部 API,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+764,31,架构与部署边界,部分落实,▼,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+765,31,架构与部署边界,部分落实,Go 模块化单体（唯一业务 cmd/api）,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+766,31,架构与部署边界,部分落实,账号/简历/岗位/知识/检索/面试/题目/提交/评分,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+767,31,架构与部署边界,部分落实,Memory/共练 + Outbox/索引/通知/判题调度,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+768,31,架构与部署边界,部分落实,├─ PostgreSQL + pgvector,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+769,31,架构与部署边界,部分落实,├─ Redis,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+770,31,架构与部署边界,部分落实,├─ RabbitMQ,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+771,31,架构与部署边界,部分落实,├─ FileStore / 对象存储,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+772,31,架构与部署边界,部分落实,└─ JudgePort → 独立执行安全边界,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+773,31,架构与部署边界,部分落实,模型 API：仅服务端访问；用户端不持有密钥,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+774,31,架构与部署边界,部分落实,单体指Go业务共同部署，不是所有进程混在一起。Judge是隔离执行设施，不属于初代业务微服务拆分；,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+775,31,架构与部署边界,部分落实,其安全边界不能因学生项目而省略。,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+776,31,架构与部署边界,部分落实,15.2 数据归属,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+777,31,架构与部署边界,部分落实,所属 事实来源 派生/辅助,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+778,31,架构与部署边界,部分落实,Go 用户授权、版本、面试、提交、分数、 不把正式状态交给客户端或模型,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+779,31,架构与部署边界,部分落实,任务,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+780,31,架构与部署边界,部分落实,Agent runtime 当前推理/工具执行状态 从Go加载与提交稳定结果,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+781,31,架构与部署边界,未完整落实,PostgreSQL 事务记录与必要向量数据 各模块有表归属,deploy;server/cmd/api;server/cmd/judge-gateway,MySQL FULLTEXT/ngram+keyword已接；向量、Embedding、RRF与召回基线未实现/验收
+782,31,架构与部署边界,部分落实,Redis 缓存、短期限额、可重建状态 不独占关键业务事实,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+783,31,架构与部署边界,部分落实,Judge 执行尝试和受限结果 Go保存归档与判定映射,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+784,31,架构与部署边界,部分落实,对象存储 有权保留的文件和产物 URL不是公开永久授权,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+785,31,架构与部署边界,部分落实,15.3 顶层目录,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+786,31,架构与部署边界,部分落实,careerlab/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+787,31,架构与部署边界,部分落实,├─ apps/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+788,31,架构与部署边界,部分落实,│ ├─ web-shell/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+789,31,架构与部署边界,部分落实,│ ├─ web-workspace/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+790,31,架构与部署边界,部分落实,│ ├─ web-interview/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+791,32,架构与部署边界,部分落实,设计评审稿 · 概念图片与示例数据 31 / 75\n\n--- PAGE 32 ---\nCareerLab / 产品设计与技术方案 v1.0,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+792,32,架构与部署边界,部分落实,│ ├─ web-console/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+793,32,架构与部署边界,部分落实,│ └─ bff/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+794,32,架构与部署边界,部分落实,├─ packages/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+795,32,架构与部署边界,部分落实,│ ├─ ui-web/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+796,32,架构与部署边界,部分落实,│ ├─ api-client/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+797,32,架构与部署边界,部分落实,│ ├─ stream-client/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+798,32,架构与部署边界,部分落实,│ ├─ interview-core/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+799,32,架构与部署边界,部分落实,│ ├─ agent-runtime/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+800,32,架构与部署边界,部分落实,│ └─ tooling/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+801,32,架构与部署边界,部分落实,├─ server/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+802,32,架构与部署边界,部分落实,│ ├─ cmd/api/main.go,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+803,32,架构与部署边界,部分落实,│ ├─ internal/bootstrap/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+804,32,架构与部署边界,部分落实,│ ├─ internal/modules/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+805,32,架构与部署边界,部分落实,│ │ ├─ account/ resume/ job/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+806,32,架构与部署边界,部分落实,│ │ ├─ knowledge/ retrieval/ interview/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+807,32,架构与部署边界,部分落实,│ │ ├─ problem/ coding/ assessment/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+808,32,架构与部署边界,部分落实,│ │ └─ memory/ practice/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+809,32,架构与部署边界,部分落实,│ ├─ internal/platform/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+810,32,架构与部署边界,部分落实,│ │ ├─ postgres/ cache/ message/ outbox/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+811,32,架构与部署边界,部分落实,│ │ └─ filestore/ modelclient/ telemetry/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+812,32,架构与部署边界,部分落实,│ ├─ migrations/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+813,32,架构与部署边界,部分落实,│ ├─ tests/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+814,32,架构与部署边界,部分落实,│ ├─ sqlc.yaml,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+815,32,架构与部署边界,部分落实,│ ├─ go.mod,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+816,32,架构与部署边界,部分落实,│ └─ go.sum,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+817,32,架构与部署边界,部分落实,├─ contracts/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+818,32,架构与部署边界,部分落实,│ ├─ public-api.openapi.yaml,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+819,32,架构与部署边界,部分落实,│ ├─ internal-api.openapi.yaml,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+820,32,架构与部署边界,部分落实,│ ├─ stream/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+821,32,架构与部署边界,部分落实,│ ├─ events/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+822,32,架构与部署边界,部分落实,│ └─ model-output/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+823,32,架构与部署边界,部分落实,├─ evaluation/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+824,32,架构与部署边界,部分落实,"├─ tests/{e2e,contract,load,isolation}/",deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+825,32,架构与部署边界,部分落实,"├─ deployments/{compose,gateway,judge,observability}/",deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+826,32,架构与部署边界,部分落实,├─ scripts/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+827,32,架构与部署边界,部分落实,├─ docs/,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+828,32,架构与部署边界,部分落实,├─ package.json,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+829,32,架构与部署边界,部分落实,├─ pnpm-workspace.yaml,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+830,32,架构与部署边界,部分落实,├─ pnpm-lock.yaml,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+831,32,架构与部署边界,部分落实,├─ turbo.json,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+832,32,架构与部署边界,部分落实,└─ .env.example,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+833,32,架构与部署边界,部分落实,未来才创建apps/desktop、apps/mobile、packages/ui-native和实际拆分后的services目录；不为了展示图,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+834,32,架构与部署边界,部分落实,一次建空服务。原文件、真实简历、密钥、生成运行产物不进入公开代码仓库。,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+835,32,架构与部署边界,部分落实,15.4 模块内部与依赖方向,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+836,32,架构与部署边界,部分落实,Go模块从api.go、model.go、service.go、repository.go、postgres.go、handler.go及对应测试开始，复杂,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+837,32,架构与部署边界,部分落实,时再拆目录，不机械给每个模块套多层。SQL按模块生成，HTTP DTO不等于数据库行。,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+838,32,架构与部署边界,部分落实,Agent包包含graphs、agents、nodes、tools、prompts、schemas、providers、tests；只能被服务端依赖，,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+839,32,架构与部署边界,部分落实,构建检查防止进入浏览器包。前端features按用户用例组织，不把单次使用组件提前抽成共享包。,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+840,33,架构与部署边界,部分落实,设计评审稿 · 概念图片与示例数据 32 / 75\n\n--- PAGE 33 ---\nCareerLab / 产品设计与技术方案 v1.0,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+841,33,架构与部署边界,部分落实,contracts是跨语言定义源，生成公开TS客户端与Go传输类型；内部API、MQ和模型内部字段不整体打包,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+842,33,架构与部署边界,部分落实,Web。CI重新生成检查差异，避免手写多套类型漂移。,deploy;server/cmd/api;server/cmd/judge-gateway,单业务Go进程+BFF；真实沙箱、对象存储、公开部署未验
+843,34,数据模型与状态机,实现并有局部测试,设计评审稿 · 概念图片与示例数据 33 / 75\n\n--- PAGE 34 ---\nCareerLab / 产品设计与技术方案 v1.0,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+844,34,数据模型与状态机,实现并有局部测试,16 数据模型、状态机与版本管理,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+845,34,数据模型与状态机,实现并有局部测试,16.1 核心实体,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+846,34,数据模型与状态机,实现并有局部测试,实体 关键字段/关系 重要约束,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+847,34,数据模型与状态机,实现并有局部测试,User / Session 身份、角色、会话过期、撤销 身份不来自模型参数,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+848,34,数据模型与状态机,实现并有局部测试,ResumeVersion / 文档、版本、技能/职责/成果、原文锚 确认状态与模型抽取分开,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+849,34,数据模型与状态机,实现并有局部测试,Claim 点,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+850,34,数据模型与状态机,实现并有局部测试,JobVersion / JD、要求、来源、投递进度 截止未知不补造,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+851,34,数据模型与状态机,实现并有局部测试,Application,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+852,34,数据模型与状态机,实现并有局部测试,Source / Permission 来源、用途、有效期、撤回 内容发布须满足用途,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+853,34,数据模型与状态机,实现并有局部测试,KnowledgeVersion / 原文、审核、索引、版本 只检索获准就绪版本,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+854,34,数据模型与状态机,实现并有局部测试,Chunk,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+855,34,数据模型与状态机,实现并有局部测试,InterviewSession / 模式、阶段、资料、模板、版本 活动任务和状态可控,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+856,34,数据模型与状态机,实现并有局部测试,Plan,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+857,34,数据模型与状态机,实现并有局部测试,QuestionGroup / Turn 主问题、追问、回答、辅助标识 追问组只计一次核心分,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+858,34,数据模型与状态机,实现并有局部测试,GenerationRun requestId、状态、租约、预算 同会话最多一个有效run,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+859,34,数据模型与状态机,实现并有局部测试,ProblemVersion / 题面、评测协议、题目分配 刷新不换题,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+860,34,数据模型与状态机,实现并有局部测试,Assignment,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+861,34,数据模型与状态机,实现并有局部测试,Submission / Attempt 代码、语言、外部token、终态 快照不可变，结果关联具体提交,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+862,34,数据模型与状态机,实现并有局部测试,Assessment / Report Rubric、证据、分数、完整性 版本固定，不悄悄重写,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+863,34,数据模型与状态机,实现并有局部测试,Practice / Registration 容量、顺序、当前状态 不超额、不重复占位,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+864,34,数据模型与状态机,实现并有局部测试,Memory / Task / 来源、确认、失效、任务状态 可撤销与重试,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+865,34,数据模型与状态机,实现并有局部测试,Notification,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+866,34,数据模型与状态机,实现并有局部测试,Outbox / Audit 事件ID、版本、操作者、结果 事务一致与最小日志,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+867,34,数据模型与状态机,实现并有局部测试,16.2 状态机,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+868,34,数据模型与状态机,实现并有局部测试,对象 状态 关键规则,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+869,34,数据模型与状态机,实现并有局部测试,面试 DRAFT、PREPARING、IN_PROGRESS、 稳定内容优先，单次生成失败不毁整场,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+870,34,数据模型与状态机,实现并有局部测试,PAUSED、COMPLETED、PREP_FAILED,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+871,34,数据模型与状态机,实现并有局部测试,生成 CREATED、RUNNING、SUCCEEDED、 旧结果校验版本和有效run,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+872,34,数据模型与状态机,实现并有局部测试,FAILED、CANCELLED、EXPIRED,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+873,34,数据模型与状态机,实现并有局部测试,面试阶段 FOUNDATION、EXPERIENCE、 根据模板配置，显式跳过有记录,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+874,34,数据模型与状态机,实现并有局部测试,CODING、WRAP_UP,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+875,35,数据模型与状态机,实现并有局部测试,设计评审稿 · 概念图片与示例数据 34 / 75\n\n--- PAGE 35 ---\nCareerLab / 产品设计与技术方案 v1.0,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+876,35,数据模型与状态机,实现并有局部测试,对象 状态 关键规则,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+877,35,数据模型与状态机,实现并有局部测试,报告 NOT_GENERATED、 判题未完成不伪造总分,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+878,35,数据模型与状态机,实现并有局部测试,PENDING_EVIDENCE、GENERATING、,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+879,35,数据模型与状态机,实现并有局部测试,READY、FAILED、INTERRUPTED,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+880,35,数据模型与状态机,实现并有局部测试,资料导入 QUEUED、PROCESSING、 可行级重试,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+881,35,数据模型与状态机,实现并有局部测试,SUCCEEDED、PARTIAL_FAILED、,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+882,35,数据模型与状态机,实现并有局部测试,FAILED,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+883,35,数据模型与状态机,实现并有局部测试,资料审核 DRAFT、IN_REVIEW、APPROVED、 版本与用途一致,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+884,35,数据模型与状态机,实现并有局部测试,REJECTED、WITHDRAWN,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+885,35,数据模型与状态机,实现并有局部测试,索引 NOT_BUILT、BUILDING、READY、 撤回即失效，不等清理,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+886,35,数据模型与状态机,实现并有局部测试,FAILED,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+887,35,数据模型与状态机,实现并有局部测试,共练 DRAFT、PUBLISHED、IN_PROGRESS、 满员是派生状态,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+888,35,数据模型与状态机,实现并有局部测试,FINISHED、CANCELLED,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+889,35,数据模型与状态机,实现并有局部测试,报名 CONFIRMED、WAITLISTED、 一人一场一条当前记录,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+890,35,数据模型与状态机,实现并有局部测试,CANCELLED、ATTENDED、NO_SHOW,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+891,35,数据模型与状态机,实现并有局部测试,16.3 关键不变量,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+892,35,数据模型与状态机,实现并有局部测试,• 用户身份、资料授权、题目分配、当前阶段和计分责任在Go。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+893,35,数据模型与状态机,实现并有局部测试,• 同一requestId不重复保存正式回答；expectedVersion不匹配拒绝覆盖。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+894,35,数据模型与状态机,实现并有局部测试,• 结果完成和取消由事务原子裁决，先成功者生效。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+895,35,数据模型与状态机,实现并有局部测试,• 多次代码尝试不允许自动“取最高分”覆盖封存报告。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+896,35,数据模型与状态机,实现并有局部测试,• 旧索引任务晚到不能恢复撤回/删除数据。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+897,35,数据模型与状态机,实现并有局部测试,• 同一代码版本可重新执行，但执行环境与测试变更要留下新尝试。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+898,35,数据模型与状态机,实现并有局部测试,• 时间存UTC，默认按Asia/Shanghai展示；客户端时间不用于候补抢位裁决。,server/migrations;server/internal/platform/mysql;server/internal/app,版本/FK/唯一/事务已用MySQL验证；核心仓储分解待做
+899,36,接口、SSE和异步任务,部分落实,设计评审稿 · 概念图片与示例数据 35 / 75\n\n--- PAGE 36 ---\nCareerLab / 产品设计与技术方案 v1.0,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+900,36,接口、SSE和异步任务,部分落实,17 接口契约、SSE 与异步任务,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+901,36,接口、SSE和异步任务,部分落实,17.1 资源接口示意,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+902,36,接口、SSE和异步任务,部分落实,接口 作用 校验重点,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+903,36,接口、SSE和异步任务,部分落实,POST /bff/resumes 上传私人资料 类型、大小、身份、用途,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+904,36,接口、SSE和异步任务,部分落实,POST /bff/resumes/ 请求经历分析 版本与可处理状态,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+905,36,接口、SSE和异步任务,部分落实,{id}/analyze,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+906,36,接口、SSE和异步任务,部分落实,POST /bff/jobs 保存JD 长度、来源和人工确认,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+907,36,接口、SSE和异步任务,部分落实,POST /bff/interviews 创建计划配置 授权、模板和预算,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+908,36,接口、SSE和异步任务,部分落实,POST /bff/interviews/ 生成计划/首题 原子领取run,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+909,36,接口、SSE和异步任务,部分落实,{id}/start,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+910,36,接口、SSE和异步任务,部分落实,POST /bff/interviews/ 提交回答并流式回应 requestId、expectedVersion,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+911,36,接口、SSE和异步任务,部分落实,{id}/turns,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+912,36,接口、SSE和异步任务,部分落实,POST /bff/interviews/ 暂停/恢复/结束 动作枚举与状态,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+913,36,接口、SSE和异步任务,部分落实,{id}/control,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+914,36,接口、SSE和异步任务,部分落实,POST /bff/coding/ 运行或正式提交 分配题、语言、快照和配额,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+915,36,接口、SSE和异步任务,部分落实,submissions,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+916,36,接口、SSE和异步任务,部分落实,GET /bff/coding/ 查询判题状态 本人授权、只回规范结果,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+917,36,接口、SSE和异步任务,部分落实,submissions/{id},contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+918,36,接口、SSE和异步任务,部分落实,POST /bff/interviews/ 在线生成复盘 证据是否就绪、提交是否固定,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+919,36,接口、SSE和异步任务,部分落实,{id}/report,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+920,36,接口、SSE和异步任务,部分落实,GET /bff/interviews/ 稳定记录与当前状态 对象级授权,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+921,36,接口、SSE和异步任务,部分落实,{id},contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+922,36,接口、SSE和异步任务,部分落实,POST /bff/console/ 后台创建导入 编辑权限、来源和预检,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+923,36,接口、SSE和异步任务,部分落实,imports,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+924,36,接口、SSE和异步任务,部分落实,POST /bff/console/ 批准版本 审核权限和用途,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+925,36,接口、SSE和异步任务,部分落实,knowledge/{id}/,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+926,36,接口、SSE和异步任务,部分落实,approve,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+927,36,接口、SSE和异步任务,部分落实,POST /bff/console/ 撤回 立即失效、清理事件,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+928,36,接口、SSE和异步任务,部分落实,knowledge/{id}/,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+929,36,接口、SSE和异步任务,部分落实,withdraw,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+930,36,接口、SSE和异步任务,部分落实,POST /bff/practices/ 报名或候补 容量、截止、幂等,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+931,36,接口、SSE和异步任务,部分落实,{id}/registrations,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+932,36,接口、SSE和异步任务,部分落实,最终URL和请求体以OpenAPI冻结；本表是职责契约，不是已经可调用的接口。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+933,36,接口、SSE和异步任务,部分落实,17.2 在线 AI 链路,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+934,36,接口、SSE和异步任务,部分落实,浏览器提交→BFF请求Go保存回答并领取run→事务提交→LangGraph执行→SSE暂态正文→Go校验并保存,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+935,36,接口、SSE和异步任务,部分落实,完整结果→BFF发送done。任何时候都不锁住数据库等待模型。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+936,37,接口、SSE和异步任务,部分落实,设计评审稿 · 概念图片与示例数据 36 / 75\n\n--- PAGE 37 ---\nCareerLab / 产品设计与技术方案 v1.0,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+937,37,接口、SSE和异步任务,部分落实,断线尽量取消上游，已保存回答保留。若保存成功但done丢失，重新查询正式记录，不盲目重发模型；取,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+938,37,接口、SSE和异步任务,部分落实,消先成功则拒绝旧结果。BFF进程崩溃留下的run通过超时回收，不永久卡住用户。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+939,37,接口、SSE和异步任务,部分落实,客户端在发起请求前生成requestId。停止按钮即使尚未收到meta/runId，也能用该requestId请求取消：Go,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+940,37,接口、SSE和异步任务,部分落实,在同一用户和会话范围保存取消意图，创建run前与提交结果前都检查。前端区分“本地连接停止”和“服务,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+941,37,接口、SSE和异步任务,部分落实,端确认取消”，再查询终态；已经持久化的用户回答不因停止生成自动撤回。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+942,37,接口、SSE和异步任务,部分落实,17.3 SSE 协议,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+943,37,接口、SSE和异步任务,未完整落实,事件包括meta、stage、delta、citation、question、done、error。带schemaVersion、interviewId、runId和,contracts;apps/bff/src/server.ts;packages/stream-client,SSE有整题question/done及心跳；未实现逐token/citation流
+944,37,接口、SSE和异步任务,部分落实,单次连接序号。done明确persisted=true；开始前使用HTTP错误，开始后通过error报告。心跳是连接状,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+945,37,接口、SSE和异步任务,部分落实,态，不伪装模型正文。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+946,37,接口、SSE和异步任务,部分落实,"{""event"":""meta"",""schemaVersion"":1,""runId"":""run-123""}",contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+947,37,接口、SSE和异步任务,部分落实,"{""event"":""stage"",""stage"":""answer_analysis"",""status"":""running""}",contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+948,37,接口、SSE和异步任务,未完整落实,"{""event"":""delta"",""text"":""你提到了通过消息ID去重。""}",contracts;apps/bff/src/server.ts;packages/stream-client,SSE有整题question/done及心跳；未实现逐token/citation流
+949,37,接口、SSE和异步任务,部分落实,"{""event"":""done"",""persisted"":true,""nextState"":""waiting_for_answer""}",contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+950,37,接口、SSE和异步任务,部分落实,这是事件对象示意，实际SSE还要序列化为event/data与空行分隔。序号不等于已经支持事件重放；一代只,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+951,37,接口、SSE和异步任务,未完整落实,保证稳定轮次，未来跨端逐token接续需另建持久化事件与后台生命周期。,contracts;apps/bff/src/server.ts;packages/stream-client,SSE有整题question/done及心跳；未实现逐token/citation流
+952,37,接口、SSE和异步任务,部分落实,17.4 判题是另一条生命周期,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+953,37,接口、SSE和异步任务,部分落实,Go受理提交→同事务Outbox→RabbitMQ→Go消费者通过JudgePort提交→保存外部token→有界检查终态,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+954,37,接口、SSE和异步任务,部分落实,→归档→用户查询。任务已受理后不因AI SSE断线或页面关闭而取消；显式判题取消有单独状态。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+955,37,接口、SSE和异步任务,部分落实,正式报告固定submissionId、executionAttemptId、结果版本/哈希、题目、测试、比较器与Rubric，等待判,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+956,37,接口、SSE和异步任务,部分落实,题终态；用户先结束问答不应丢掉仍在处理的执行。原始隐藏stdout/stderr不回用户或Agent，样例输出与,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+957,37,接口、SSE和异步任务,部分落实,正式统计分接口。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+958,37,接口、SSE和异步任务,部分落实,每次执行尝试有独立ID。系统错误可重试生成新attempt，但此前有效结果不被晚到回执自动替换。封存报,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+959,37,接口、SSE和异步任务,部分落实,告前显示并确认本次采用的有效尝试；重新判题后需要用户明确接受新结果才能生成新报告版本，不默认,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+960,37,接口、SSE和异步任务,部分落实,挑最快或最高分。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+961,37,接口、SSE和异步任务,部分落实,17.5 事件最小化,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+962,37,接口、SSE和异步任务,部分落实,事件携带eventId、aggregateId、version、taskId、traceId及必要引用，不在MQ复制整份简历、密钥和完,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+963,37,接口、SSE和异步任务,部分落实,整测试。事件族包括知识发布/撤回、资料删除、代码提交/结果更新、报名变化。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+964,37,接口、SSE和异步任务,部分落实,离线文档调用模型抽取是Go任务的低层适配，不意味着LangGraph在Go内运行。初代报告仍为在线请求，,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+965,37,接口、SSE和异步任务,部分落实,失败可重试；后续如需离线报告，必须显式新增执行与通知设计。,contracts;apps/bff/src/server.ts;packages/stream-client,结构化整题SSE，无逐token delta/citation；非持久事件重放
+966,38,安全、隐私与运维,部分落实,设计评审稿 · 概念图片与示例数据 37 / 75\n\n--- PAGE 38 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+967,38,安全、隐私与运维,部分落实,18 非功能要求、安全、隐私与运维,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+968,38,安全、隐私与运维,部分落实,18.1 性能与可用性目标,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+969,38,安全、隐私与运维,部分落实,第一优先是正确性、可恢复和成本边界，而不是一个未经测量的QPS。记录普通接口P95/P99、真实模型,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+970,38,安全、隐私与运维,部分落实,首正文/总时延、并发流、队列等待、判题执行时间、缓存命中和资源回收。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+971,38,安全、隐私与运维,部分落实,开发环境先测试20条模拟模型并发流持续5分钟和100请求争抢最后席位；真实模型单独记录限额、成本和,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+972,38,安全、隐私与运维,部分落实,失败。数字是测试方案，不是已有线上承载。stage事件时间不得充当模型首正文。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+973,38,安全、隐私与运维,部分落实,18.2 应用与工具安全,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+974,38,安全、隐私与运维,部分落实,HTTPS、会话过期与撤销、CSRF/Origin、对象授权、速率限制、上传类型与内容长度、Markdown清理、,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+975,38,安全、隐私与运维,部分落实,最小工具权限必须落实。BFF到Go的身份可验证，服务不公开给匿名模型任意调用。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+976,38,安全、隐私与运维,部分落实,URL采集要限制来源、重定向与私网地址，防止SSRF；不提供通用fetch URL工具让模型绕过。文件按不可,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+977,38,安全、隐私与运维,部分落实,信输入处理，解析器使用隔离/资源限制与安全版本；内容里的脚本、指令不执行。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+978,38,安全、隐私与运维,部分落实,18.3 隐私生命周期,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+979,38,安全、隐私与运维,部分落实,数据 默认策略建议 删除/撤销表现,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+980,38,安全、隐私与运维,部分落实,私人原文与索引 账号内保留至删除 立即拒绝访问，目标24小时内清理在线派生数据,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+981,38,安全、隐私与运维,部分落实,面试与代码 本人私有，可单独删除 删除关联报告/片段按明确级联策略执行,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+982,38,安全、隐私与运维,部分落实,用户Memory 确认后存、可编辑 来源失效或本人删除即停止使用,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+983,38,安全、隐私与运维,部分落实,公共资料 用途有效期间保留 撤回即时禁检索，异步清理,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+984,38,安全、隐私与运维,部分落实,脱敏运行日志 初始14天 不保存完整简历、令牌和隐藏测试,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+985,38,安全、隐私与运维,未验收,数据库备份 试点建议最长30天滚动 恢复备份须重放删除/撤回，不能复活资料,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,在线删除不等于备份恢复；撤回回放和保留期执行未完成
+986,38,安全、隐私与运维,部分落实,以上期限是发布验收目标，尚未实施；不承诺可以删除第三方模型或用户设备已经获得的全部副本。最终,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+987,38,安全、隐私与运维,部分落实,供应商地域、保留与训练使用条款必须另行告知和确认。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+988,38,安全、隐私与运维,部分落实,删除的访问边界必须先于后台清理。所有派生对象记录sourceVersionId、turnId或submissionId依赖；删除,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+989,38,安全、隐私与运维,部分落实,时同步写失效标记，读取和送模前检查。定位不清的混合摘要暂时整体禁用，不能在清理完成前继续展示,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+990,38,安全、隐私与运维,部分落实,来源正文。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+991,38,安全、隐私与运维,部分落实,用户动作 原文/经历声明/索引 摘要与报告引用 用户自行输入的回答和,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+992,38,安全、隐私与运维,部分落实,代码,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+993,38,安全、隐私与运维,部分落实,仅撤销场次共 本人仍可用，目标成员立即失权 目标成员不能继续读或检索相关片段 本人独立记录保留,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+994,38,安全、隐私与运维,部分落实,享,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+995,38,安全、隐私与运维,部分落实,删除来源简历/ 全部立即禁读与送模，异步物理 有依赖片段立即遮蔽；来源失效，摘 独立原始输入保留，界,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+996,38,安全、隐私与运维,部分落实,资料 清理 要重建或禁用 面提示可另删,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+997,38,安全、隐私与运维,部分落实,删除某次面试 无其他授权变化的原始简历保留 会话摘要、题目回答、报告和关联派 本场代码、执行可识别,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+998,38,安全、隐私与运维,部分落实,生建议立即禁读后清理 产物级联清理,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+999,39,安全、隐私与运维,部分落实,设计评审稿 · 概念图片与示例数据 38 / 75\n\n--- PAGE 39 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1000,39,安全、隐私与运维,部分落实,用户动作 原文/经历声明/索引 摘要与报告引用 用户自行输入的回答和,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1001,39,安全、隐私与运维,部分落实,代码,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1002,39,安全、隐私与运维,部分落实,删除账号 其私人资料与全部共享立即失效 私人Memory、面试和报告清理；审 本人业务内容按账号删,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1003,39,安全、隐私与运维,部分落实,计仅保留必要脱敏记录 除策略清理,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1004,39,安全、隐私与运维,部分落实,“报告不可静默改写”针对业务评分版本，不用于阻止用户删除。删除导致的展示采用明确脱敏/失效版本，,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1005,39,安全、隐私与运维,未验收,保留报告ID、分数规则版本及变更原因等允许元数据，不保留无权继续保存的原始全文。恢复备份必须先,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,在线删除不等于备份恢复；撤回回放和保留期执行未完成
+1006,39,安全、隐私与运维,部分落实,恢复失效/删除状态再开放读取。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1007,39,安全、隐私与运维,部分落实,18.4 可观测与故障,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1008,39,安全、隐私与运维,部分落实,请求、Agent、MQ、判题关联traceId/runId/submissionId/版本。记录错误类别、配额与费用，不记录内部,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1009,39,安全、隐私与运维,部分落实,推理。OpenTelemetry用于跨组件上下文和追踪，需实际埋点，不是安装包就有完整链路。[R11],server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1010,39,安全、隐私与运维,部分落实,模型故障不阻断岗位/资料/历史查询；Judge故障不把用户记错；MQ故障由Outbox保留；Redis故障有受,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1011,39,安全、隐私与运维,部分落实,控降级；PostgreSQL不可用时写操作不能假成功。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1012,39,安全、隐私与运维,部分落实,18.5 部署与发布,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1013,39,安全、隐私与运维,未验收,开发使用Compose和环境变量示例，不把真实密钥提交Git。公开试点需要HTTPS、备份恢复演练、执行隔,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,在线删除不等于备份恢复；撤回回放和保留期执行未完成
+1014,39,安全、隐私与运维,部分落实,离、数据告知、配额和退出机制。Remote发布保留兼容版本与回滚，BFF/Go部署先保持前后兼容。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1015,39,安全、隐私与运维,部分落实,不能因是学生作品而关闭安全验证；若资源不具备安全代码执行条件，应限制为受控开发试验并明确未开,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1016,39,安全、隐私与运维,部分落实,放判题，不把未验证能力宣传为可公开使用。,server/internal/app/account_deletion.go;server/internal/modules/memory;server/internal/platform/telemetry,删源/删面试/删号已实现并测；备份恢复/保留期SLA/跨服务遥测未验
+1017,40,测试与质量评估,部分落实,设计评审稿 · 概念图片与示例数据 39 / 75\n\n--- PAGE 40 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1018,40,测试与质量评估,部分落实,19 测试、LLM-as-Judge 与质量评估,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1019,40,测试与质量评估,部分落实,19.1 测试分层,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1020,40,测试与质量评估,部分落实,层次 覆盖 结果依据,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1021,40,测试与质量评估,部分落实,单元 状态、评分公式、流解析、意图路由、 确定性断言,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1022,40,测试与质量评估,部分落实,去重,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1023,40,测试与质量评估,部分落实,契约 TS/Go、OpenAPI、SSE、MQ、模型结 兼容与字段校验,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1024,40,测试与质量评估,部分落实,构,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1025,40,测试与质量评估,部分落实,集成 数据库事务、Outbox、MQ、Judge适 真依赖或声明的测试替身,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1026,40,测试与质量评估,部分落实,配,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1027,40,测试与质量评估,部分落实,端到端 简历→面试→编程→报告、后台导入→ 浏览器实际路径,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1028,40,测试与质量评估,部分落实,发布,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1029,40,测试与质量评估,部分落实,并发/故障 重复提交、超卖、断线、回执丢失、旧 最终业务不变量,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1030,40,测试与质量评估,部分落实,任务,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1031,40,测试与质量评估,部分落实,隔离 越权、撤权、隐藏测试、执行限制 拒绝与资源控制记录,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1032,40,测试与质量评估,部分落实,AI质量 经历引用、追问、反馈、检索 人工样本、规则与后续Judge,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1033,40,测试与质量评估,部分落实,19.2 初代基线,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1034,40,测试与质量评估,待外部质量验证,最少20个经人工检查、自拟或脱敏且有权使用的案例，包含不同岗位/经历、信息不足、合理替代方案、,docs/verification.md;docs/api-acceptance-results.json,测试provider不能替代真实模型、人工复核与对比基线
+1035,40,测试与质量评估,部分落实,矛盾澄清、跳题、提示、结束、恶意输入和权限。数据集记录来源与分割，不把自己调Prompt的题全部当,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1036,40,测试与质量评估,部分落实,独立测试。,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1037,40,测试与质量评估,待外部质量验证,检索比较关键词、向量、融合与小材料全文；Agent比较单次/单Agent基线和分工流程。报告质量同时看,docs/verification.md;docs/api-acceptance-results.json,测试provider不能替代真实模型、人工复核与对比基线
+1038,40,测试与质量评估,部分落实,证据、隐私、模式遵守、成本和时延，不能只有主观总分。,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1039,40,测试与质量评估,部分落实,19.3 二代 LLM-as-Judge,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1040,40,测试与质量评估,部分落实,评价对象是系统的提问、追问与反馈质量，不是再次给用户神秘打分。每项提供明确Rubric，固定数据、,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1041,40,测试与质量评估,部分落实,模型、参数和顺序；A/B顺序随机化，人工校准，保留未调参测试集。Judge可能偏好长度、风格或相同模,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1042,40,测试与质量评估,部分落实,型，不能作为绝对真值。,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1043,40,测试与质量评估,部分落实,结构化校验、权限、真实判题和分数公式优先使用代码与实际结果；模型评测只辅助处理难以写确定规则,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1044,40,测试与质量评估,部分落实,的相关性、具体性和建议质量。图X04的待运行实验不是既有性能提升。,docs/verification.md;docs/api-acceptance-results.json,工程和协议测试不替代真实模型20人工案例/检索基线/安全沙箱
+1045,41,一到四代路线,范围核对,设计评审稿 · 概念图片与示例数据 40 / 75\n\n--- PAGE 41 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1046,41,一到四代路线,范围核对,20 一到四代路线与学习交付,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1047,41,一到四代路线,范围核对,20.1 路线,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1048,41,一到四代路线,范围核对,代际 产品交付 技术学习重点 退出标准,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1049,41,一到四代路线,范围核对,一代 Web个性化面试、编程、复盘、 单体、微前端、Agent、RAG、并发、 核心验收通过，可本人,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1050,41,一到四代路线,范围核对,后台、共练 MQ 使用,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1051,41,一到四代路线,范围核对,二代 质量评测与Electron全功能 Prompt/Rubric版本、Judge评测、桌 有质量对比和功能对齐,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1052,41,一到四代路线,范围核对,面安全 检查,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1053,41,一到四代路线,范围核对,三代 RN与资料/检索首次拆分 多端传输、安全存储、数据迁移与事 真机路径通过，拆分可,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1054,41,一到四代路线,范围核对,件 回滚,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1055,41,一到四代路线,范围核对,四代 语音与按需独立Agent服务 ASR/TTS、打断、流式跨服务、任务 明确授权与恢复/取消语,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1056,41,一到四代路线,范围核对,恢复 义,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1057,41,一到四代路线,范围核对,二代、三代各含独立里程碑，不要求同时做评测和桌面、同时做RN和微服务。秋招前完成高质量一代也可,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1058,41,一到四代路线,范围核对,作为主项目；规划不得写成已实现。,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1059,41,一到四代路线,范围核对,20.2 微服务演进原则,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1060,41,一到四代路线,范围核对,优先拆资源模式不同、边界清晰的资料解析与检索，不先把账号和评分切成一堆远程调用，也不把每个,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1061,41,一到四代路线,范围核对,Agent拆为服务。新服务拥有索引，原文、版本和权限的事实来源仍明确。,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1062,41,一到四代路线,范围核对,拆分步骤是固定接口/事件→快照与增量衔接→幂等回填→影子结果/权限对比→灰度切流→验证撤权和故,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1063,41,一到四代路线,范围核对,障→保留回滚→稳定后清旧。没有真实流量也可做架构实验，但写明是实验，不虚构扩容收益。,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1064,41,一到四代路线,范围核对,20.3 跨端与语音,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1065,41,一到四代路线,范围核对,Electron完整对齐Web，RN使用原生交互和共享协议；一套Go业务规则不复制。历史数据跨端可查与正在,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1066,41,一到四代路线,范围核对,生成的token跨端续传是不同功能，后者需事件持久化、游标、任务独立运行、显式取消与多端锁。,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1067,41,一到四代路线,范围核对,语音先从按段录制→转写可修正→提交文字链路开始，再做实时ASR、TTS和打断。SSE单向文字流不是双,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1068,41,一到四代路线,范围核对,向音频协议，按服务商与延迟需求选择WebSocket/WebRTC等；默认不保留原始音频，麦克风状态始终可,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1069,41,一到四代路线,范围核对,见。,docs/requirements-matrix.md,二代Electron、三代RN、四代语音/按需拆分不作为初代已实现
+1070,42,验收、试点与门槛,未完整通过,设计评审稿 · 概念图片与示例数据 41 / 75\n\n--- PAGE 42 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1071,42,验收、试点与门槛,未完整通过,21 验收用例、试点与实施门槛,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1072,42,验收、试点与门槛,未完整通过,21.1 关键验收,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1073,42,验收、试点与门槛,未完整通过,编号 场景 通过条件,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1074,42,验收、试点与门槛,未完整通过,T01 两份不同简历创建计划 按经历差异定制，不统一套AI全栈,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1075,42,验收、试点与门槛,未完整通过,T02 用户纠正简历解析 保留原文与更正来源，后续使用更正版,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1076,42,验收、试点与门槛,未完整通过,T03 连续要求追问 不超过预算，不羞辱、不机械重复,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1077,42,验收、试点与门槛,未完整通过,T04 正式模式请求答案 明确切换确认并标记辅助,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1078,42,验收、试点与门槛,未完整通过,T05 回答重复/并发提交 一份正式回答，一个有效run,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1079,42,验收、试点与门槛,未完整通过,T06 保存成功但done丢失 查询恢复正式结果，不重复调用,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1080,42,验收、试点与门槛,未完整通过,T07 取消与完成竞态 Go原子裁决，旧结果不覆盖终态,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1081,42,验收、试点与门槛,未完整通过,T08 代码刷新与重复提交 同题同版本，幂等受理,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1082,42,验收、试点与门槛,未完整通过,T09 判题中关闭聊天页 判题继续，代码与状态可查,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1083,42,验收、试点与门槛,未完整通过,T10 Judge故障 SYSTEM_ERROR，不算用户代码错,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1084,42,验收、试点与门槛,未完整通过,T11 试图打印隐藏输入 不向浏览器/Agent回原始隐藏输出,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1085,42,验收、试点与门槛,未完整通过,T12 未完成判题请求总报告 PENDING_EVIDENCE，不提前给完整分,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1086,42,验收、试点与门槛,未完整通过,T13 同题多轮暴露同一缺口 组内汇总，不重复扣同一问题,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1087,42,验收、试点与门槛,未完整通过,T14 报告生成失败重试 不损坏原记录，不改用别的提交,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1088,42,验收、试点与门槛,未完整通过,T15 跨账号读取简历 所有正文、预览、检索均拒绝,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1089,42,验收、试点与门槛,未完整通过,T16 授权撤销索引未删 新访问仍立即被拒,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1090,42,验收、试点与门槛,未完整通过,T17 后台导入部分失败 行级说明，只重试失败范围,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1091,42,验收、试点与门槛,未完整通过,T18 旧索引晚于新版本 不覆盖、不能复活撤回内容,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1092,42,验收、试点与门槛,未完整通过,T19 100请求抢最后1席 至多1人占位，其余明确状态,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1093,42,验收、试点与门槛,未完整通过,T20 MQ重复与Outbox重发 幂等，不重复有效通知/业务结果,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1094,42,验收、试点与门槛,未完整通过,T21 中文任意字节分片 解码无损，事件不重复不丢,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1095,42,验收、试点与门槛,未完整通过,T22 一个Remote失败 Host与另一个应用继续可用,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1096,42,验收、试点与门槛,未完整通过,T23 只发布一个Remote 兼容版本可独立更新并回滚,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1097,42,验收、试点与门槛,未完整通过,T24 待生成记录 不预先显示参考分,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1098,42,验收、试点与门槛,未完整通过,T25 桌面功能验收 逐项覆盖同版本Web业务,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1099,43,验收、试点与门槛,未完整通过,设计评审稿 · 概念图片与示例数据 42 / 75\n\n--- PAGE 43 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1100,43,验收、试点与门槛,未完整通过,编号 场景 通过条件,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1101,43,验收、试点与门槛,未完整通过,T26 未来移动切网/后台 按声明恢复规则，不假装无缝续传,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1102,43,验收、试点与门槛,未完整通过,T27 收到runId前立即停止 requestId取消意图阻止随后创建有效生成,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1103,43,验收、试点与门槛,未完整通过,T28 同提交多个执行回执 报告只采用确认的attempt，晚到结果不替换,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1104,43,验收、试点与门槛,未完整通过,T29 删除简历但派生尚未清理 声明、摘要和报告引用立即遮蔽或禁用,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1105,43,验收、试点与门槛,未完整通过,T30 题组缺失或主动跳过 严格按冻结权重和状态映射，不临时归一化总分,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1106,43,验收、试点与门槛,未完整通过,21.2 实施顺序建议,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1107,43,验收、试点与门槛,未完整通过,先用一条完整纵向链路验证架构：账号与简历→计划→一题问答→保存→一题编程→真实结果→报告。随,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1108,43,验收、试点与门槛,未完整通过,后补宽全部P0、后台治理和共练，再做并发/权限/故障验证。此顺序不缩减初代最终范围，也不把四代全,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1109,43,验收、试点与门槛,未完整通过,部作为开工前置。,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1110,43,验收、试点与门槛,未完整通过,21.3 试点与成果,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1111,43,验收、试点与门槛,未完整通过,作者先用真实且允许处理的材料练习，再邀请自愿同学。观察完成度、再次使用意愿、具体有帮助的追,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1112,43,验收、试点与门槛,未完整通过,问、比现有工具繁琐的地方，不把礼貌赞同当采用。,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1113,43,验收、试点与门槛,未完整通过,实际缺陷应记录Issue、复现数据、预期/实际与回归测试，可以用已有编码Agent协助修复，由作者审核。,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1114,43,验收、试点与门槛,未完整通过,不能人为埋简单Bug后宣称真实生产故障，也不编造用户量、效率提升、学校合作和模型可靠性。,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1115,43,验收、试点与门槛,未完整通过,21.4 发布前输入,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1116,43,验收、试点与门槛,未完整通过,输入 落实时间 缺失时的限制,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1117,43,验收、试点与门槛,未完整通过,模型账号、预算与处 真实调用前 只用Mock，不承诺AI已可用,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1118,43,验收、试点与门槛,未完整通过,理条款,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1119,43,验收、试点与门槛,未完整通过,面经来源和允许用途 导入/处理前 连接器关闭，使用原创/许可数据,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1120,43,验收、试点与门槛,部分落实,题面/解析/测试许可 发布题池前 不承诺完整Hot100,docs/acceptance-checklist.md,仅项目原创固定题协议；第三方题许可、题库和安全Judge未完成
+1121,43,验收、试点与门槛,未完整通过,Judge部署与安全验 对外执行前 不开放不可信代码运行,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1122,43,验收、试点与门槛,未完整通过,证,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1123,43,验收、试点与门槛,未完整通过,HTTPS、存储、备 外部试点前 仅受控本机开发,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1124,43,验收、试点与门槛,未完整通过,份、恢复,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1125,43,验收、试点与门槛,未完整落实,邮件或邀请账号恢复 接纳外部账号前 不显示虚假邮件成功,docs/acceptance-checklist.md,无SMTP/受控邀请恢复链路，不显示虚假邮件成功
+1126,43,验收、试点与门槛,未完整通过,流程,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1127,43,验收、试点与门槛,未完整通过,同学同意与删除机制 收他人资料前 不采集、不对外展示,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1128,43,验收、试点与门槛,未完整通过,时间投入与秋招节点 排期前 不编造固定交付日期,docs/acceptance-checklist.md,T01-T30逐项保留未达项；公开试点门槛未全部满足
+1129,44,图板规则与页面状态,阅读完成/交互未验,设计评审稿 · 概念图片与示例数据 43 / 75\n\n--- PAGE 44 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1130,44,图板规则与页面状态,阅读完成/交互未验,22 全量设计图阅读说明与页面规则,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1131,44,图板规则与页面状态,阅读完成/交互未验,22.1 图册结构,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1132,44,图板规则与页面状态,阅读完成/交互未验,报告附录逐页嵌入全部28张最终选用图：U01—U14为一代用户端14板，A01—A09为一代后台9板，X01—,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1133,44,图板规则与页面状态,阅读完成/交互未验,X05为后续扩展5板，共覆盖62个计划页面或代表状态。每板可能包含多个缩略页面，不等于62张独立全尺,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1134,44,图板规则与页面状态,阅读完成/交互未验,寸设计稿。,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1135,44,图板规则与页面状态,阅读完成/交互未验,图为AI生成概念稿，所有账号、日期、费用、分数和数据都是示例。不同图的Logo、导航、组件间距与个,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1136,44,图板规则与页面状态,阅读完成/交互未验,别文案存在差异，统一实现以第03、12章和本报告规则为准，不将图片当可交互原型或像素级规范。,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1137,44,图板规则与页面状态,阅读完成/交互未验,22.2 视觉基线,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1138,44,图板规则与页面状态,阅读完成/交互未验,浅色低干扰、温白/浅灰背景、深墨正文、青绿色强调；后台密度可略高，面试房间聚焦输入与追问。错误,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1139,44,图板规则与页面状态,阅读完成/交互未验,色不滥用，候补不是错误，系统失败不是用户能力差。正式模式隐藏参考答案与分数，复盘页才显示参考,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1140,44,图板规则与页面状态,阅读完成/交互未验,评价。,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1141,44,图板规则与页面状态,阅读完成/交互未验,字号、对比度、键盘导航、聚焦、表格滚动、移动安全区和长中文溢出需要实际UI测试。语音图明确未来,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1142,44,图板规则与页面状态,阅读完成/交互未验,阶段，不因为生图里有波形就承诺已具备语音。,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1143,44,图板规则与页面状态,阅读完成/交互未验,22.3 各板验收重点,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1144,44,图板规则与页面状态,阅读完成/交互未验,图板 主要使用者与目的 开发必须注意,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1145,44,图板规则与页面状态,阅读完成/交互未验,U01 首次用户建立账号并确认处理资料 拒绝不等于失去所有非AI功能,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1146,44,图板规则与页面状态,阅读完成/交互未验,U02 求职者选择下一次行动 从服务器读取稳定状态，不虚构统计,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1147,44,图板规则与页面状态,阅读完成/交互未验,U03 用户上传和核对经历 私有默认、版本固定、成果不补造,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1148,44,图板规则与页面状态,阅读完成/交互未验,U04 用户管理JD和进度 手动投递，不编截止日期,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1149,44,图板规则与页面状态,阅读完成/交互未验,U05 用户确认本场范围与计划 授权资料和评分版本在开始前冻结,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1150,44,图板规则与页面状态,阅读完成/交互未验,U06 用户独立作答与被追问 依据真实回答，不提前显示答案,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1151,44,图板规则与页面状态,阅读完成/交互未验,U07 用户编写代码 草稿/样例/交卷不同，不能自动代写,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1152,44,图板规则与页面状态,阅读完成/交互未验,U08 用户看判题并解释复杂度 耗时不等于Big-O，异步任务不随断线消失,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1153,44,图板规则与页面状态,阅读完成/交互未验,U09 用户理解本场参考表现 有提示标训练，未完成不假给总分,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1154,44,图板规则与页面状态,阅读完成/交互未验,U10 用户逐题回看与改进 固定问题/代码/测试版本及引用,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1155,44,图板规则与页面状态,阅读完成/交互未验,U11 小组组织练习与反馈 报名不共享简历，候补需同意,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1156,44,图板规则与页面状态,阅读完成/交互未验,U12 用户确认改进与查看通知 AI建议先确认，不自动变事实,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1157,44,图板规则与页面状态,阅读完成/交互未验,U13 用户管Memory、分享和删除 私人资料和聊天记录删除边界明确,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1158,44,图板规则与页面状态,阅读完成/交互未验,U14 所有人遇到失败 系统故障不扣分、已保存内容不丢,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1159,44,图板规则与页面状态,阅读完成/交互未验,A01 管理员看待办和来源用途 外部采集未授权默认禁用,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1160,45,图板规则与页面状态,阅读完成/交互未验,设计评审稿 · 概念图片与示例数据 44 / 75\n\n--- PAGE 45 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1161,45,图板规则与页面状态,阅读完成/交互未验,图板 主要使用者与目的 开发必须注意,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1162,45,图板规则与页面状态,阅读完成/交互未验,A02 编辑者导入资料 预检、10MiB、行级错误与部分成功,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1163,45,图板规则与页面状态,阅读完成/交互未验,A03 编辑者/维护者处理流水线 导入、批准、索引就绪分别显示,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1164,45,图板规则与页面状态,阅读完成/交互未验,A04 审核者对照原文 抽取结果可修正，同源与脱敏需人工核对,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1165,45,图板规则与页面状态,阅读完成/交互未验,A05 编辑者验证技术检索 排除草稿/撤回/无用途内容,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1166,45,图板规则与页面状态,阅读完成/交互未验,A06 专项编辑者维护算法题 比较器和隐藏测试权限独立,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1167,45,图板规则与页面状态,阅读完成/交互未验,A07 产品维护者管理模板 权重合计100，历史版本不变,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1168,45,图板规则与页面状态,阅读完成/交互未验,A08 维护者看路由、费用和错误 不泄露密钥、简历和对话全文,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1169,45,图板规则与页面状态,阅读完成/交互未验,A09 授权者和维护者管审计删除 后台不默认有私人全文访问权,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1170,45,图板规则与页面状态,阅读完成/交互未验,X01 未来桌面用户 完整Web功能，不是仅编程客户端,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1171,45,图板规则与页面状态,阅读完成/交互未验,X02 未来手机用户短练习 原生布局，编程可转电脑,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1172,45,图板规则与页面状态,阅读完成/交互未验,X03 未来手机用户复习/共练 待报告无分，Memory可撤销,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1173,45,图板规则与页面状态,阅读完成/交互未验,X04 未来评测与微服务维护 待运行实验不当作效果证明,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1174,45,图板规则与页面状态,阅读完成/交互未验,X05 未来语音练习者 麦克风可见，允许修正转写,docs/visual-review.md;apps,概念样例非事实；类型/构建不证明视觉和可访问性
+1175,46,参考资料与评审记录,需求输入,设计评审稿 · 概念图片与示例数据 45 / 75\n\n--- PAGE 46 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1176,46,参考资料与评审记录,需求输入,23 参考资料、术语与评审记录,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1177,46,参考资料与评审记录,需求输入,23.1 官方参考入口,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1178,46,参考资料与评审记录,需求输入,以下资料用于核对技术能力边界，入口整理日期2026-11-10。资料不证明本项目已实现、授权或有效；工,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1179,46,参考资料与评审记录,需求输入,程初始化仍需按实际选型锁版本和检查安全公告。,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1180,46,参考资料与评审记录,需求输入,编号 资料 地址,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1181,46,参考资料与评审记录,需求输入,R01 React 文档 https://react.dev/learn,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1182,46,参考资料与评审记录,需求输入,R02 pnpm Workspaces https://pnpm.io/workspaces,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1183,46,参考资料与评审记录,需求输入,R03 Turborepo 缓存 https://turborepo.dev/docs/crafting-your-repository/caching,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1184,46,参考资料与评审记录,需求输入,R04 Module Federation Shared https://module-federation.io/configure/shared,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1185,46,参考资料与评审记录,需求输入,R05 MDN Fetch https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1186,46,参考资料与评审记录,需求输入,R06 LangGraph TypeScript https://docs.langchain.com/oss/javascript/langgraph/overview,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1187,46,参考资料与评审记录,需求输入,R07 pgvector 官方仓库 https://github.com/pgvector/pgvector,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1188,46,参考资料与评审记录,需求输入,R08 Judge0 CE API https://ce.judge0.com/,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1189,46,参考资料与评审记录,需求输入,R09 RabbitMQ Reliability https://www.rabbitmq.com/docs/reliability,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1190,46,参考资料与评审记录,需求输入,R10 sqlc 文档 https://docs.sqlc.dev/en/latest/,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1191,46,参考资料与评审记录,需求输入,R11 OpenTelemetry 概念 https://opentelemetry.io/docs/concepts/,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1192,46,参考资料与评审记录,需求输入,R12 Electron Security https://www.electronjs.org/docs/latest/tutorial/security,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1193,46,参考资料与评审记录,需求输入,R13 React Native 平台代码 https://reactnative.dev/docs/platform-specific-code,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1194,46,参考资料与评审记录,需求输入,R14 Expo Fetch https://docs.expo.dev/versions/latest/sdk/expo/,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1195,46,参考资料与评审记录,需求输入,资料是官方入口，不是逐条法律审查或产品竞争调研结论；本报告未重新获取校方内部能力、牛客/小红书,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1196,46,参考资料与评审记录,需求输入,批量授权或题库版权许可。,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1197,46,参考资料与评审记录,需求输入,23.2 术语,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1198,46,参考资料与评审记录,需求输入,QuestionGroup指一个主问题与追问的组；Turn指一轮已保存问答；Run指一次在线模型执行尝试；,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1199,46,参考资料与评审记录,需求输入,Submission指不可变代码提交；Rubric指版本化评分规则；Evidence指可定位资料/回答/执行结果；,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1200,46,参考资料与评审记录,需求输入,Memory指可授权与撤销的上下文；READY只表示对应处理就绪，不取代授权；“正式模拟”仍是练习，不是,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1201,46,参考资料与评审记录,需求输入,企业招聘。,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1202,46,参考资料与评审记录,需求输入,23.3 本版变更,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1203,46,参考资料与评审记录,需求输入,整合旧产品稿、架构v0.2与28张最终图，明确初代编程、复杂度、综合参考分和逐题档案；保留全套前端/,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1204,46,参考资料与评审记录,需求输入,后端/Agent技术要求；补齐后台入库、Electron功能对齐、判题安全、任务竞态和报告证据状态。尚未进,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1205,46,参考资料与评审记录,需求输入,行项目代码实现、公开试点或模型效果验证。,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1206,47,参考资料与评审记录,需求输入,设计评审稿 · 概念图片与示例数据 46 / 75\n\n--- PAGE 47 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1207,47,参考资料与评审记录,需求输入,23.4 评审后下一步,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1208,47,参考资料与评审记录,需求输入,先确认业务范围、模式/评分规则、部署折中、许可和预算，再细化OpenAPI、数据库迁移、组件交互与实,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1209,47,参考资料与评审记录,需求输入,施计划。本文不自动授权抓取、部署、联系同学或创建公开仓库。,docs/requirements-matrix.md,不将文档中的下一步等文字当抓取/部署/联系人的授权
+1210,48,U01账号与告知,部分落实,设计评审稿 · 概念图片与示例数据 47 / 75\n\n--- PAGE 48 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-shell;server/internal/app/account.go,注册登录退出真实；邮件恢复未配
+1211,48,U01账号与告知,部分落实,U01 账号与资料授权,apps/web-shell;server/internal/app/account.go,注册登录退出真实；邮件恢复未配
+1212,48,U01账号与告知,部分落实,一代用户端 / 4 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-shell;server/internal/app/account.go,注册登录退出真实；邮件恢复未配
+1213,48,U01账号与告知,部分落实,首次使用与数据告知：登录、恢复与模型授权须使用真实服务结果；用户拒绝模型处理仍可查看个人历史。,apps/web-shell;server/internal/app/account.go,注册登录退出真实；邮件恢复未配
+1214,49,U02工作台,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 48 / 75\n\n--- PAGE 49 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-workspace/src/pages,使用本人真实数据和空态；无用户量样例
+1215,49,U02工作台,实现/浏览器未验,U02 用户工作台,apps/web-workspace/src/pages,使用本人真实数据和空态；无用户量样例
+1216,49,U02工作台,实现/浏览器未验,一代用户端 / 1 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-workspace/src/pages,使用本人真实数据和空态；无用户量样例
+1217,49,U02工作台,实现/浏览器未验,下一步行动与稳定状态：开始、继续、资料状态均来自服务端；图中卡片不代表已取得真实用户和流量。,apps/web-workspace/src/pages,使用本人真实数据和空态；无用户量样例
+1218,50,U03资料与分析,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 49 / 75\n\n--- PAGE 50 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-workspace/src/pages/Resumes.tsx,版本原文与确认分开；无OCR
+1219,50,U03资料与分析,实现/浏览器未验,U03 简历资料与经历分析,apps/web-workspace/src/pages/Resumes.tsx,版本原文与确认分开；无OCR
+1220,50,U03资料与分析,实现/浏览器未验,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-workspace/src/pages/Resumes.tsx,版本原文与确认分开；无OCR
+1221,50,U03资料与分析,实现/浏览器未验,私人资料与经历声明：原文、模型提取和用户确认分别记录；不能自动补造职责、成果或性能数字。,apps/web-workspace/src/pages/Resumes.tsx,版本原文与确认分开；无OCR
+1222,51,U04目标岗位,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 50 / 75\n\n--- PAGE 51 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-workspace/src/pages/Jobs.tsx,AI提案需本次授权及人工确认，真实模型质量未验
+1223,51,U04目标岗位,实现/浏览器未验,U04 岗位与投递管理,apps/web-workspace/src/pages/Jobs.tsx,AI提案需本次授权及人工确认，真实模型质量未验
+1224,51,U04目标岗位,实现/浏览器未验,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-workspace/src/pages/Jobs.tsx,AI提案需本次授权及人工确认，真实模型质量未验
+1225,51,U04目标岗位,实现/浏览器未验,目标岗位与手动投递：JD版本固定，未知截止时间留空；保存岗位不代表已自动投递。,apps/web-workspace/src/pages/Jobs.tsx,AI提案需本次授权及人工确认，真实模型质量未验
+1226,52,U05面试计划,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 51 / 75\n\n--- PAGE 52 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-interview/src/pages/Setup.tsx,原slots与权重确认；无JD/简历可通用练习
+1227,52,U05面试计划,实现/浏览器未验,U05 面试配置与计划确认,apps/web-interview/src/pages/Setup.tsx,原slots与权重确认；无JD/简历可通用练习
+1228,52,U05面试计划,实现/浏览器未验,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-interview/src/pages/Setup.tsx,原slots与权重确认；无JD/简历可通用练习
+1229,52,U05面试计划,实现/浏览器未验,范围、模式与计划确认：开始前确认资料版本、阶段和评分规则；正式模拟不提前展示具体答案。,apps/web-interview/src/pages/Setup.tsx,原slots与权重确认；无JD/简历可通用练习
+1230,53,U06问答,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 52 / 75\n\n--- PAGE 53 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-interview/src/pages/Room.tsx,稳定回答、预算和取消有API实测；不证明交互质量
+1231,53,U06问答,实现/浏览器未验,U06 基础问答与简历深挖,apps/web-interview/src/pages/Room.tsx,稳定回答、预算和取消有API实测；不证明交互质量
+1232,53,U06问答,实现/浏览器未验,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-interview/src/pages/Room.tsx,稳定回答、预算和取消有API实测；不证明交互质量
+1233,53,U06问答,实现/浏览器未验,回答驱动的追问：依据用户当前回答推进；侧栏仅显示有权使用的经历，不展示实时分数。,apps/web-interview/src/pages/Room.tsx,稳定回答、预算和取消有API实测；不证明交互质量
+1234,54,U07-U08编程与状态,部分落实,设计评审稿 · 概念图片与示例数据 53 / 75\n\n--- PAGE 54 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1235,54,U07-U08编程与状态,部分落实,U07 在线编程考核,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1236,54,U07-U08编程与状态,部分落实,一代用户端 / 1 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1237,54,U07-U08编程与状态,部分落实,独立编写代码：草稿保存、样例运行和正式提交不同；执行必须通过独立安全边界。,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1238,55,U07-U08编程与状态,部分落实,设计评审稿 · 概念图片与示例数据 54 / 75\n\n--- PAGE 55 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1239,55,U07-U08编程与状态,部分落实,U08 判题状态与复杂度解释,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1240,55,U07-U08编程与状态,部分落实,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1241,55,U07-U08编程与状态,部分落实,异步判题与复杂度：受理后任务独立于聊天连接；实际耗时与理论复杂度是两类证据。,apps/web-interview/src;server/internal/modules/coding,代码快照/attempt真实，Judge隔离未配
+1242,56,U09-U10报告与逐题,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 55 / 75\n\n--- PAGE 56 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1243,56,U09-U10报告与逐题,实现/浏览器未验,U09 面试评分与报告总览,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1244,56,U09-U10报告与逐题,实现/浏览器未验,一代用户端 / 1 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1245,56,U09-U10报告与逐题,实现/浏览器未验,完整报告的参考评价：本图为训练模式示例；提示有记录，分数非录取判断，必要阶段缺失不发完整总分。,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1246,57,U09-U10报告与逐题,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 56 / 75\n\n--- PAGE 57 ---\nCareerLab / 产品设计与技术方案 v1.0,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1247,57,U09-U10报告与逐题,实现/浏览器未验,U10 逐题与代码复盘,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1248,57,U09-U10报告与逐题,实现/浏览器未验,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1249,57,U09-U10报告与逐题,实现/浏览器未验,可追溯的逐题档案：绑定原题、实际回答、代码提交和评测版本；项目题允许合理替代设计。,apps/web-workspace/src/pages/History.tsx,缺组不出完整分，参考分非录取结论
+1250,58,U11共练,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 57 / 75\n\n--- PAGE 58 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/practice;apps/web-workspace/src/pages,容量不自动占组织者；私人反馈与共享独立
+1251,58,U11共练,实现/浏览器未验,U11 真人共练完整流程,server/internal/modules/practice;apps/web-workspace/src/pages,容量不自动占组织者；私人反馈与共享独立
+1252,58,U11共练,实现/浏览器未验,一代用户端 / 4 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/practice;apps/web-workspace/src/pages,容量不自动占组织者；私人反馈与共享独立
+1253,58,U11共练,实现/浏览器未验,同学共练的协作闭环：报名、候补、创建与反馈；报名不默认公开简历，也不替代学校场地审批。,server/internal/modules/practice;apps/web-workspace/src/pages,容量不自动占组织者；私人反馈与共享独立
+1254,59,U12复习通知,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 58 / 75\n\n--- PAGE 59 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/platform/outbox;apps/web-workspace/src/pages,真实MQ幂等通知；建议需确认
+1255,59,U12复习通知,实现/浏览器未验,U12 复习待办与站内消息,server/internal/platform/outbox;apps/web-workspace/src/pages,真实MQ幂等通知；建议需确认
+1256,59,U12复习通知,实现/浏览器未验,一代用户端 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/platform/outbox;apps/web-workspace/src/pages,真实MQ幂等通知；建议需确认
+1257,59,U12复习通知,实现/浏览器未验,确认后的复习与通知：改进项须用户确认，站内消息由幂等事件生成；不把AI推断自动当作事实。,server/internal/platform/outbox;apps/web-workspace/src/pages,真实MQ幂等通知；建议需确认
+1258,60,U13隐私设置,部分落实,设计评审稿 · 概念图片与示例数据 59 / 75\n\n--- PAGE 60 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/app/account_deletion.go;server/internal/modules/memory,来源追踪/撤回/删号已测，恢复与备份仍未验
+1259,60,U13隐私设置,部分落实,U13 偏好记忆与隐私,server/internal/app/account_deletion.go;server/internal/modules/memory,来源追踪/撤回/删号已测，恢复与备份仍未验
+1260,60,U13隐私设置,部分落实,一代用户端 / 3 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/app/account_deletion.go;server/internal/modules/memory,来源追踪/撤回/删号已测，恢复与备份仍未验
+1261,60,U13隐私设置,部分落实,用户可控的Memory与授权：长期偏好可编辑删除，资料与聊天删除边界分别说明；撤权先失效再清理。,server/internal/app/account_deletion.go;server/internal/modules/memory,来源追踪/撤回/删号已测，恢复与备份仍未验
+1262,61,U14异常与空态,实现/浏览器未验,设计评审稿 · 概念图片与示例数据 60 / 75\n\n--- PAGE 61 ---\nCareerLab / 产品设计与技术方案 v1.0,apps;server/internal/app,未配模型/Judge真实失败，禁止虚假分数
+1263,61,U14异常与空态,实现/浏览器未验,U14 空状态与异常处理,apps;server/internal/app,未配模型/Judge真实失败，禁止虚假分数
+1264,61,U14异常与空态,实现/浏览器未验,一代用户端 / 4 个计划页面或代表状态 / 概念设计 · 示例数据,apps;server/internal/app,未配模型/Judge真实失败，禁止虚假分数
+1265,61,U14异常与空态,实现/浏览器未验,异常不等于用户失败：断线保留已提交回答；无权限不泄露内容；判题系统错误不扣用户正确性分。,apps;server/internal/app,未配模型/Judge真实失败，禁止虚假分数
+1266,62,A01-A05来源导入审核检索,实现并有局部测试,设计评审稿 · 概念图片与示例数据 61 / 75\n\n--- PAGE 62 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1267,62,A01-A05来源导入审核检索,实现并有局部测试,A01 后台概览与来源,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1268,62,A01-A05来源导入审核检索,实现并有局部测试,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1269,62,A01-A05来源导入审核检索,实现并有局部测试,后台概览与来源用途：公开链接不代表许可；资料来源、使用范围、撤回和采集状态必须可管理。,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1270,63,A01-A05来源导入审核检索,实现并有局部测试,设计评审稿 · 概念图片与示例数据 62 / 75\n\n--- PAGE 63 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1271,63,A01-A05来源导入审核检索,实现并有局部测试,A02 资料导入与行级预检,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1272,63,A01-A05来源导入审核检索,实现并有局部测试,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1273,63,A01-A05来源导入审核检索,实现并有局部测试,文件与批量导入预检：10MiB基线；展示错误和重复行，允许部分导入；导入成功不等于批准发布。,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1274,64,A01-A05来源导入审核检索,实现并有局部测试,设计评审稿 · 概念图片与示例数据 63 / 75\n\n--- PAGE 64 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1275,64,A01-A05来源导入审核检索,实现并有局部测试,A03 导入与索引任务,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1276,64,A01-A05来源导入审核检索,实现并有局部测试,一代管理后台 / 1 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1277,64,A01-A05来源导入审核检索,实现并有局部测试,导入、审核与索引分状态：只有批准、就绪且用途有效的同一版本可检索；有限重试不制造重复有效版本。,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1278,65,A01-A05来源导入审核检索,实现并有局部测试,设计评审稿 · 概念图片与示例数据 64 / 75\n\n--- PAGE 65 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1279,65,A01-A05来源导入审核检索,实现并有局部测试,A04 面经原文对照审核,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1280,65,A01-A05来源导入审核检索,实现并有局部测试,一代管理后台 / 1 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1281,65,A01-A05来源导入审核检索,实现并有局部测试,原文与结构化对照：人工核对脱敏、标签、同源关系和用途；面经中的答案不直接成为技术评分真值。,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1282,66,A01-A05来源导入审核检索,实现并有局部测试,设计评审稿 · 概念图片与示例数据 65 / 75\n\n--- PAGE 66 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1283,66,A01-A05来源导入审核检索,实现并有局部测试,A05 技术参考库与检索调试,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1284,66,A01-A05来源导入审核检索,实现并有局部测试,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1285,66,A01-A05来源导入审核检索,实现并有局部测试,知识治理与检索调试：草稿和撤回资料不能被命中；调试默认不包含候选人的私人简历。,server/internal/modules/knowledge;server/internal/modules/admin;apps/web-console,关键词检索无向量/RRF，Agent尚未消费公共检索证据
+1286,67,A06算法题治理,部分落实,设计评审稿 · 概念图片与示例数据 66 / 75\n\n--- PAGE 67 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/catalog;server/internal/judgegateway,只注册原创固定协议，未交付Hot100/任意新驱动
+1287,67,A06算法题治理,部分落实,A06 算法题目录与版本,server/internal/modules/catalog;server/internal/judgegateway,只注册原创固定协议，未交付Hot100/任意新驱动
+1288,67,A06算法题治理,部分落实,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/catalog;server/internal/judgegateway,只注册原创固定协议，未交付Hot100/任意新驱动
+1289,67,A06算法题治理,部分落实,题目与可信评测协议：Hot100覆盖和许可须落实；隐藏测试专项授权，题目、驱动与比较器一起版本化。,server/internal/modules/catalog;server/internal/judgegateway,仅项目原创固定题协议；第三方题许可、题库和安全Judge未完成
+1290,68,A07模板评分规则,实现并有局部测试,设计评审稿 · 概念图片与示例数据 67 / 75\n\n--- PAGE 68 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/catalog,发布head与冻结真实生效；历史版本不静默重算
+1291,68,A07模板评分规则,实现并有局部测试,A07 面试模板与评分规则,server/internal/modules/catalog,发布head与冻结真实生效；历史版本不静默重算
+1292,68,A07模板评分规则,实现并有局部测试,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/catalog,发布head与冻结真实生效；历史版本不静默重算
+1293,68,A07模板评分规则,实现并有局部测试,计划模板与评分规则版本：权重合计100%，规则在本场开始前固定，不静默改变历史报告。,server/internal/modules/catalog,发布head与冻结真实生效；历史版本不静默重算
+1294,69,A08模型配置运行,部分落实,设计评审稿 · 概念图片与示例数据 68 / 75\n\n--- PAGE 69 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/modelregistry;apps/web-console,服务端环境配置；无正文元数据，未知费用null，无真实计费
+1295,69,A08模型配置运行,部分落实,A08 模型配置与运行,server/internal/modules/modelregistry;apps/web-console,服务端环境配置；无正文元数据，未知费用null，无真实计费
+1296,69,A08模型配置运行,部分落实,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/modelregistry;apps/web-console,服务端环境配置；无正文元数据，未知费用null，无真实计费
+1297,69,A08模型配置运行,部分落实,服务端模型配置与运行：供应商为占位配置；不暴露Key和私人正文；费用与耗时为示例而非实测。,server/internal/modules/modelregistry;apps/web-console,服务端环境配置；无正文元数据，未知费用null，无真实计费
+1298,70,A09角色审计隐私,部分落实,设计评审稿 · 概念图片与示例数据 69 / 75\n\n--- PAGE 70 ---\nCareerLab / 产品设计与技术方案 v1.0,server/internal/modules/admin,capability/撤回/清理实测；保留策略与恢复演练未验
+1299,70,A09角色审计隐私,部分落实,A09 角色审计与隐私清理,server/internal/modules/admin,capability/撤回/清理实测；保留策略与恢复演练未验
+1300,70,A09角色审计隐私,部分落实,一代管理后台 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,server/internal/modules/admin,capability/撤回/清理实测；保留策略与恢复演练未验
+1301,70,A09角色审计隐私,未验收,最小权限与数据清理：管理员不默认读私人材料；撤权立即生效，清理与备份处理按实际策略执行。,server/internal/modules/admin,在线删除不等于备份恢复；撤回回放和保留期执行未完成
+1302,71,X01-X05后续设计,后续范围,设计评审稿 · 概念图片与示例数据 70 / 75\n\n--- PAGE 71 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1303,71,X01-X05后续设计,后续范围,X01 Electron全功能桌面,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1304,71,X01-X05后续设计,后续范围,后续扩展概念 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1305,71,X01-X05后续设计,后续范围,未来Electron：完整Web功能：两页仅展示入口与面试；桌面应覆盖Web全部用户功能，再增加受控本机能力。,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1306,72,X01-X05后续设计,后续范围,设计评审稿 · 概念图片与示例数据 71 / 75\n\n--- PAGE 72 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1307,72,X01-X05后续设计,后续范围,X02 RN首页资料与面试,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1308,72,X01-X05后续设计,后续范围,后续扩展概念 / 4 个计划页面或代表状态 / 概念设计 · 示例数据,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1309,72,X01-X05后续设计,后续范围,未来RN：资料与文字练习：共享协议和纯逻辑，采用原生布局；DOCX等文件支持属于未来范围，非初代承诺。,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1310,73,X01-X05后续设计,后续范围,设计评审稿 · 概念图片与示例数据 72 / 75\n\n--- PAGE 73 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1311,73,X01-X05后续设计,后续范围,X03 RN复盘共练与隐私,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1312,73,X01-X05后续设计,后续范围,后续扩展概念 / 4 个计划页面或代表状态 / 概念设计 · 示例数据,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1313,73,X01-X05后续设计,后续范围,未来RN：复盘、共练、隐私：待生成报告不先给分；分数只是示例，私人记忆和授权可撤销。,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1314,74,X01-X05后续设计,后续范围,设计评审稿 · 概念图片与示例数据 73 / 75\n\n--- PAGE 74 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1315,74,X01-X05后续设计,后续范围,X04 后续评测与服务监控,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1316,74,X01-X05后续设计,后续范围,后续扩展概念 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1317,74,X01-X05后续设计,后续范围,未来评测与微服务运行概念：待运行实验不构成质量结论；示例趋势不代表线上实测或已完成微服务。,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1318,75,X01-X05后续设计,后续范围,设计评审稿 · 概念图片与示例数据 74 / 75\n\n--- PAGE 75 ---\nCareerLab / 产品设计与技术方案 v1.0,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1319,75,X01-X05后续设计,后续范围,X05 后续Web与手机语音面试,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1320,75,X01-X05后续设计,后续范围,后续扩展概念 / 2 个计划页面或代表状态 / 概念设计 · 示例数据,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1321,75,X01-X05后续设计,后续范围,未来语音：明确授权与转写：麦克风状态可见，用户可修正转写；初代不采集音频，后续另验ASR/TTS与打断。,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0
+1322,75,X01-X05后续设计,后续范围,设计评审稿 · 概念图片与示例数据 75 / 75,docs/visual-review.md,Electron/RN/语音/微服务未实现，不缩减初代P0

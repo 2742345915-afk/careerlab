@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS knowledge_cleanup_jobs;
+DROP TABLE IF EXISTS knowledge_index_jobs;
+DROP TABLE IF EXISTS knowledge_chunks;
+DROP TABLE IF EXISTS knowledge_import_rows;
+DROP TABLE IF EXISTS knowledge_imports;
+DROP TABLE IF EXISTS knowledge_versions;
+DROP TABLE IF EXISTS knowledge_documents;
+DROP TABLE IF EXISTS knowledge_sources;
+DROP TABLE IF EXISTS admin_audit;
+DROP TABLE IF EXISTS admin_grants;

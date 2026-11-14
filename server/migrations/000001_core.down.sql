@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS memory_tasks;
+DROP TABLE IF EXISTS assessment_reports;
+DROP TABLE IF EXISTS coding_attempts;
+DROP TABLE IF EXISTS coding_submissions;
+DROP TABLE IF EXISTS interview_generation_runs;
+DROP TABLE IF EXISTS interview_sessions;
+DROP TABLE IF EXISTS job_versions;
+DROP TABLE IF EXISTS resume_versions;
+DROP TABLE IF EXISTS account_sessions;
+DROP TABLE IF EXISTS account_users;
+DROP TABLE IF EXISTS platform_core_lock;

@@ -1,0 +1,14 @@
+ARG GO_BUILDER_IMAGE
+ARG GATEWAY_RUNTIME_IMAGE
+FROM ${GO_BUILDER_IMAGE} AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /judge-gateway ./cmd/judge-gateway
+
+FROM ${GATEWAY_RUNTIME_IMAGE}
+COPY --from=build /judge-gateway /judge-gateway
+USER 65532:65532
+EXPOSE 8090
+ENTRYPOINT ["/judge-gateway"]

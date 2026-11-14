@@ -1,0 +1,10 @@
+node_modules/
+.turbo/
+dist/
+.env
+.data/
+*.log
+*.exe
+coverage/
+.npm-cache/
+.pnpm-store/

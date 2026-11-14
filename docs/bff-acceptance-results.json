@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "completedAt": "2026-11-14T04:15:45.496Z",
+  "storage": "mysql",
+  "redis": true,
+  "scope": "Real local Go+BFF HTTP with real MySQL and isolated Redis test database; unconfigured-model failure and seven explicit local Agent provider roles, including formal clarification and training assistance. No external model, no Judge, no browser.",
+  "checks": [
+    {
+      "name": "BFF cookie forwarding, authentication, Origin and internal-service boundary",
+      "status": "passed"
+    },
+    {
+      "name": "Unconfigured model returns SSE error and durably fails its run without a fake question",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit per-request JD consent, source-exact AI proposal, replay and separate human confirmation with real MySQL",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit Resume and Plan Agent provider fixtures persist source-bound proposals, replay without another call and require user confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "Formal CLARIFY crosses real Go+BFF and isolated provider fixture with question-only input, preserves independent answers/flow, and replays a complete interview without another call; formal HINT denied",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit provider fixture → LangGraph structured output → Go commit → SSE done; replay avoids duplicate model call",
+      "status": "passed"
+    },
+    {
+      "name": "Cancel during provider fixture blocks a stale question while retaining the saved answer",
+      "status": "passed"
+    },
+    {
+      "name": "Report Agent fixture persists cited dimensions, keeps missing groups null, replays the same assessment and creates exactly one explicitly accepted task",
+      "status": "passed"
+    },
+    {
+      "name": "Training HINT persists assistance provenance through real Go+BFF/provider fixture without answering/advancing; exact replay and changed-kind conflicts avoid another provider call",
+      "status": "passed"
+    }
+  ],
+  "modelFixtureCalls": 10,
+  "fixtureRoles": {
+    "careerlab_resume_analysis": 1,
+    "careerlab_job_requirements": 1,
+    "careerlab_interview_plan": 1,
+    "careerlab_interview_decision": 4,
+    "careerlab_question_clarification": 1,
+    "careerlab_review": 1,
+    "careerlab_training_assistance": 1
+  },
+  "processStopped": true
+}

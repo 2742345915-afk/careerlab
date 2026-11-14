@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-11-14T04:11:23.989Z",
+  "status": "passed",
+  "storage": "mysql",
+  "schema": "dedicated *_load_test",
+  "redis": true,
+  "model": "explicit synthetic provider; no external model",
+  "clients": 20,
+  "syntheticProviderLatencyMs": 10000,
+  "sustainedMs": 308641,
+  "totalElapsedMs": 311309,
+  "peakProviderConcurrency": 20,
+  "completedStreams": 580,
+  "providerCalls": 580,
+  "remainingProviderRequests": 0,
+  "ordinaryHttp": {
+    "count": 2340,
+    "p95Ms": 186,
+    "p99Ms": 264
+  },
+  "generation": {
+    "count": 580,
+    "p95Ms": 10499,
+    "p99Ms": 10676
+  },
+  "failures": [],
+  "processesStopped": true,
+  "limitations": [
+    "HTTP and synthetic structured completions; not real provider streaming latency or quality",
+    "No browser, Judge execution, deployment or multi-machine capacity claim",
+    "Single local development machine and transitional core transaction adapter"
+  ],
+  "sustainedMsIncludesCleanup": true,
+  "minimumActiveLoopMsAsserted": 300000,
+  "activeLoopDurationMs": null,
+  "measurementNote": "Original run asserted the active loop lasted at least 300000ms before cleanup. sustainedMs was recorded after cleanup; precise active-loop duration was not separately captured. Future script records both."
+}

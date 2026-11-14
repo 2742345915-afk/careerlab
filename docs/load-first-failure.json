@@ -1,0 +1,115 @@
+{
+  "checkedAt": "2026-11-14T03:58:30.932Z",
+  "status": "failed",
+  "storage": "mysql",
+  "schema": "dedicated *_load_test",
+  "redis": true,
+  "model": "explicit synthetic provider; no external model",
+  "clients": 20,
+  "syntheticProviderLatencyMs": 10000,
+  "sustainedMs": 10029,
+  "totalElapsedMs": 12439,
+  "peakProviderConcurrency": 0,
+  "completedStreams": 0,
+  "providerCalls": 0,
+  "remainingProviderRequests": 0,
+  "ordinaryHttp": {
+    "count": 26,
+    "p95Ms": 10016,
+    "p99Ms": 10016
+  },
+  "generation": {
+    "count": 0,
+    "p95Ms": null,
+    "p99Ms": null
+  },
+  "failures": [
+    {
+      "client": 3,
+      "error": "POST /interviews: STORAGE_ERROR\n\n500 !== 200\n"
+    },
+    {
+      "client": 5,
+      "error": "POST /interviews: STORAGE_ERROR\n\n500 !== 200\n"
+    },
+    {
+      "client": 4,
+      "error": "POST /interviews: STORAGE_ERROR\n\n500 !== 200\n"
+    },
+    {
+      "client": 6,
+      "error": "POST /interviews: STORAGE_ERROR\n\n500 !== 200\n"
+    },
+    {
+      "client": 13,
+      "error": "POST /interviews: STORAGE_ERROR\n\n500 !== 200\n"
+    },
+    {
+      "client": 1,
+      "error": "fetch failed"
+    },
+    {
+      "client": 12,
+      "error": "fetch failed"
+    },
+    {
+      "client": 11,
+      "error": "fetch failed"
+    },
+    {
+      "client": 10,
+      "error": "fetch failed"
+    },
+    {
+      "client": 9,
+      "error": "fetch failed"
+    },
+    {
+      "client": 8,
+      "error": "fetch failed"
+    },
+    {
+      "client": 7,
+      "error": "fetch failed"
+    },
+    {
+      "client": 0,
+      "error": "fetch failed"
+    },
+    {
+      "client": 2,
+      "error": "fetch failed"
+    },
+    {
+      "client": 15,
+      "error": "fetch failed"
+    },
+    {
+      "client": 19,
+      "error": "fetch failed"
+    },
+    {
+      "client": 18,
+      "error": "fetch failed"
+    },
+    {
+      "client": 17,
+      "error": "fetch failed"
+    },
+    {
+      "client": 16,
+      "error": "fetch failed"
+    },
+    {
+      "client": 14,
+      "error": "fetch failed"
+    }
+  ],
+  "error": "POST /interviews: STORAGE_ERROR\n\n500 !== 200\n",
+  "processesStopped": true,
+  "limitations": [
+    "HTTP and synthetic structured completions; not real provider streaming latency or quality",
+    "No browser, Judge execution, deployment or multi-machine capacity claim",
+    "Single local development machine and transitional core transaction adapter"
+  ]
+}

@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: mysql
+    schema: migrations/000001_core.up.sql
+    queries: internal/platform/mysql/queries
+    gen:
+      go:
+        package: coredb
+        out: internal/platform/mysql/sqlc
+        emit_interface: true
+        emit_empty_slices: true

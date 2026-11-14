@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "completedAt": "2026-11-14T04:08:18.030Z",
+  "storage": "mysql",
+  "redis": true,
+  "checks": [
+    {
+      "name": "registration, protected cookies, session identity, honest health capabilities",
+      "status": "passed"
+    },
+    {
+      "name": "exact-quote analysis proposals and replay, explicit claims, immutable JD versions and requirements, optimistic stage updates, private ownership and Origin rejection",
+      "status": "passed"
+    },
+    {
+      "name": "unconfirmed plan blocks start, authorized target-only planning and replay, explicit plan confirmation freezes slots, weights and versions",
+      "status": "passed"
+    },
+    {
+      "name": "service identity, idempotent run and answer, changed-request rejection, saved answer survives generation contention and model failure",
+      "status": "passed"
+    },
+    {
+      "name": "historical claims frozen, consent withdrawal cancels run and blocks context and stale results",
+      "status": "passed"
+    },
+    {
+      "name": "fixed original problem, immutable code snapshot, unconfigured Judge error, complexity and explicit unscored report selection",
+      "status": "passed"
+    },
+    {
+      "name": "user-confirmed task ownership and stale version rejection",
+      "status": "passed"
+    },
+    {
+      "name": "source deletion redaction, saved answers retained, process restart persistence and logout revocation",
+      "status": "passed"
+    },
+    {
+      "name": "explicit versioned interview deletion, idempotent receipt, cascade invisibility and late generation rejection",
+      "status": "passed"
+    },
+    {
+      "name": "fresh-password account deletion, all-session revocation, personal module cascade, other participant preservation and restart persistence",
+      "status": "passed"
+    }
+  ],
+  "checkCount": 10,
+  "processStopped": true,
+  "processCount": 3,
+  "scope": "Real local Go HTTP process; real MySQL and isolated Redis test database; no model or Judge configured; no browser."
+}

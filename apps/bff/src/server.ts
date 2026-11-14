@@ -1,0 +1,176 @@
+import Fastify, { type FastifyRequest } from 'fastify';
+import cors from '@fastify/cors';
+import { randomUUID } from 'node:crypto';
+import { planNextQuestion, type InterviewContext } from './agent.ts';
+import { encodeEvent } from './events.ts';
+import { analyzeResume } from './resume-agent.ts';
+import { assessInterview } from './report-agent.ts';
+import { createPlan } from './plan-agent.ts';
+import {assistTraining} from './training-agent.ts';
+import {analyzeJob} from './job-agent.ts';
+import {withModelRun,type ModelRun} from './model-run.ts';
+import { extractDocument, DocumentError } from './document-parser.ts';
+import type { StreamEvent } from '@careerlab/stream-client';
+
+const app=Fastify({logger:true,bodyLimit:14*1024*1024,requestTimeout:130000});
+const port=Number(process.env.BFF_PORT||3000), goBase=(process.env.GO_API_URL||'http://127.0.0.1:8080').replace(/\/$/,''), serviceToken=process.env.SERVICE_TOKEN||'';
+const allowed=new Set((process.env.ALLOWED_ORIGINS||'http://localhost:3001,http://127.0.0.1:3001,http://localhost:3004,http://127.0.0.1:3004').split(',').map(s=>s.trim()).filter(Boolean));
+await app.register(cors,{origin:(origin,cb)=>{if(!origin){cb(null,false);return}cb(null,allowed.has(origin))},credentials:true,methods:['GET','POST','PUT','PATCH','DELETE','OPTIONS'],allowedHeaders:['content-type','x-requested-with']});
+app.addHook('onRequest',async(req,reply)=>{if(['POST','PUT','PATCH','DELETE'].includes(req.method)){const origin=req.headers.origin;if(origin&&!allowed.has(origin)){return reply.code(403).send({error:{code:'ORIGIN_DENIED',message:'请求来源未获准'}})}if(!origin&&req.headers['sec-fetch-site']==='cross-site')return reply.code(403).send({error:{code:'ORIGIN_REQUIRED',message:'缺少可信来源'}})}});
+const goRequest=async(req:FastifyRequest,path:string,init:RequestInit={})=>{
+  const headers=new Headers(init.headers);const cookie=req.headers.cookie;if(cookie)headers.set('cookie',cookie);headers.set('accept','application/json');
+  return fetch(`${goBase}/api/v1${path}`,{...init,headers,signal:AbortSignal.timeout(125000)});
+};
+const forward=async(req:FastifyRequest,reply:any,path:string,init:RequestInit={})=>{
+  const upstream=await goRequest(req,path,init);const body=await upstream.arrayBuffer();const contentType=upstream.headers.get('content-type');if(contentType)reply.header('content-type',contentType);
+  const setCookie=upstream.headers.getSetCookie?.()??[];for(const c of setCookie)reply.header('set-cookie',setCookie);
+  return reply.code(upstream.status).send(Buffer.from(body));
+};
+async function authorizedModelContext(req:FastifyRequest,path:string){
+  if(!serviceToken)throw new Error('SERVICE_NOT_CONFIGURED');
+  const response=await goRequest(req,path,{headers:{'x-service-token':serviceToken}});
+  if(!response.ok){const value=await response.json().catch(()=>({error:{code:'CONTEXT_UNAVAILABLE'}})) as any;throw new Error(value.error?.code||'CONTEXT_UNAVAILABLE')}
+  return response.json() as Promise<any>;
+}
+async function sharedModelQuota(req:FastifyRequest){
+  if(process.env.ENFORCE_SHARED_MODEL_QUOTA!=='true')return;
+  const quota=await goRequest(req,'/internal/quotas/model',{method:'POST',headers:{'x-service-token':serviceToken,'content-type':'application/json'},body:'{}'});
+  if(!quota.ok){const denied=await quota.json().catch(()=>({error:{code:'QUOTA_UNAVAILABLE'}})) as any;throw new Error(denied.error?.code||'QUOTA_UNAVAILABLE')}
+}
+async function saveModelRun(req:FastifyRequest,run:ModelRun){
+ const response=await goRequest(req,'/internal/model-runs',{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(run)});
+ if(!response.ok)throw new Error('MODEL_RUN_SAVE_FAILED');
+}
+async function executeModel<T>(req:FastifyRequest,reply:any,role:string,requestId:string,prompt:string,invoke:(signal:AbortSignal)=>Promise<T>,external?:AbortSignal){
+ const token=randomUUID(),abort=new AbortController();
+ const close=()=>{if(!reply.raw.writableEnded)abort.abort(new Error('CLIENT_DISCONNECTED'))};
+ reply.raw.once('close',close);const timer=setTimeout(()=>abort.abort(new Error('GENERATION_TIMEOUT')),120000);timer.unref();
+ const signal=external?AbortSignal.any([external,abort.signal]):abort.signal;
+ let acquired=false;
+ try{
+  if(!process.env.MODEL_API_KEY||!process.env.MODEL_BASE_URL||!process.env.MODEL_NAME)throw new Error('MODEL_NOT_CONFIGURED');
+  const lease=await goRequest(req,'/internal/model-lease',{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify({action:'ACQUIRE',token})});
+  if(!lease.ok){const b=await lease.json() as any;throw new Error(b.error?.code||'QUOTA_UNAVAILABLE')};acquired=true;
+  await sharedModelQuota(req);
+  return await withModelRun(role,`${requestId.slice(0,80)}:${token}`,prompt,()=>invoke(signal),run=>saveModelRun(req,run));
+ }finally{
+  clearTimeout(timer);reply.raw.off('close',close);
+  if(acquired)await goRequest(req,'/internal/model-lease',{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify({action:'RELEASE',token})}).catch(()=>{});
+ }
+}
+async function modelPreferences(req:FastifyRequest,id:string){
+ const response=await goRequest(req,`/internal/model-context?interviewId=${encodeURIComponent(id)}`,{headers:{'x-service-token':serviceToken}});
+ if(!response.ok)throw new Error('CONTEXT_UNAVAILABLE');
+ return (await response.json() as any).items;
+}
+function modelError(reply:any,error:unknown){
+  const raw=error instanceof Error?error.message:'';
+  const code=['MODEL_NOT_CONFIGURED','INVALID_MODEL_OUTPUT','INVALID_SOURCE_QUOTE','INVALID_EVIDENCE','CONSENT_REQUIRED','SOURCE_UNAVAILABLE','NOT_FOUND','UNAUTHENTICATED','INTERVIEW_NOT_COMPLETED','QUOTA_UNAVAILABLE','MODEL_BUDGET_EXHAUSTED','SERVICE_NOT_CONFIGURED','RUN_IN_PROGRESS','PLAN_FROZEN','FORMAL_MODE_RESTRICTION','INVALID_STATE','JOB_VERSION_FROZEN','VERSION_CONFLICT'].includes(raw)?raw:'MODEL_OPERATION_FAILED';
+  const status=code==='UNAUTHENTICATED'?401:code==='NOT_FOUND'?404:['CONSENT_REQUIRED','SOURCE_UNAVAILABLE','FORMAL_MODE_RESTRICTION'].includes(code)?403:['INTERVIEW_NOT_COMPLETED','RUN_IN_PROGRESS','PLAN_FROZEN','INVALID_STATE','JOB_VERSION_FROZEN','VERSION_CONFLICT'].includes(code)?409:code==='MODEL_BUDGET_EXHAUSTED'?429:['INVALID_MODEL_OUTPUT','INVALID_SOURCE_QUOTE','INVALID_EVIDENCE'].includes(code)?422:503;
+  return reply.code(status).send({error:{code,message:code==='MODEL_NOT_CONFIGURED'?'模型服务尚未配置，本次没有生成分析。':'本次分析未能完成，已保存的原文和记录仍保留。'}});
+}
+app.post<{Body:{filename?:string;base64?:string}}>('/api/v1/files/extract',async(req,reply)=>{
+  const who=await goRequest(req,'/me');if(!who.ok)return reply.code(who.status).send(await who.json());
+  if(typeof req.body?.filename!=='string'||typeof req.body.base64!=='string')return reply.code(400).send({error:{code:'INVALID_FILE',message:'需要文件名和文件内容'}});
+  try{return await extractDocument(req.body.filename,req.body.base64)}catch(error){const e=error instanceof DocumentError?error:new DocumentError('PARSE_FAILED','资料解析失败，没有保存结果。');return reply.code(e.code==='FILE_TOO_LARGE'?413:422).send({error:{code:e.code,message:e.message}})}
+});
+app.post<{Params:{id:string};Body:{requestId?:string}}>('/api/v1/resumes/:id/analyze',async(req,reply)=>{
+  const requestId=req.body?.requestId;if(!requestId||requestId.length<8||requestId.length>128)return reply.code(400).send({error:{code:'INVALID_REQUEST_ID',message:'需要8至128字符requestId'}});
+  try{
+    const context=await authorizedModelContext(req,`/internal/resumes/${encodeURIComponent(req.params.id)}/analysis-context`);
+    if(context.resume.analysis?.requestId===requestId)return reply.send({resume:context.resume,persisted:true,replayed:true});
+    const result=await executeModel(req,reply,'RESUME',requestId,'resume-analysis-v1',signal=>analyzeResume(context,requestId,signal));
+    return forward(req,reply,`/internal/resumes/${encodeURIComponent(req.params.id)}/analysis`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(result)});
+  }catch(error){return modelError(reply,error)}
+});
+app.post<{Params:{id:string};Body:{requestId?:string;allowModel?:boolean}}>('/api/v1/jobs/:id/analyze',async(req,reply)=>{
+ const requestId=req.body?.requestId;
+ if(!requestId||requestId.length<8||requestId.length>128)return reply.code(400).send({error:{code:'INVALID_REQUEST_ID',message:'需要8至128字符requestId'}});
+ if(req.body.allowModel!==true)return reply.code(403).send({error:{code:'CONSENT_REQUIRED',message:'请明确授权本次将JD发送给配置的模型服务'}});
+ try{
+  const context=await authorizedModelContext(req,`/internal/jobs/${encodeURIComponent(req.params.id)}/analysis-context`);
+  if(context.job.analysis?.requestId===requestId)return reply.send({job:context.job,persisted:true,replayed:true});
+  const result=await executeModel(req,reply,'JOB',requestId,'job-requirements-v1',signal=>analyzeJob(context,requestId,signal));
+  return forward(req,reply,`/internal/jobs/${encodeURIComponent(req.params.id)}/analysis`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(result)});
+ }catch(error){return modelError(reply,error)}
+});
+app.post<{Params:{id:string};Body:{requestId?:string}}>('/api/v1/interviews/:id/plan/generate',async(req,reply)=>{
+ const requestId=req.body?.requestId;if(!requestId||requestId.length<8||requestId.length>128)return reply.code(400).send({error:{code:'INVALID_REQUEST_ID',message:'需要8至128字符requestId'}});
+ try{
+  const context=await authorizedModelContext(req,`/internal/interviews/${encodeURIComponent(req.params.id)}/plan-context`);
+  if(context.interview.planProposal?.requestId===requestId)return reply.send({interview:context.interview,persisted:true,replayed:true});
+  context.preferences=await modelPreferences(req,req.params.id);const result=await executeModel(req,reply,'PLAN',requestId,'interview-plan-v1',signal=>createPlan(context,requestId,signal));
+  return forward(req,reply,`/internal/interviews/${encodeURIComponent(req.params.id)}/plan`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(result)});
+ }catch(error){return modelError(reply,error)}
+});
+app.post<{Params:{id:string};Body:{requestId?:string;kind?:string}}>('/api/v1/interviews/:id/assistance',async(req,reply)=>{
+ const requestId=req.body?.requestId,kind=req.body?.kind;
+ if(!requestId||requestId.length<8||requestId.length>128||!['HINT','REFERENCE','FEEDBACK','CLARIFY'].includes(kind??''))return reply.code(400).send({error:{code:'INVALID_ASSISTANCE',message:'需要有效请求标识和辅助类型'}});
+ try{
+  const context=await authorizedModelContext(req,`/internal/interviews/${encodeURIComponent(req.params.id)}/assistance-context?kind=${encodeURIComponent(kind!)}`);
+  const saved=context.interview.assistance?.find((a:any)=>a.requestId===requestId);if(saved){if(saved.kind!==kind)return reply.code(409).send({error:{code:'IDEMPOTENCY_CONFLICT',message:'同一请求标识不能更改辅助类型'}});const current=await goRequest(req,`/interviews/${encodeURIComponent(req.params.id)}`);if(!current.ok)return reply.code(current.status).send(await current.json());return reply.send({interview:await current.json(),assistance:saved,persisted:true,replayed:true})};
+  const result=await executeModel(req,reply,'QUESTION',requestId,kind==='CLARIFY'?'question-clarification-v1':'training-assistance-v1',signal=>assistTraining(context,requestId,kind!,signal));
+  return forward(req,reply,`/internal/interviews/${encodeURIComponent(req.params.id)}/assistance`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(result)});
+ }catch(error){return modelError(reply,error)}
+});
+app.post<{Params:{id:string};Body:{requestId?:string}}>('/api/v1/interviews/:id/review',async(req,reply)=>{
+  const requestId=req.body?.requestId;if(!requestId||requestId.length<8||requestId.length>128)return reply.code(400).send({error:{code:'INVALID_REQUEST_ID',message:'需要8至128字符requestId'}});
+  try{
+    const context=await authorizedModelContext(req,`/internal/interviews/${encodeURIComponent(req.params.id)}/assessment-context?requestId=${encodeURIComponent(requestId)}`);
+    if(context.savedAssessment)return reply.send({assessment:context.savedAssessment,persisted:true,replayed:true});
+    const result=await executeModel(req,reply,'ASSESSMENT',requestId,'review-agent-v1',signal=>assessInterview(context,requestId,signal));
+    return forward(req,reply,`/internal/interviews/${encodeURIComponent(req.params.id)}/assessments`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(result)});
+  }catch(error){return modelError(reply,error)}
+});
+app.all('/api/v1/*',async(req,reply)=>{
+  if(req.url.includes('/generate')) return reply.code(404).send({error:{code:'NOT_FOUND',message:'生成入口未找到'}});
+  const path=req.url.slice('/api/v1'.length);const method=req.method;const body=['GET','HEAD'].includes(method)?undefined:JSON.stringify(req.body??{});
+  return forward(req,reply,path,{method,body,headers:body?{'content-type':'application/json'}:undefined});
+});
+function sse(reply:any){reply.hijack();reply.raw.writeHead(200,{'content-type':'text/event-stream; charset=utf-8','cache-control':'no-cache, no-transform','connection':'keep-alive','x-accel-buffering':'no'});reply.raw.flushHeaders?.()}
+function event(reply:any,name:StreamEvent['event'],data:Omit<StreamEvent,'event'>){reply.raw.write(encodeEvent(name,data))}
+async function failRun(req:FastifyRequest,id:string,runId:string,code:string,message:string){
+  await goRequest(req,`/interviews/${encodeURIComponent(id)}/runs/${encodeURIComponent(runId)}/failure`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify({code,message})}).catch(()=>{});
+}
+const activeRuns=new Set<string>();
+app.post<{Params:{id:string};Body:{requestId?:string;expectedVersion?:number;runId?:string}}>('/api/v1/interviews/:id/generate',async(req,reply)=>{
+  const id=req.params.id, requestId=req.body?.requestId||randomUUID();
+  if(!serviceToken)return reply.code(503).send({error:{code:'SERVICE_NOT_CONFIGURED',message:'BFF 内部服务身份未配置'}});
+  const who=await goRequest(req,'/me');if(!who.ok)return reply.code(who.status).send(await who.json().catch(()=>({error:{code:'UNAUTHENTICATED',message:'请先登录'}})));
+  let runId=req.body?.runId;let interview:any;
+  if(!runId){
+    if(!Number.isInteger(req.body?.expectedVersion))return reply.code(400).send({error:{code:'EXPECTED_VERSION_REQUIRED',message:'需要当前面试版本'}});
+    const start=await goRequest(req,`/interviews/${encodeURIComponent(id)}/start`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({requestId,expectedVersion:req.body!.expectedVersion})});
+    if(!start.ok)return reply.code(start.status).send(await start.json().catch(()=>({error:{code:'START_FAILED',message:'无法开始生成'}})));
+    const value=await start.json() as any;runId=value.run?.id;interview=value.interview;
+  }
+  if(typeof runId!=='string'||!runId)return reply.code(400).send({error:{code:'RUN_REQUIRED',message:'没有可继续的有效生成任务'}});
+  const contextResponse=await goRequest(req,`/internal/interviews/${encodeURIComponent(id)}/context`,{headers:{'x-service-token':serviceToken}});
+  if(!contextResponse.ok){if(interview)await failRun(req,id,runId,'CONTEXT_UNAVAILABLE','面试上下文不可用');return reply.code(contextResponse.status).send(await contextResponse.json().catch(()=>({error:{code:'CONTEXT_UNAVAILABLE',message:'面试上下文不可用'}})))}
+  const context=await contextResponse.json() as InterviewContext;
+  const current=context.interview.runs?.[runId];if(!current||current.status!=='RUNNING'||current.requestId!==requestId){return reply.code(409).send({error:{code:'RUN_NOT_ACTIVE',message:'生成任务已结束或不可用'}})}
+  if(activeRuns.has(runId))return reply.code(409).send({error:{code:'RUN_IN_PROGRESS',message:'同一生成任务正在执行，请查询已保存记录'}});
+  activeRuns.add(runId);
+  sse(reply);let seq=0;let closed=false;const abort=new AbortController();
+  const timeout=setTimeout(()=>abort.abort(new Error('GENERATION_TIMEOUT')),120000);timeout.unref();
+  const heartbeat=setInterval(()=>{if(!closed&&!reply.raw.writableEnded)reply.raw.write(': heartbeat\n\n')},15000);heartbeat.unref();
+  reply.raw.on('close',()=>{if(!reply.raw.writableEnded){closed=true;abort.abort();void goRequest(req,`/interviews/${encodeURIComponent(id)}/control`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'CANCEL',requestId})}).catch(()=>{})}});
+  const base={schemaVersion:1 as const,interviewId:id,runId,sequence:0};
+  event(reply,'meta',{...base,sequence:seq++});event(reply,'stage',{...base,sequence:seq++,stage:'planning',status:'running'});
+  try{
+    context.preferences=await modelPreferences(req,id);
+    const decision=await executeModel(req,reply,'QUESTION',runId,'dynamic-interviewer-v1',signal=>planNextQuestion(context,signal),abort.signal);
+    if(closed||abort.signal.aborted)return;
+    const commit=await goRequest(req,`/interviews/${encodeURIComponent(id)}/runs/${encodeURIComponent(runId)}/result`,{method:'POST',headers:{'content-type':'application/json','x-service-token':serviceToken},body:JSON.stringify(decision)});
+    if(!commit.ok){const error=await commit.json().catch(()=>({error:{code:'SAVE_FAILED',message:'问题未能保存'}}));throw new Error(error.error?.code||'SAVE_FAILED')}
+    const saved=await commit.json() as any;const payload={...base,sequence:seq++,question:saved.question,interview:saved.interview};event(reply,'question',payload);
+    event(reply,'done',{...base,sequence:seq++,persisted:true,nextState:'waiting_for_answer'});
+  }catch(error){
+    const rawCode=error instanceof Error?error.message:'GENERATION_FAILED';
+    const code=['MODEL_NOT_CONFIGURED','INVALID_EVIDENCE','INVALID_FOLLOW_UP','INVALID_MODEL_OUTPUT','SAVE_FAILED','RUN_NOT_ACTIVE','QUOTA_UNAVAILABLE','MODEL_BUDGET_EXHAUSTED'].includes(rawCode)?rawCode:'GENERATION_FAILED';const message=code==='MODEL_NOT_CONFIGURED'?'模型服务尚未配置，本次没有生成问题。已保存的回答仍保留。':code==='INVALID_EVIDENCE'?'模型输出引用了本次授权范围外的资料，本次没有保存问题。':['QUOTA_UNAVAILABLE','MODEL_BUDGET_EXHAUSTED'].includes(code)?'共享模型额度不可用或今日额度已用完。已保存的回答仍保留。':'问题生成或保存失败，本次没有生成成功结果。';
+    if(!closed){await failRun(req,id,runId,code,message);event(reply,'error',{...base,sequence:seq++,code,message,persisted:false})}
+  }finally{clearTimeout(timeout);clearInterval(heartbeat);activeRuns.delete(runId);if(!reply.raw.writableEnded)reply.raw.end()}
+});
+app.get('/health',async()=>({status:'ok',modelConfigured:Boolean(process.env.MODEL_API_KEY&&process.env.MODEL_BASE_URL&&process.env.MODEL_NAME)}));
+const close=async()=>{await app.close();process.exit(0)};process.on('SIGINT',close);process.on('SIGTERM',close);
+await app.listen({host:'127.0.0.1',port});
