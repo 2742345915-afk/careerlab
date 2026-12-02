@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"careerlab/server/internal/judgegateway"
+	"careerlab/server/internal/platform/telemetry"
 )
 
 func main() {
@@ -25,6 +26,11 @@ func main() {
 	defer g.Close()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	shutdownTracing, traceErr := telemetry.Setup(ctx, os.Getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"))
+	if traceErr != nil {
+		log.Fatal("Judge gateway telemetry configuration invalid")
+	}
+	defer shutdownTracing(context.Background())
 	check, cancel := context.WithTimeout(ctx, 15*time.Second)
 	err = g.Check(check)
 	cancel()
@@ -35,7 +41,7 @@ func main() {
 	if address == "" {
 		address = "127.0.0.1:8090"
 	}
-	srv := &http.Server{Addr: address, Handler: g.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8192}
+	srv := &http.Server{Addr: address, Handler: telemetry.HTTPMiddleware(g.Handler()), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8192}
 	go func() { _ = g.Run(ctx) }()
 	go func() {
 		<-ctx.Done()

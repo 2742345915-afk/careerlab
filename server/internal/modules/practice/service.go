@@ -279,22 +279,29 @@ func (s *Service) Update(ctx context.Context, actor, id string, in UpdateInput) 
 		if len(users) > 0 && p.Visibility != in.Visibility {
 			return nil, fail(409, "VISIBILITY_FROZEN", "已有报名后不可直接修改可见范围")
 		}
-		// Capacity changes with an existing queue need a deliberate promotion
-		// workflow; disallow a shortcut that could let newcomers bypass it.
-		if len(users) > 0 && p.Capacity != in.Capacity {
-			return nil, fail(409, "CAPACITY_FROZEN", "已有报名后请保留容量；扩容与重新开放流程尚未支持")
+		if in.Capacity < p.Capacity && len(users) > 0 {
+			return nil, fail(409, "CAPACITY_FROZEN", "已有报名后不可缩减容量")
 		}
 		if len(users) > 0 && !p.RegistrationDeadline.After(now()) && in.RegistrationDeadline.After(now()) {
 			return nil, fail(409, "REOPEN_NOT_SUPPORTED", "已截止场次的重新开放流程尚未支持")
 		}
+		additionalSeats := in.Capacity - p.Capacity
 		p.Version++
 		_, err = tx.ExecContext(ctx, `UPDATE practice_sessions SET title=?,starts_at=?,ends_at=?,registration_deadline=?,capacity=?,visibility=?,participant_role=?,location=?,meeting_url=?,version=? WHERE id=?`, in.Title, in.StartsAt, in.EndsAt, in.RegistrationDeadline, in.Capacity, in.Visibility, in.ParticipantRole, in.Location, in.MeetingURL, p.Version, id)
 		if err != nil {
 			return nil, err
 		}
+		p.Capacity = in.Capacity
 		for _, uid := range users {
 			if err = event(ctx, tx, uid, "PRACTICE_CHANGED", id, p.Version); err != nil {
 				return nil, err
+			}
+		}
+		if p.RegistrationDeadline.After(now()) {
+			for seat := 0; seat < additionalSeats; seat++ {
+				if err = promote(ctx, tx, p); err != nil {
+					return nil, err
+				}
 			}
 		}
 		return loadSession(ctx, tx, id, false)

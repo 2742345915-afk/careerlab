@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
+	"time"
 
 	"careerlab/server/internal/modules/account"
 	planmodule "careerlab/server/internal/modules/interview"
@@ -108,6 +109,60 @@ func (s *Service) List(ctx context.Context, kind string) ([]Version, error) {
 		items = append(items, value)
 	}
 	return items, nil
+}
+
+// ListPage returns a bounded descending page while preserving List's
+// validation and materialization semantics. Callers encode the returned time
+// and ID as an opaque cursor.
+func (s *Service) ListPage(ctx context.Context, kind string, limit int, before time.Time, beforeID string) (items []Version, hasMore bool, err error) {
+	if !knownKind(kind) {
+		return nil, false, fail(400, "INVALID_CATALOG_KIND", "配置类型无效")
+	}
+	if limit < 1 {
+		limit = 1
+	}
+	query := `SELECT id FROM catalog_versions WHERE kind=?`
+	args := []any{kind}
+	if !before.IsZero() && beforeID != "" {
+		query += ` AND (created_at < ? OR (created_at = ? AND id < ?))`
+		args = append(args, before, before, beforeID)
+	}
+	query += ` ORDER BY created_at DESC,id DESC LIMIT ?`
+	args = append(args, limit+1)
+	rows, err := s.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, false, err
+	}
+	defer rows.Close()
+	ids := []string{}
+	for rows.Next() {
+		var id string
+		if err = rows.Scan(&id); err != nil {
+			rows.Close()
+			return nil, false, err
+		}
+		ids = append(ids, id)
+	}
+	if err = rows.Err(); err != nil {
+		rows.Close()
+		return nil, false, err
+	}
+	if err = rows.Close(); err != nil {
+		return nil, false, err
+	}
+	hasMore = len(ids) > limit
+	if hasMore {
+		ids = ids[:limit]
+	}
+	items = make([]Version, 0, len(ids))
+	for _, id := range ids {
+		value, loadErr := s.Get(ctx, id)
+		if loadErr != nil {
+			return nil, false, loadErr
+		}
+		items = append(items, value)
+	}
+	return items, hasMore, nil
 }
 func (s *Service) Heads(ctx context.Context) ([]Head, error) {
 	rows, err := s.DB.QueryContext(ctx, `SELECT kind,active_version_id,revision FROM catalog_heads ORDER BY kind`)
@@ -335,21 +390,65 @@ func ActiveProblemTx(ctx context.Context, tx *sql.Tx) (Version, error) {
 func ResolveProblem(ctx context.Context, db *sql.DB, id string) (Problem, error) {
 	return resolveProblem(ctx, db, id)
 }
+func ResolveProblemByID(ctx context.Context, db *sql.DB, versionID, problemID string) (Problem, error) {
+	problems, err := resolveProblems(ctx, db, versionID)
+	if err != nil {
+		return Problem{}, err
+	}
+	for _, problem := range problems {
+		if problem.ProblemID == problemID {
+			return problem, nil
+		}
+	}
+	return Problem{}, fail(404, "PROBLEM_VERSION_UNAVAILABLE", "冻结题目不在目录版本中")
+}
+func ResolveProblemByIDTx(ctx context.Context, tx *sql.Tx, versionID, problemID string) (Problem, error) {
+	problems, err := ResolveProblemsTx(ctx, tx, versionID)
+	if err != nil {
+		return Problem{}, err
+	}
+	for _, problem := range problems {
+		if problem.ProblemID == problemID {
+			return problem, nil
+		}
+	}
+	return Problem{}, fail(404, "PROBLEM_VERSION_UNAVAILABLE", "冻结题目不在目录版本中")
+}
+func ResolveProblemsTx(ctx context.Context, tx *sql.Tx, versionID string) ([]Problem, error) {
+	if tx == nil {
+		return nil, nil
+	}
+	return resolveProblems(ctx, tx, versionID)
+}
+
+func BuiltInProblems() ([]Problem, error) {
+	body, err := json.Marshal(Defaults()[ProblemKind])
+	if err != nil {
+		return nil, err
+	}
+	return DecodeProblems(body)
+}
 func ResolveProblemTx(ctx context.Context, tx *sql.Tx, id string) (Problem, error) {
 	return resolveProblem(ctx, tx, id)
 }
 func resolveProblem(ctx context.Context, db queryer, id string) (Problem, error) {
-	var config Problem
+	problems, err := resolveProblems(ctx, db, id)
+	if err != nil {
+		return Problem{}, err
+	}
+	return problems[0], nil
+}
+func resolveProblems(ctx context.Context, db queryer, id string) ([]Problem, error) {
 	value, err := load(ctx, db, id, false)
 	if err != nil {
-		return config, err
+		return nil, err
 	}
 	if value.Kind != ProblemKind || (value.State != "PUBLISHED" && value.State != "RETIRED") {
-		return config, fail(409, "PROBLEM_VERSION_UNAVAILABLE", "题目版本尚未发布")
+		return nil, fail(409, "PROBLEM_VERSION_UNAVAILABLE", "题目版本尚未发布")
 	}
 	if _, err = Validate(ProblemKind, value.Payload); err != nil {
-		return config, err
+		return nil, err
 	}
-	err = json.Unmarshal(value.Payload, &config)
-	return config, err
+	problems, err := DecodeProblems(value.Payload)
+	return problems, err
 }

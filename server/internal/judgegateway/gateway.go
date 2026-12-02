@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -19,7 +20,11 @@ import (
 	"time"
 
 	"careerlab/server/internal/platform/judge"
+	"careerlab/server/internal/platform/telemetry"
 	"github.com/redis/go-redis/v9"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 )
 
 type Config struct {
@@ -38,14 +43,23 @@ type record struct {
 	Result        judge.Result        `json:"result"`
 	Index         int                 `json:"index"`
 	ExternalToken string              `json:"externalToken,omitempty"`
+	Traceparent   string              `json:"traceparent,omitempty"`
 	Phase         string              `json:"phase"`
 	CreatedAt     time.Time           `json:"createdAt"`
 }
 
 func New(cfg Config) (*Gateway, error) {
 	u, err := url.Parse(cfg.Judge0URL)
-	if err != nil || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "http" && u.Scheme != "https") || len(cfg.Token) < 24 || cfg.GoRuntime == "" || cfg.JavaScriptRuntime == "" || cfg.GoLanguageID < 1 || cfg.JavaScriptLanguageID < 1 || cfg.GoLanguageName == "" || cfg.JavaScriptLanguageName == "" {
+	if err != nil || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || len(cfg.Token) < 24 || cfg.GoRuntime == "" || cfg.JavaScriptRuntime == "" || cfg.GoLanguageID < 1 || cfg.JavaScriptLanguageID < 1 || cfg.GoLanguageName == "" || cfg.JavaScriptLanguageName == "" {
 		return nil, errors.New("explicit Judge0 endpoint, bearer token and frozen language identities required")
+	}
+	if u.Scheme != "https" {
+		host := strings.ToLower(u.Hostname())
+		ip := net.ParseIP(host)
+		loopback := host == "localhost" || ip != nil && ip.IsLoopback()
+		if u.Scheme != "http" || (!loopback && host != "judge0-server") {
+			return nil, errors.New("Judge0 endpoint requires HTTPS outside loopback and the isolated compose service")
+		}
 	}
 	ro, err := redis.ParseURL(cfg.RedisURL)
 	if err != nil {
@@ -109,7 +123,7 @@ func (g *Gateway) submit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	token := hex.EncodeToString(random[:])
-	job := record{Spec: spec, Result: baseResult(spec), Phase: "QUEUED", CreatedAt: time.Now().UTC()}
+	job := record{Spec: spec, Result: baseResult(spec), Phase: "QUEUED", CreatedAt: time.Now().UTC(), Traceparent: telemetry.Traceparent(r.Context())}
 	data, _ := json.Marshal(job)
 	// The mapping, immutable payload and ready marker are atomic and AOF-backed.
 	result, err := g.db.Eval(r.Context(), `local v=redis.call('GET',KEYS[1]); if v then return v end; if redis.call('ZCARD',KEYS[3])>=256 then return 'FULL' end; redis.call('SET',KEYS[1],ARGV[1]); redis.call('SET',KEYS[2],ARGV[2]); redis.call('ZADD',KEYS[3],ARGV[3],ARGV[4]); return ARGV[1]`, []string{key, "careerlab:judge:job:" + token, "careerlab:judge:ready"}, fingerprint+":"+token, string(data), time.Now().UnixMilli(), token).Text()
@@ -201,6 +215,17 @@ func (g *Gateway) tick(ctx context.Context) error {
 	if err = json.Unmarshal(data, &job); err != nil {
 		return err
 	}
+	jobCtx := ctx
+	if job.Traceparent != "" {
+		if !telemetry.ValidTraceparent(job.Traceparent) {
+			finish(&job, "SYSTEM_ERROR")
+			_ = g.save(ctx, token, lease, job)
+			return errors.New("invalid durable traceparent")
+		}
+		var span trace.Span
+		jobCtx, span, _ = telemetry.StartRemote(ctx, job.Traceparent, "judge.gateway.worker", trace.SpanKindConsumer)
+		defer span.End()
+	}
 	if job.Phase == "FINISHED" {
 		return g.db.ZRem(ctx, "careerlab:judge:ready", token).Err()
 	}
@@ -214,7 +239,7 @@ func (g *Gateway) tick(ctx context.Context) error {
 		if err = g.save(ctx, token, lease, job); err != nil {
 			return err
 		}
-		external, submitErr := g.submitTest(ctx, job.Spec, job.Index)
+		external, submitErr := g.submitTest(jobCtx, job.Spec, job.Index)
 		if submitErr != nil {
 			finish(&job, "SYSTEM_ERROR")
 		} else {
@@ -222,7 +247,7 @@ func (g *Gateway) tick(ctx context.Context) error {
 			job.Phase = "POLLING"
 		}
 	} else {
-		result, pollErr := g.pollTest(ctx, job.ExternalToken, job.Spec.Tests[job.Index].Expected, job.Spec.Limits.OutputBytes)
+		result, pollErr := g.pollTest(jobCtx, job.ExternalToken, job.Spec.Tests[job.Index].Expected, job.Spec.Limits.OutputBytes)
 		if pollErr != nil {
 			return pollErr
 		}
@@ -282,6 +307,8 @@ func finish(job *record, outcome string) {
 }
 
 func (g *Gateway) call(ctx context.Context, method, path string, input, output any) error {
+	ctx, span := otel.Tracer("careerlab/judge0-client").Start(ctx, "judge0."+strings.ToLower(method), trace.WithSpanKind(trace.SpanKindClient))
+	defer span.End()
 	var data []byte
 	if input != nil {
 		data, _ = json.Marshal(input)
@@ -291,6 +318,7 @@ func (g *Gateway) call(ctx context.Context, method, path string, input, output a
 		return err
 	}
 	r.Header.Set("Content-Type", "application/json")
+	otel.GetTextMapPropagator().Inject(ctx, propagation.HeaderCarrier(r.Header))
 	if g.cfg.Judge0Token != "" {
 		r.Header.Set("X-Auth-Token", g.cfg.Judge0Token)
 	}

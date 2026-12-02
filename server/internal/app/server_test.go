@@ -50,6 +50,43 @@ func mustStatus(t *testing.T, w *httptest.ResponseRecorder, want int) {
 		t.Fatalf("status %d want %d: %s", w.Code, want, w.Body.String())
 	}
 }
+
+func TestRegistrationInviteIsRequiredWhenConfigured(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.json")
+	s, err := New(Config{DataPath: path, ServiceToken: "test-service-token", RegistrationInviteCode: "trial-2026", AllowedOrigins: []string{"http://localhost:3001"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	options := call(t, s, "GET", "/api/v1/auth/options", nil, nil, false)
+	mustStatus(t, options, 200)
+	var caps map[string]bool
+	if err := json.Unmarshal(options.Body.Bytes(), &caps); err != nil {
+		t.Fatal(err)
+	}
+	if !caps["registrationInviteRequired"] {
+		t.Fatal("invite capability should be advertised")
+	}
+	missing := call(t, s, "POST", "/api/v1/auth/register", map[string]any{"email": "invite-missing@example.test", "password": "correct-horse-battery-123", "name": "试用"}, nil, false)
+	mustStatus(t, missing, 403)
+	wrong := call(t, s, "POST", "/api/v1/auth/register", map[string]any{"email": "invite-wrong@example.test", "password": "correct-horse-battery-123", "name": "试用", "inviteCode": "wrong"}, nil, false)
+	mustStatus(t, wrong, 403)
+	valid := call(t, s, "POST", "/api/v1/auth/register", map[string]any{"email": "invite-valid@example.test", "password": "correct-horse-battery-123", "name": "试用", "inviteCode": "trial-2026"}, nil, false)
+	mustStatus(t, valid, 201)
+}
+
+func TestRegistrationInviteRotationAcceptsConfiguredSet(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.json")
+	s, err := New(Config{DataPath: path, ServiceToken: "test-service-token", RegistrationInviteCodes: []string{"old-trial", "current-trial"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	for _, code := range []string{"old-trial", "current-trial"} {
+		w := call(t, s, "POST", "/api/v1/auth/register", map[string]any{"email": code + "@example.test", "password": "correct-horse-battery-123", "name": "轮换试用", "inviteCode": code}, nil, false)
+		mustStatus(t, w, 201)
+	}
+}
 func value[T any](t *testing.T, w *httptest.ResponseRecorder) T {
 	t.Helper()
 	var v T
@@ -86,6 +123,119 @@ func confirmInterview(t *testing.T, s *Server, c *http.Cookie, i *Interview) {
 	w := call(t, s, "POST", "/api/v1/interviews/"+i.ID+"/plan/confirm", map[string]any{"expectedVersion": i.Version, "planHash": i.Plan.Hash}, c, false)
 	mustStatus(t, w, 200)
 	*i = value[Interview](t, w)
+}
+
+func TestPaginatedInterviewListUsesStableBoundedCursor(t *testing.T) {
+	s, _ := testServer(t)
+	defer s.Close()
+	c := account(t, s, "pagination-"+id("user")+"@example.test")
+	for n := 0; n < 3; n++ {
+		interview(t, s, c, false)
+	}
+	first := call(t, s, "GET", "/api/v1/interviews?limit=2", nil, c, false)
+	mustStatus(t, first, 200)
+	var page struct {
+		Items      []*Interview `json:"items"`
+		NextCursor string       `json:"nextCursor"`
+	}
+	page = value[struct {
+		Items      []*Interview `json:"items"`
+		NextCursor string       `json:"nextCursor"`
+	}](t, first)
+	if len(page.Items) != 2 || page.NextCursor == "" {
+		t.Fatalf("expected bounded first page with cursor: %+v", page)
+	}
+	second := call(t, s, "GET", "/api/v1/interviews?limit=2&cursor="+page.NextCursor, nil, c, false)
+	mustStatus(t, second, 200)
+	secondPage := value[struct {
+		Items      []*Interview `json:"items"`
+		NextCursor string       `json:"nextCursor"`
+	}](t, second)
+	if len(secondPage.Items) != 1 || secondPage.NextCursor != "" || secondPage.Items[0].ID == page.Items[0].ID || secondPage.Items[0].ID == page.Items[1].ID {
+		t.Fatalf("unexpected second page: %+v", secondPage)
+	}
+	legacy := call(t, s, "GET", "/api/v1/interviews", nil, c, false)
+	mustStatus(t, legacy, 200)
+	var all struct {
+		Items []*Interview `json:"items"`
+	}
+	all = value[struct {
+		Items []*Interview `json:"items"`
+	}](t, legacy)
+	if len(all.Items) != 3 {
+		t.Fatalf("legacy list shape changed: %d", len(all.Items))
+	}
+	bad := call(t, s, "GET", "/api/v1/interviews?limit=0", nil, c, false)
+	mustStatus(t, bad, 400)
+}
+
+func TestPaginatedReportListPreservesVisibilityAndCursor(t *testing.T) {
+	s, _ := testServer(t)
+	defer s.Close()
+	c := account(t, s, "report-pagination-"+id("user")+"@example.test")
+	i := interview(t, s, c, false)
+	if err := s.db.Update(func(d *Data) error {
+		for n := 0; n < 3; n++ {
+			reportID := id("report")
+			d.Reports[reportID] = &Report{ID: reportID, OwnerID: i.OwnerID, InterviewID: i.ID, CreatedAt: time.Now().UTC().Add(time.Duration(n) * time.Second)}
+		}
+		deletedID := id("deleted-report")
+		d.Reports[deletedID] = &Report{ID: deletedID, OwnerID: i.OwnerID, InterviewID: "deleted-interview", CreatedAt: time.Now().UTC().Add(time.Hour)}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	first := call(t, s, "GET", "/api/v1/reports?limit=2", nil, c, false)
+	mustStatus(t, first, 200)
+	page := value[struct {
+		Items      []*Report `json:"items"`
+		NextCursor string    `json:"nextCursor"`
+	}](t, first)
+	if len(page.Items) != 2 || page.NextCursor == "" {
+		t.Fatalf("expected a bounded report page: %+v", page)
+	}
+	second := call(t, s, "GET", "/api/v1/reports?limit=2&cursor="+page.NextCursor, nil, c, false)
+	mustStatus(t, second, 200)
+	last := value[struct {
+		Items      []*Report `json:"items"`
+		NextCursor string    `json:"nextCursor"`
+	}](t, second)
+	if len(last.Items) != 1 || last.NextCursor != "" || last.Items[0].ID == page.Items[0].ID || last.Items[0].ID == page.Items[1].ID {
+		t.Fatalf("unexpected report cursor page: %+v", last)
+	}
+}
+
+func TestPaginatedResourceListsUseStableBoundedCursors(t *testing.T) {
+	s, _ := testServer(t)
+	defer s.Close()
+	c := account(t, s, "resource-pagination-"+id("user")+"@example.test")
+	for n := 0; n < 3; n++ {
+		mustStatus(t, call(t, s, "POST", "/api/v1/resumes", map[string]any{"name": "资料" + id("resume"), "text": "正文", "consent": true}, c, false), 200)
+		mustStatus(t, call(t, s, "POST", "/api/v1/jobs", map[string]any{"title": "岗位" + id("job"), "jd": "JD正文"}, c, false), 200)
+		mustStatus(t, call(t, s, "POST", "/api/v1/tasks", map[string]any{"text": "待办" + id("task")}, c, false), 201)
+	}
+	for _, path := range []string{"/api/v1/resumes", "/api/v1/jobs", "/api/v1/tasks"} {
+		first := value[struct {
+			Items      []map[string]any `json:"items"`
+			NextCursor string           `json:"nextCursor"`
+		}](t, call(t, s, "GET", path+"?limit=2", nil, c, false))
+		if len(first.Items) != 2 || first.NextCursor == "" {
+			t.Fatalf("%s did not return bounded first page: %+v", path, first)
+		}
+		second := value[struct {
+			Items      []map[string]any `json:"items"`
+			NextCursor string           `json:"nextCursor"`
+		}](t, call(t, s, "GET", path+"?limit=2&cursor="+first.NextCursor, nil, c, false))
+		if len(second.Items) != 1 || second.NextCursor != "" {
+			t.Fatalf("%s returned unexpected second page: %+v", path, second)
+		}
+		legacy := value[struct {
+			Items []map[string]any `json:"items"`
+		}](t, call(t, s, "GET", path, nil, c, false))
+		if len(legacy.Items) != 3 {
+			t.Fatalf("%s legacy list shape changed: %d", path, len(legacy.Items))
+		}
+	}
 }
 
 func TestStartRequiresExplicitFrozenPlanConfirmation(t *testing.T) {

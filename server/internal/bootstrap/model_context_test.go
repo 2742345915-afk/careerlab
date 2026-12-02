@@ -22,7 +22,9 @@ func TestMySQLModelContextRequiresBothIdentitiesAndCurrentConsent(t *testing.T) 
 		t.Skip("MYSQL_TEST_DSN absent; model context integration not executed")
 	}
 	const token = "model-context-integration-token"
-	api, err := app.New(app.Config{DatabaseDSN: dsn, ServiceToken: token})
+	// Apply the current schema here as this package can run concurrently with
+	// the app package; the integration test must not race migration 000011.
+	api, err := app.New(app.Config{DatabaseDSN: dsn, MigrationDSN: dsn, RunMigrations: true, ServiceToken: token})
 	if err != nil {
 		t.Fatal(err)
 	}

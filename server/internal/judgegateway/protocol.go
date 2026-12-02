@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 
+	"careerlab/server/internal/modules/codingprotocol"
 	"careerlab/server/internal/platform/judge"
 )
 
@@ -18,24 +19,28 @@ const goDriver = "package main\nimport (\"encoding/json\";\"os\")\n/*{{CANDIDATE
 const jsDriver = "'use strict';\n/*{{CANDIDATE_CODE}}*/\nconst nums=JSON.parse(require('node:fs').readFileSync(0,'utf8')); const result=missingInteger(nums); if(!Number.isSafeInteger(result)) throw new Error('integer result required'); process.stdout.write(JSON.stringify(result));\n"
 
 func validate(spec judge.ExecutionSpec, cfg Config) error {
-	if len(spec.AttemptID) < 8 || len(spec.AttemptID) > 96 || spec.IdempotencyKey != spec.AttemptID || spec.ProblemID != "original-missing-integer" || spec.ProblemVersion != "problem-v1" || spec.ComparatorVersion != "json-integer-exact-v1" || len(spec.Code) == 0 || len(spec.Code) > 200000 || digest([]byte(spec.Code)) != spec.CodeHash {
+	protocolVersion := spec.ProtocolVersion
+	if protocolVersion == "" {
+		protocolVersion = spec.ProblemVersion
+	}
+	definition, ok := codingprotocol.LookupProtocol(spec.ProblemID, protocolVersion)
+	if len(spec.AttemptID) < 8 || len(spec.AttemptID) > 96 || spec.IdempotencyKey != spec.AttemptID || !ok || spec.ComparatorVersion != definition.ComparatorVersion || len(spec.Code) == 0 || len(spec.Code) > 200000 || digest([]byte(spec.Code)) != spec.CodeHash {
 		return errors.New("unsupported frozen protocol")
 	}
+	expectedDriver, driverOK := definition.Driver(spec.Language)
 	if spec.Language == "GO" {
-		if spec.RuntimeVersion != cfg.GoRuntime || spec.Driver != goDriver {
+		if !driverOK || spec.RuntimeVersion != cfg.GoRuntime || spec.Driver != expectedDriver {
 			return errors.New("Go runtime/driver mismatch")
 		}
 	} else if spec.Language == "JAVASCRIPT" {
-		if spec.RuntimeVersion != cfg.JavaScriptRuntime || spec.Driver != jsDriver {
+		if !driverOK || spec.RuntimeVersion != cfg.JavaScriptRuntime || spec.Driver != expectedDriver {
 			return errors.New("JavaScript runtime/driver mismatch")
 		}
 	} else {
 		return errors.New("unsupported language")
 	}
-	expected := []judge.Test{{Input: []int{0, 2, 2, 4}, Expected: 1}, {Input: []int{1, 2, 3}, Expected: 0}, {Input: []int{}, Expected: 0}}
-	if spec.Kind == "FORMAL" && spec.TestSetVersion == "missing-integer-formal-v1" {
-		expected = append(expected, judge.Test{Input: []int{0}, Expected: 1}, judge.Test{Input: []int{0, 0, 0}, Expected: 1}, judge.Test{Input: []int{4, 3, 2, 1, 0}, Expected: 5}, judge.Test{Input: []int{1000000, 0, 1, 2, 4}, Expected: 3}, judge.Test{Input: []int{9, 7, 5, 3, 1}, Expected: 0})
-	} else if spec.Kind != "SAMPLE" || spec.TestSetVersion != "missing-integer-sample-v1" {
+	expected, testSet, testsOK := definition.Tests(spec.Kind)
+	if !testsOK || spec.TestSetVersion != testSet {
 		return errors.New("test protocol mismatch")
 	}
 	a, _ := json.Marshal(expected)
@@ -44,7 +49,7 @@ func validate(spec judge.ExecutionSpec, cfg Config) error {
 		return errors.New("test set mismatch")
 	}
 	l := spec.Limits
-	if l.Network || l.CPUTimeMS < 1 || l.CPUTimeMS > 2000 || l.WallTimeMS < 1 || l.WallTimeMS > 5000 || l.MemoryKiB < 1024 || l.MemoryKiB > 262144 || l.Processes < 1 || l.Processes > 16 || l.FilesBytes < 1 || l.FilesBytes > 1048576 || l.OutputBytes < 1 || l.OutputBytes > 4096 {
+	if l != definition.Limits {
 		return errors.New("resource policy mismatch")
 	}
 	return nil

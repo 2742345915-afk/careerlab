@@ -10,7 +10,8 @@ import {createHash} from 'node:crypto';
 import {confirmedSources,confirmedPreferences,modelEvidenceIds,planInput,retrievalEvidence} from './model-input.ts';
 import {QuestionStream,type QuestionDelta} from './question-stream.ts';
 import {checkModelInput} from './model-input-guard.ts';
-import {schemaFailure} from './structured-agent.ts';
+import {schemaFailure,modelSettings} from './structured-agent.ts';
+import {withLocalTokenEstimator} from './model-token-count.ts';
 
 const Output = z.object({
   question: z.string().min(1).max(4000),
@@ -77,7 +78,7 @@ export function createInterviewGraph(model: ChatOpenAI,onDelta?:QuestionDelta) {
      try{reply=await structured.invoke([{role:'system',content:system},{role:'user',content:renderContext(state.context)},...(attempt?[{role:'user',content:'Correct the output schema once, using the same authorized evidence and slots only.'}]:[])],invocation);}
      catch(error){if(!schemaFailure(error))throw error;if(attempt===1)throw new Error('INVALID_MODEL_OUTPUT');continue;}
      const usage=AIMessage.isInstance(reply.raw)?reply.raw.usage_metadata:undefined;
-     recordModelDetails({model:process.env.MODEL_NAME||'UNCONFIGURED',promptVersion:'dynamic-interviewer-v1',parameterHash:createHash('sha256').update(JSON.stringify({temperature:0.2,maxTokens:Number(process.env.MODEL_MAX_OUTPUT_TOKENS||1200)})).digest('hex'),inputTokens:usage?.input_tokens??null,outputTokens:usage?.output_tokens??null});
+     recordModelDetails({model:modelSettings().model,promptVersion:'dynamic-interviewer-v1',parameterHash:createHash('sha256').update(JSON.stringify({temperature:0.2,maxTokens:Number(process.env.MODEL_MAX_OUTPUT_TOKENS||1200)})).digest('hex'),inputTokens:usage?.input_tokens??null,outputTokens:usage?.output_tokens??null});
      const parsed=Output.safeParse(reply.parsed);if(parsed.success){result=parsed.data;break}
     }
     if(!result)throw new Error('INVALID_MODEL_OUTPUT');
@@ -93,11 +94,8 @@ export function createInterviewGraph(model: ChatOpenAI,onDelta?:QuestionDelta) {
   return new StateGraph(State).addNode('decide',decide).addEdge(START,'decide').addEdge('decide',END).compile();
 }
 export async function planNextQuestion(context: InterviewContext, signal?:AbortSignal,onDelta?:QuestionDelta) {
-  const apiKey = process.env.MODEL_API_KEY;
-  const baseURL = process.env.MODEL_BASE_URL;
-  const modelName = process.env.MODEL_NAME;
-  if (!apiKey || !baseURL || !modelName) throw new Error('MODEL_NOT_CONFIGURED');
-  const model = new ChatOpenAI({apiKey,configuration:{baseURL},model:modelName,temperature:0.2,streaming:Boolean(onDelta),maxRetries:0,timeout:Number(process.env.MODEL_TIMEOUT_MS||120000),maxTokens:Number(process.env.MODEL_MAX_OUTPUT_TOKENS||1200)});
+  const {apiKey,baseURL,model:modelName} = modelSettings();
+  const model = withLocalTokenEstimator(new ChatOpenAI({apiKey,configuration:{baseURL,fetchOptions:{redirect:'error'}},model:modelName,temperature:0.2,streaming:Boolean(onDelta),maxRetries:0,timeout:Number(process.env.MODEL_TIMEOUT_MS||120000),maxTokens:Number(process.env.MODEL_MAX_OUTPUT_TOKENS||1200)}));
   const result = await createInterviewGraph(model,onDelta).invoke({context,result:null},{signal});
   if (!result.result) throw new Error('INVALID_MODEL_OUTPUT');
   return result.result;

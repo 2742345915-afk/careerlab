@@ -8,3 +8,6 @@ dist/
 coverage/
 .npm-cache/
 .pnpm-store/
+tmp/
+apps/desktop/release/
+apps/desktop/renderer/

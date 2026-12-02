@@ -39,11 +39,6 @@ func New(pool *sql.DB, authenticate func(*http.Request) (string, error), sources
 			}
 			ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 			defer cancel()
-			traceID := r.Header.Get("X-Trace-Id")
-			if len(traceID) > 128 {
-				traceID = ""
-			}
-			ctx = context.WithValue(ctx, traceKey{}, traceID)
 			result, err := fn(ctx, actor, r)
 			if err != nil {
 				writeError(w, err)
@@ -64,8 +59,20 @@ func New(pool *sql.DB, authenticate func(*http.Request) (string, error), sources
 		return nil
 	}
 	mux.HandleFunc("GET /api/v1/practices", wrap(func(ctx context.Context, actor string, r *http.Request) (any, error) {
-		items, err := s.List(ctx, actor)
-		return map[string]any{"items": items}, err
+		limit, cursor, paged, err := parseSessionPage(r)
+		if err != nil {
+			return nil, err
+		}
+		items, more, err := s.ListPage(ctx, actor, cursor, limit)
+		if err != nil || !paged {
+			return map[string]any{"items": items}, err
+		}
+		nextCursor := ""
+		if more && len(items) > 0 {
+			last := items[len(items)-1]
+			nextCursor = encodeSessionCursor(last.StartsAt, last.ID)
+		}
+		return map[string]any{"items": items, "nextCursor": nextCursor}, nil
 	}))
 	mux.HandleFunc("POST /api/v1/practices", wrap(func(ctx context.Context, actor string, r *http.Request) (any, error) {
 		var in CreateInput

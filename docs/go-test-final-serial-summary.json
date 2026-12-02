@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-14T19:26:51.3222532Z",
+  "command": "go test ./... -p 1 -count=1",
+  "exitCode": 0,
+  "testCasesRun": 122,
+  "testCasesPassed": 122,
+  "testCasesFailed": 0,
+  "testCasesSkipped": 0,
+  "packagePassEvents": 21,
+  "packageFailures": 0,
+  "packagesWithoutTestFiles": 9,
+  "mysqlSchema": "careerlab_final_acceptance_test",
+  "redisDatabase": 15,
+  "rabbit": "dedicated configured test vhost",
+  "parallelAttempt": "docs/go-test-parallel-attempt.jsonl"
+}

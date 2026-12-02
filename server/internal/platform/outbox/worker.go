@@ -12,7 +12,9 @@ import (
 	"time"
 
 	"careerlab/server/internal/platform/message"
+	"careerlab/server/internal/platform/telemetry"
 	amqp "github.com/rabbitmq/amqp091-go"
+	"go.opentelemetry.io/otel/trace"
 )
 
 const maxPublishAttempts = 8
@@ -106,7 +108,7 @@ func (w *Worker) claim(ctx context.Context) ([]claimed, error) {
 		return nil, err
 	}
 	token := NewID("lease")
-	rows, err := tx.QueryContext(ctx, `SELECT event_id,aggregate_id,aggregate_version,event_type,recipient_id,trace_id,payload,created_at,attempt_count FROM platform_outbox WHERE ((state='PENDING' AND available_at<=now()) OR (state='PUBLISHING' AND lease_until<now())) AND attempt_count<? ORDER BY created_at,event_id LIMIT 4 FOR UPDATE SKIP LOCKED`, maxPublishAttempts)
+	rows, err := tx.QueryContext(ctx, `SELECT event_id,aggregate_id,aggregate_version,event_type,recipient_id,trace_id,traceparent,payload,created_at,attempt_count FROM platform_outbox WHERE ((state='PENDING' AND available_at<=now()) OR (state='PUBLISHING' AND lease_until<now())) AND attempt_count<? ORDER BY created_at,event_id LIMIT 4 FOR UPDATE SKIP LOCKED`, maxPublishAttempts)
 	if err != nil {
 		return nil, err
 	}
@@ -114,7 +116,7 @@ func (w *Worker) claim(ctx context.Context) ([]claimed, error) {
 	for rows.Next() {
 		var c claimed
 		c.Token = token
-		if err = rows.Scan(&c.Event.ID, &c.Event.Aggregate, &c.Event.Version, &c.Event.Type, &c.Event.Recipient, &c.Event.TraceID, &c.Event.Payload, &c.Event.CreatedAt, &c.Attempt); err != nil {
+		if err = rows.Scan(&c.Event.ID, &c.Event.Aggregate, &c.Event.Version, &c.Event.Type, &c.Event.Recipient, &c.Event.TraceID, &c.Event.Traceparent, &c.Event.Payload, &c.Event.CreatedAt, &c.Attempt); err != nil {
 			rows.Close()
 			return nil, err
 		}
@@ -237,15 +239,24 @@ func Deliver(ctx context.Context, pool *sql.DB, e Event) error {
 		return err
 	}
 	var canonical Event
-	err = tx.QueryRowContext(ctx, `SELECT event_id,aggregate_id,aggregate_version,event_type,recipient_id,trace_id,payload,created_at FROM platform_outbox WHERE event_id=?`, e.ID).Scan(&canonical.ID, &canonical.Aggregate, &canonical.Version, &canonical.Type, &canonical.Recipient, &canonical.TraceID, &canonical.Payload, &canonical.CreatedAt)
+	err = tx.QueryRowContext(ctx, `SELECT event_id,aggregate_id,aggregate_version,event_type,recipient_id,trace_id,traceparent,payload,created_at FROM platform_outbox WHERE event_id=?`, e.ID).Scan(&canonical.ID, &canonical.Aggregate, &canonical.Version, &canonical.Type, &canonical.Recipient, &canonical.TraceID, &canonical.Traceparent, &canonical.Payload, &canonical.CreatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return ErrInvalidEvent
 	}
 	if err != nil {
 		return err
 	}
-	if canonical.Aggregate != e.Aggregate || canonical.Version != e.Version || canonical.Type != e.Type || canonical.Recipient != e.Recipient {
+	if canonical.Aggregate != e.Aggregate || canonical.Version != e.Version || canonical.Type != e.Type || canonical.Recipient != e.Recipient || canonical.Traceparent != e.Traceparent {
 		return ErrInvalidEvent
+	}
+	if canonical.Traceparent != "" && !telemetry.ValidTraceparent(canonical.Traceparent) {
+		return ErrInvalidEvent
+	}
+	if canonical.Traceparent != "" {
+		var spanCtx context.Context
+		spanCtx, span, _ := telemetry.StartRemote(ctx, canonical.Traceparent, "outbox.deliver", trace.SpanKindConsumer)
+		ctx = spanCtx
+		defer span.End()
 	}
 	var deleted bool
 	if err = tx.QueryRowContext(ctx, `SELECT COALESCE(JSON_EXTRACT(payload,'$.deleted')=true,false) FROM account_users WHERE id=? FOR SHARE`, canonical.Recipient).Scan(&deleted); err != nil {

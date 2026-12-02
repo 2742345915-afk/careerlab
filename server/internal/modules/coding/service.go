@@ -9,7 +9,10 @@ import (
 	"time"
 
 	"careerlab/server/internal/modules/catalog"
+	"careerlab/server/internal/modules/codingprotocol"
 	"careerlab/server/internal/platform/judge"
+	"careerlab/server/internal/platform/telemetry"
+	"go.opentelemetry.io/otel/trace"
 )
 
 type Options struct {
@@ -33,7 +36,7 @@ type Service struct {
 // duplicate API replay. No database triggers or privileged server settings are
 // required, and no external Judge call occurs inside this transaction.
 func EnqueueTx(ctx context.Context, tx *sql.Tx, attemptID string) error {
-	_, err := tx.ExecContext(ctx, `INSERT INTO coding_dispatch_jobs(attempt_id,available_at,deadline_at,created_at) VALUES(?,UTC_TIMESTAMP(6),DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 10 MINUTE),UTC_TIMESTAMP(6)) ON DUPLICATE KEY UPDATE attempt_id=attempt_id`, attemptID)
+	_, err := tx.ExecContext(ctx, `INSERT INTO coding_dispatch_jobs(attempt_id,traceparent,available_at,deadline_at,created_at) VALUES(?,?,UTC_TIMESTAMP(6),DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 10 MINUTE),UTC_TIMESTAMP(6)) ON DUPLICATE KEY UPDATE attempt_id=attempt_id`, attemptID, telemetry.Traceparent(ctx))
 	return err
 }
 
@@ -119,6 +122,7 @@ type leasedJob struct {
 	state, token, leaseToken string
 	dispatchCount, pollCount int
 	deadline                 time.Time
+	traceparent              string
 }
 
 func lockCore(ctx context.Context, tx *sql.Tx) error {
@@ -140,7 +144,7 @@ func (s *Service) claim(parent context.Context) (*leasedJob, error) {
 	job := &leasedJob{}
 	var attemptJSON, submissionJSON []byte
 	var attemptID string
-	err = tx.QueryRowContext(ctx, `SELECT j.attempt_id,j.state,j.external_token,j.dispatch_count,j.poll_count,j.deadline_at,a.payload,s.payload FROM coding_dispatch_jobs j JOIN coding_attempts a ON a.id=j.attempt_id JOIN coding_submissions s ON s.id=a.submission_id WHERE j.state IN ('READY','DISPATCHING','POLLING') AND j.available_at<=UTC_TIMESTAMP(6) AND (j.lease_until IS NULL OR j.lease_until<UTC_TIMESTAMP(6)) ORDER BY j.available_at,j.created_at LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&attemptID, &job.state, &job.token, &job.dispatchCount, &job.pollCount, &job.deadline, &attemptJSON, &submissionJSON)
+	err = tx.QueryRowContext(ctx, `SELECT j.attempt_id,j.state,j.external_token,j.dispatch_count,j.poll_count,j.deadline_at,j.traceparent,a.payload,s.payload FROM coding_dispatch_jobs j JOIN coding_attempts a ON a.id=j.attempt_id JOIN coding_submissions s ON s.id=a.submission_id WHERE j.state IN ('READY','DISPATCHING','POLLING') AND j.available_at<=UTC_TIMESTAMP(6) AND (j.lease_until IS NULL OR j.lease_until<UTC_TIMESTAMP(6)) ORDER BY j.available_at,j.created_at LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&attemptID, &job.state, &job.token, &job.dispatchCount, &job.pollCount, &job.deadline, &job.traceparent, &attemptJSON, &submissionJSON)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -184,6 +188,14 @@ func (s *Service) Step(ctx context.Context) error {
 	if err != nil || job == nil {
 		return err
 	}
+	if job.traceparent != "" {
+		if !telemetry.ValidTraceparent(job.traceparent) {
+			return s.finish(ctx, job, "SYSTEM_ERROR", "JUDGE_TRACE_CONTEXT_INVALID", nil, "")
+		}
+		var span trace.Span
+		ctx, span, _ = telemetry.StartRemote(ctx, job.traceparent, "coding.dispatch", trace.SpanKindConsumer)
+		defer span.End()
+	}
 	if job.attempt.Status != "QUEUED" && job.attempt.Status != "RUNNING" {
 		return s.finish(ctx, job, "SYSTEM_ERROR", "JUDGE_STALE_ATTEMPT", nil, "")
 	}
@@ -191,9 +203,9 @@ func (s *Service) Step(ctx context.Context) error {
 		return s.finish(ctx, job, "SYSTEM_ERROR", "JUDGE_TIMEOUT", nil, "")
 	}
 	protocolSubmission := job.submission
-	if protocolSubmission.ProblemVersion != ProblemVersion {
-		config, resolveErr := catalog.ResolveProblem(ctx, s.db, protocolSubmission.ProblemVersion)
-		if resolveErr != nil || config.ProblemID != protocolSubmission.ProblemID {
+	if _, registered := codingprotocol.LookupProtocol(protocolSubmission.ProblemID, protocolSubmission.ProblemVersion); !registered {
+		config, resolveErr := catalog.ResolveProblemByID(ctx, s.db, protocolSubmission.ProblemVersion, protocolSubmission.ProblemID)
+		if resolveErr != nil {
 			return s.finish(ctx, job, "SYSTEM_ERROR", "JUDGE_PROTOCOL_ERROR", nil, "")
 		}
 		protocolSubmission.ProblemVersion = config.ProtocolVersion

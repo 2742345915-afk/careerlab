@@ -21,7 +21,7 @@ func (s *Server) ValidateMemorySourcesTx(ctx context.Context, tx *sql.Tx, owner 
 	if err := tx.QueryRowContext(ctx, `SELECT id FROM platform_core_lock WHERE id=1 FOR SHARE`).Scan(&lockID); err != nil {
 		return err
 	}
-	d, err := readCore(ctx, coredb.New(tx))
+	d, err := readCore(ctx, tx, coredb.New(tx))
 	if err != nil {
 		return err
 	}

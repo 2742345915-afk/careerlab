@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-14T12:44:06.783Z",
+  "status": "passed",
+  "checks": {
+    "registration": 201,
+    "recoveryCodeIssue": 200,
+    "recoveryCodeLengthAtLeast32": true,
+    "recovery": 200,
+    "recoveredStatus": "PASSWORD_RESET",
+    "sessionsRevoked": true,
+    "oldSessionRejected": 401,
+    "oldPasswordRejected": 401,
+    "newPasswordAccepted": 200,
+    "singleUseRejected": 400,
+    "cleanupDeletion": 200
+  }
+}

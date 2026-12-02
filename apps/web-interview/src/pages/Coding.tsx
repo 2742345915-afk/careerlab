@@ -7,6 +7,12 @@ import { ExecutionAttempt } from '../plan';
 import s from '../interview.module.css';
 
 type Draft = {language:'GO'|'JAVASCRIPT';code:string;time:string;space:string;explanation:string};
+const fallbackLabel: Record<string, string> = {
+    TOPIC_RELAXED: '主题候选不足，已放宽主题匹配',
+    RECENT_REUSED: '近期候选不足，已按规则复用题目',
+    TOPIC_AND_RECENT_RELAXED: '候选不足，已放宽主题并复用近期题目',
+};
+const difficultyLabel: Record<string, string> = { BASIC: '基础', STANDARD: '标准', ADVANCED: '进阶' };
 function readDraft(id:string):Draft|undefined { try {const value=sessionStorage.getItem(`careerlab-code-${id}`);return value?JSON.parse(value) as Draft:undefined;}catch{return undefined;} }
 type FrozenRequest={id:string;requestId:string;kind:'FORMAL'|'SAMPLE';language:string;code:string};
 export default function Coding() {
@@ -60,7 +66,7 @@ export default function Coding() {
       {i.status==='COMPLETED'&&<Notice><Link to={`/history?interviewId=${id}`}>本场已封存，查看复盘报告 →</Link></Notice>}
       {i.codingEnabled&&i.stage!=='CODING'&&i.status!=='COMPLETED'&&<Notice tone="warning">进入编程阶段后才能提交代码。<Button busy={control.isPending} onClick={()=>control.mutate({action:'CODING',expectedVersion:i.version})}>进入编程阶段</Button></Notice>}
       {!i.codingEnabled?<Notice tone="warning">此面试模板未启用编程阶段。</Notice>:<div className={s.codingGrid}><div className={s.stack}>
-        <Panel><div className={s.problem}>{problem.isLoading?<Loading text="正在读取已固定的题目版本…"/>:problem.data?<><div className={s.inline}><Badge>{problem.data.version}</Badge><Badge>{problem.data.license??'来源待核验'}</Badge></div><h2>{problem.data.title}</h2><p>{problem.data.statement}</p>{problem.data.description&&<p>{problem.data.description}</p>}{!!problem.data.constraints?.length&&<><strong>约束</strong><ul>{problem.data.constraints.map(x=><li key={x}>{x}</li>)}</ul></>}{problem.data.examples?.map((x,n)=><pre key={n}>样例 {n+1}{'\n'}输入：{JSON.stringify(x.input)}{'\n'}输出：{JSON.stringify(x.output)}</pre>)}</>:<Notice tone="error">没有读取到本场固定题目，请重试读取。</Notice>}</div></Panel>
+        <Panel><div className={s.problem}>{problem.isLoading?<Loading text="正在读取已固定的题目版本…"/>:problem.data?<><div className={s.inline}><Badge>{problem.data.version}</Badge>{problem.data.difficulty&&<Badge>{difficultyLabel[problem.data.difficulty]??problem.data.difficulty}</Badge>}{problem.data.topics?.map(topic=><Badge key={topic}>{topic}</Badge>)}<Badge>{problem.data.license??'来源待核验'}</Badge></div>{i.problemSelectionFallback&&<Notice tone="warning">{fallbackLabel[i.problemSelectionFallback] ?? '题目候选不足，已按服务端规则降级选择'}。本场题目已固定。</Notice>}<h2>{problem.data.title}</h2><p>{problem.data.statement}</p>{problem.data.description&&<p>{problem.data.description}</p>}{!!problem.data.constraints?.length&&<><strong>约束</strong><ul>{problem.data.constraints.map(x=><li key={x}>{x}</li>)}</ul></>}{problem.data.examples?.map((x,n)=><pre key={n}>样例 {n+1}{'\n'}输入：{JSON.stringify(x.input)}{'\n'}输出：{JSON.stringify(x.output)}</pre>)}</>:<Notice tone="error">没有读取到本场固定题目，请重试读取。</Notice>}</div></Panel>
         <Panel title="提交快照与执行记录"><Button onClick={()=>submissions.refetch()}>刷新结果</Button>
           {submissions.isLoading?<Loading/>:submissions.data?.length?<div>{submissions.data.map(sub=><article className={s.row} key={sub.id}>
             <strong>{sub.kind==='SAMPLE'?'样例尝试':'正式提交'}</strong><small>{sub.language} · 代码 {sub.hash.slice(0,16)}… · {new Date(sub.createdAt).toLocaleString('zh-CN')}</small>

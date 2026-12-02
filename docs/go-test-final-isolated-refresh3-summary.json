@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-14T20:14:18.8075574Z",
+  "command": "go test -json ./... -p 1 -count=1",
+  "exitCode": 0,
+  "testCasesRun": 121,
+  "testCasesPassed": 121,
+  "testCasesFailed": 0,
+  "testCasesSkipped": 5,
+  "packagePassEvents": 21,
+  "packagesWithoutTestFiles": 14,
+  "mysql": "temporary isolated MySQL 8.4 on 127.0.0.1:3311/careerlab_final_retry_20261115_test",
+  "redis": "authenticated isolated Redis database 14",
+  "rabbit": "dedicated RabbitMQ careerlab_test vhost",
+  "failures": []
+}

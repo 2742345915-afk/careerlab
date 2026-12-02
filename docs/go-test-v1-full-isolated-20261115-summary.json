@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-14T21:06:23.4002660Z",
+  "command": "go test -json ./... -p 1 -count=1",
+  "exitCode": 0,
+  "testCasesRun": 127,
+  "testCasesPassed": 127,
+  "testCasesFailed": 0,
+  "testCasesSkipped": 0,
+  "packagePassEvents": 21,
+  "packagesWithoutTestFiles": 9,
+  "mysql": "isolated MySQL 8.4 127.0.0.1:3311 with dedicated *_test schemas",
+  "redis": "authenticated isolated Redis DB 14",
+  "rabbit": "dedicated RabbitMQ careerlab_test vhost",
+  "failures": [],
+  "rawOutput": "go-test-v1-full-isolated-20261115.jsonl"
+}

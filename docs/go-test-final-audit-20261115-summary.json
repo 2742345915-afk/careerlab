@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-14T22:50:46.4058799Z",
+  "status": "passed",
+  "totalTests": 143,
+  "passed": 143,
+  "failed": 0,
+  "skipped": 0,
+  "packages": 23,
+  "mysql": "isolated MySQL 8.4 127.0.0.1:3311 / dedicated careerlab_final_all_20261115_test",
+  "redis": "authenticated isolated Redis DB 14",
+  "rabbit": "dedicated RabbitMQ test vhost",
+  "rotation": "dedicated careerlab_final_rotation_20261115_test"
+}

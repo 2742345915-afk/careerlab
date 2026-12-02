@@ -96,21 +96,24 @@ func TestMySQLInterviewDeletionIsAtomicAndDeniesLateWrites(t *testing.T) {
 	}
 	assertPrivateCopies := func(tx interface {
 		QueryRowContext(context.Context, string, ...any) *sql.Row
-	}, want bool) { t.Helper(); for _, statement := range []string{
-		`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM interview_sessions WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM coding_submissions WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM assessment_reports WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM assessment_records WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM assessment_suggestion_decisions WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(content SEPARATOR '') FROM memory_entries WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(content SEPARATOR '') FROM memory_summaries WHERE owner_id=?`,
-		`SELECT GROUP_CONCAT(CAST(response AS CHAR) SEPARATOR '') FROM memory_requests WHERE actor_id=?`,
-	} {
-		var text sql.NullString
-		if err := tx.QueryRowContext(ctx, statement, ownerID).Scan(&text); err != nil || strings.Contains(text.String, "interview-private") != want {
-			t.Fatalf("private-copy presence wanted %v: query=%s err=%v", want, statement, err)
+	}, want bool) {
+		t.Helper()
+		for _, statement := range []string{
+			`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM interview_sessions WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM coding_submissions WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM assessment_reports WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM assessment_records WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(CAST(payload AS CHAR) SEPARATOR '') FROM assessment_suggestion_decisions WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(content SEPARATOR '') FROM memory_entries WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(content SEPARATOR '') FROM memory_summaries WHERE owner_id=?`,
+			`SELECT GROUP_CONCAT(CAST(response AS CHAR) SEPARATOR '') FROM memory_requests WHERE actor_id=?`,
+		} {
+			var text sql.NullString
+			if err := tx.QueryRowContext(ctx, statement, ownerID).Scan(&text); err != nil || strings.Contains(text.String, "interview-private") != want {
+				t.Fatalf("private-copy presence wanted %v: query=%s err=%v", want, statement, err)
+			}
 		}
-	} }
+	}
 	assertPrivateCopies(a.Pool(), true)
 	// Exercise every SQL erasure hook, then deliberately roll back the real
 	// transaction. The source and every derived copy must recover together.
@@ -123,7 +126,7 @@ func TestMySQLInterviewDeletionIsAtomicAndDeniesLateWrites(t *testing.T) {
 	if err = q.LockCoreState(ctx); err != nil {
 		t.Fatal(err)
 	}
-	before, err := readCore(ctx, q)
+	before, err := readCore(ctx, tx, q)
 	if err != nil {
 		t.Fatal(err)
 	}

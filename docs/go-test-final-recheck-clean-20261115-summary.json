@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-14T23:46:32.1556659Z",
+  "command": "go test -json ./... -p 1 -count=1",
+  "exitCode": 0,
+  "testCasesRun": 143,
+  "testCasesPassed": 143,
+  "testCasesFailed": 0,
+  "testCasesSkipped": 0,
+  "packagePassEvents": 23,
+  "packageFailEvents": 0,
+  "packagesWithoutTestFiles": 9,
+  "mysql": "isolated MySQL 8.4.9 / 127.0.0.1:3311 / careerlab_recheck2_20261115_test",
+  "rotation": "isolated MySQL 8.4.9 / 127.0.0.1:3311 / careerlab_rotation_recheck2_20261115_test",
+  "redis": "authenticated Redis DB 14",
+  "rabbitmq": "dedicated careerlab_test vhost",
+  "failures": []
+}

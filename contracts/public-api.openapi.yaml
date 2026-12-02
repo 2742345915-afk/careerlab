@@ -6,6 +6,23 @@ components:
             required: true
             schema:
                 type: string
+        PageLimit:
+            description: 每页条数；指定分页参数时服务端最多返回100条
+            in: query
+            name: limit
+            required: false
+            schema:
+                default: 50
+                maximum: 100
+                minimum: 1
+                type: integer
+        PageCursor:
+            description: 上一页响应中的nextCursor；不透明、只由服务端生成
+            in: query
+            name: cursor
+            required: false
+            schema:
+                type: string
     responses:
         Error:
             content:
@@ -25,6 +42,70 @@ components:
                 - password
                 - confirmation
             type: object
+        AccountRecoveryInput:
+            properties:
+                email:
+                    format: email
+                    type: string
+                code:
+                    minLength: 32
+                    type: string
+                    writeOnly: true
+                password:
+                    minLength: 12
+                    maxLength: 256
+                    type: string
+                    writeOnly: true
+            required:
+                - email
+                - code
+                - password
+            type: object
+            x-source-file: server/internal/modules/account/model.go
+        AccountRecoveryCodeInput:
+            properties:
+                password:
+                    maxLength: 256
+                    type: string
+                    writeOnly: true
+            required:
+                - password
+            type: object
+        AccountEmailTokenInput:
+            properties:
+                token:
+                    minLength: 32
+                    type: string
+                    writeOnly: true
+            required:
+                - token
+            type: object
+            x-source-file: server/internal/modules/account/model.go
+        AccountEmailRequest:
+            properties:
+                email:
+                    format: email
+                    type: string
+            required:
+                - email
+            type: object
+            x-source-file: server/internal/app/account.go
+        AccountEmailPasswordReset:
+            properties:
+                password:
+                    maxLength: 256
+                    minLength: 12
+                    type: string
+                    writeOnly: true
+                token:
+                    minLength: 32
+                    type: string
+                    writeOnly: true
+            required:
+                - password
+                - token
+            type: object
+            x-source-file: server/internal/app/account.go
         AnalyzeRequest:
             properties:
                 requestId:
@@ -184,6 +265,14 @@ components:
                 problemId:
                     type: string
                 problemVersion:
+                    type: string
+                problemSelectionFallback:
+                    description: 题池候选不足时的确定性降级原因；空值表示按主题、难度和近期排除正常命中
+                    enum:
+                        - ''
+                        - TOPIC_RELAXED
+                        - RECENT_REUSED
+                        - TOPIC_AND_RECENT_RELAXED
                     type: string
                 questionCount:
                     type: integer
@@ -1035,6 +1124,41 @@ components:
             required:
                 - expectedRevision
             type: object
+        AdminCatalogListResult:
+            properties:
+                defaults:
+                    additionalProperties: true
+                    type: object
+                heads:
+                    items:
+                        $ref: '#/components/schemas/CatalogHead'
+                    type: array
+                items:
+                    items:
+                        $ref: '#/components/schemas/CatalogVersion'
+                    type: array
+                nextCursor:
+                    description: 存在后续页时返回；不透明服务端游标
+                    type: string
+            required:
+                - items
+                - heads
+                - defaults
+            type: object
+            x-source-file: server/internal/modules/admin/handler.go
+        AdminKnowledgeSourceListResult:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/KnowledgeSource'
+                    type: array
+                nextCursor:
+                    description: 存在后续页时返回；不透明服务端游标
+                    type: string
+            required:
+                - items
+            type: object
+            x-source-file: server/internal/modules/admin/handler.go
         CatalogHead:
             properties:
                 activeVersionId:
@@ -1049,7 +1173,7 @@ components:
             x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
             x-source-file: server/internal/modules/catalog/model.go
         CatalogInput:
-            description: 不可变草稿。TEMPLATE支持两个目标和0-2追问；RUBRIC支持固定维度和有理数权重；PROBLEM仅original-missing-integer/problem-v1，不允许任意执行协议。
+            description: 不可变草稿。TEMPLATE支持两个目标和0-2追问；RUBRIC支持固定维度和有理数权重；PROBLEM只能引用服务端已注册原创协议，不能由JSON定义执行器。
             properties:
                 kind:
                     type: string
@@ -1062,6 +1186,44 @@ components:
             x-source-file: server/internal/modules/catalog/model.go
         CatalogProblem:
             properties:
+                difficulty:
+                    enum:
+                        - BASIC
+                        - STANDARD
+                        - ADVANCED
+                    type: string
+                editorialNotes:
+                    type: string
+                licenseEvidence:
+                    type: string
+                problemId:
+                    type: string
+                protocolVersion:
+                    type: string
+                problems:
+                    items:
+                        $ref: '#/components/schemas/CatalogProblemEntry'
+                    minItems: 1
+                    type: array
+                rightsHolder:
+                    type: string
+                topics:
+                    items:
+                        type: string
+                    type: array
+                title:
+                    type: string
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/modules/catalog/model.go
+        CatalogProblemEntry:
+            properties:
+                difficulty:
+                    enum:
+                        - BASIC
+                        - STANDARD
+                        - ADVANCED
+                    type: string
                 editorialNotes:
                     type: string
                 licenseEvidence:
@@ -1074,6 +1236,16 @@ components:
                     type: string
                 title:
                     type: string
+                topics:
+                    items:
+                        type: string
+                    type: array
+            required:
+                - problemId
+                - protocolVersion
+                - title
+                - topics
+                - difficulty
             type: object
             x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
             x-source-file: server/internal/modules/catalog/model.go
@@ -1379,7 +1551,10 @@ components:
                     description: 原始文件base64，解码后≤10MiB；不得传路径或URL
                     type: string
                 filename:
-                    description: TXT、MD或带文本层PDF文件名
+                    description: TXT、MD、JSON、DOCX、PDF或PNG/JPEG文件名
+                    type: string
+                sourceId:
+                    description: 知识来源标识；服务端据此自动应用固定解析策略和模型许可
                     type: string
             required:
                 - filename
@@ -1387,6 +1562,16 @@ components:
             type: object
         FileExtractResult:
             properties:
+                documentType:
+                    type: string
+                blocks:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ParsedDocumentBlock'
+                reviewQueue:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ParsedDocumentBlock'
                 bytes:
                     type: integer
                 characterCount:
@@ -1402,14 +1587,35 @@ components:
                                 type: integer
                             start:
                                 type: integer
+                            method:
+                                type: string
                         type: object
                     type: array
                 status:
-                    const: PENDING_CONFIRMATION
+                    enum: [PENDING_CONFIRMATION, NEEDS_MANUAL_REVIEW]
                 text:
                     maxLength: 50000
                     type: string
             type: object
+        ParsedDocumentBlock:
+            type: object
+            properties:
+                page:
+                    type: integer
+                type:
+                    enum: [text, table, chart, image]
+                text:
+                    type: string
+                method:
+                    type: string
+                quality:
+                    enum: [GOOD, SUSPECT, MANUAL_REVIEW]
+                reason:
+                    type: string
+                bbox:
+                    type: array
+                    items:
+                        type: number
         GenerateInput:
             description: 优先由客户端提供requestId；若未传BFF生成UUID。runId省略时expectedVersion必须提供，已有runId仍须绑定同一requestId。
             properties:
@@ -2190,6 +2396,117 @@ components:
                 - action
                 - token
             type: object
+        ModelcredentialCredential:
+            description: 仅可信BFF在请求作用域内取用的本人凭据，不可通过公共配置接口读取。AES-256-GCM解密，AAD绑定owner/provider/version；删除或换钥后旧版本拒绝。
+            properties:
+                apiKey:
+                    description: 仅经Cookie+服务token的内部响应；不得进入浏览器、模型输入、日志、coreData或metadata
+                    example: internal-secret-placeholder
+                    readOnly: true
+                    type: string
+                baseURL:
+                    type: string
+                model:
+                    type: string
+                provider:
+                    type: string
+                version:
+                    type: integer
+            required:
+                - provider
+                - model
+                - baseURL
+                - apiKey
+                - version
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/modules/modelcredential/model.go
+        ModelcredentialProvider:
+            properties:
+                baseURL:
+                    type: string
+                defaultModel:
+                    type: string
+                id:
+                    enum:
+                        - OPENAI
+                        - DEEPSEEK
+                        - DASHSCOPE
+                label:
+                    type: string
+            required:
+                - id
+                - label
+                - baseURL
+                - defaultModel
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/modules/modelcredential/model.go
+        ModelcredentialPublicConfig:
+            description: 本人BYOK配置状态，绝不包含apiKey、密文或nonce。未配置时provider/model/keyHint为空；keyHint仅末4位，超短密钥只显示****。providers只列固定3家HTTPS端点；测试binary专用Go cfg可覆盖loopback fixture，生产不读取任意URL。
+            properties:
+                configured:
+                    type: boolean
+                keyHint:
+                    type: string
+                model:
+                    type: string
+                provider:
+                    enum:
+                        - ""
+                        - OPENAI
+                        - DEEPSEEK
+                        - DASHSCOPE
+                providers:
+                    items:
+                        $ref: '#/components/schemas/ModelcredentialProvider'
+                    type: array
+                updatedAt:
+                    anyOf:
+                        - format: date-time
+                          type: string
+                        - type: "null"
+                version:
+                    maximum: 9.007199254740991e+15
+                    minimum: 0
+                    type: integer
+            required:
+                - configured
+                - provider
+                - model
+                - keyHint
+                - version
+                - providers
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/modules/modelcredential/model.go
+        ModelcredentialPutInput:
+            additionalProperties: false
+            properties:
+                apiKey:
+                    description: 每次PUT均必须重新提供自己的非空API密钥；不保存明文、不支持env全局key fallback
+                    example: user-owned-secret-placeholder
+                    maxLength: 8192
+                    minLength: 1
+                    pattern: ^[!-~]{1,8192}$
+                    type: string
+                    writeOnly: true
+                model:
+                    description: Go按UTF-8字节限制128；不得为空或含空白/控制字符
+                    example: gpt-4o-mini
+                    maxLength: 128
+                    minLength: 1
+                    type: string
+                provider:
+                    enum:
+                        - OPENAI
+                        - DEEPSEEK
+                        - DASHSCOPE
+            required:
+                - provider
+                - model
+                - apiKey
+            type: object
         ModelregistryInput:
             description: 只存真实模型调用元数据。未知Token/费用为null；费用有值才可填写三位大写currency。禁止prompt/output/Key等未知字段。
             properties:
@@ -2278,6 +2595,56 @@ components:
             description: 此响应尚未逐字段契约化；以 x-source-file 对应处理器为准，不能据此生成严格客户端。
             type: object
             x-schema-status: partial
+        ProblemPublic:
+            description: 已冻结原创题目的公开题面；不包含隐藏测试、驱动、比较器或参考输出。
+            properties:
+                constraints:
+                    items:
+                        type: string
+                    type: array
+                description:
+                    type: string
+                difficulty:
+                    enum:
+                        - BASIC
+                        - STANDARD
+                        - ADVANCED
+                    type: string
+                examples:
+                    items:
+                        additionalProperties: true
+                        type: object
+                    type: array
+                id:
+                    type: string
+                license:
+                    type: string
+                runtimeVersions:
+                    additionalProperties:
+                        type: string
+                    type: object
+                statement:
+                    type: string
+                templates:
+                    additionalProperties:
+                        type: string
+                    type: object
+                title:
+                    type: string
+                topics:
+                    items:
+                        type: string
+                    type: array
+                version:
+                    type: string
+            required:
+                - id
+                - version
+                - title
+                - statement
+            type: object
+            x-schema-status: dto-fields; required fields and cross-field constraints are not exhaustive
+            x-source-file: server/internal/app/coding.go
         PlanConfirmInput:
             properties:
                 expectedVersion:
@@ -2549,6 +2916,9 @@ components:
             x-source-file: server/internal/modules/practice/model.go
         Register:
             properties:
+                inviteCode:
+                    maxLength: 128
+                    type: string
                 email:
                     format: email
                     type: string
@@ -2643,13 +3013,27 @@ components:
                     type: string
                 documentId:
                     type: string
+                fusionScore:
+                    type: number
                 id:
                     type: string
                 ordinal:
                     type: integer
                 originalUrl:
                     type: string
+                rankSources:
+                    items:
+                        enum:
+                            - FULLTEXT
+                            - KEYWORD
+                            - SPARSE_VECTOR
+                            - BM25
+                            - DENSE_VECTOR
+                        type: string
+                    type: array
                 score:
+                    type: number
+                vectorScore:
                     type: number
                 sourceId:
                     type: string
@@ -2682,9 +3066,17 @@ components:
                         - TRAINING
                         - REVIEW
                 strategy:
-                    const: MYSQL_FULLTEXT_NGRAM_KEYWORD
+                    const: HYBRID_WEIGHTED_RRF
                 vectorAvailable:
-                    const: false
+                    type: boolean
+                denseAvailable:
+                    type: boolean
+                reranked:
+                    type: boolean
+                degraded:
+                    type: array
+                    items:
+                        type: string
             required:
                 - purpose
                 - role
@@ -3034,9 +3426,43 @@ paths:
                 - Account
             x-source-file: server/internal/app/server.go:227
             x-transport: Go
+    /account/recovery-code:
+        post:
+            description: 当前登录用户通过当前密码复核后签发高熵一次性恢复码。仅保存SHA-256摘要，明文仅在签发响应显示一次；30天有效，重新签发会替换旧码。
+            operationId: createAccountRecoveryCode
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AccountRecoveryCodeInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    recoveryCode:
+                                        type: string
+                                required:
+                                    - recoveryCode
+                                type: object
+                    description: 恢复码只返回一次；请自行保存
+                default:
+                    $ref: '#/components/responses/Error'
+            security:
+                - sessionCookie: []
+            summary: 签发或替换账号恢复码
+            tags:
+                - Account
+            x-source-file: server/internal/app/account.go
+            x-transport: Go
     /admin/audit:
         get:
             operationId: getAdminAudit
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3082,9 +3508,11 @@ paths:
         get:
             operationId: getAdminCatalog
             parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
                 - in: query
                   name: kind
-                  required: true
+                  required: false
                   schema:
                     enum:
                         - TEMPLATE
@@ -3099,7 +3527,7 @@ paths:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value: {}
                             schema:
-                                $ref: '#/components/schemas/PartialObject'
+                                $ref: '#/components/schemas/AdminCatalogListResult'
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
@@ -3257,6 +3685,9 @@ paths:
     /admin/cleanup-jobs:
         get:
             operationId: getAdminCleanupJobs
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3267,10 +3698,10 @@ paths:
                                     value: {}
                             schema:
                                 $ref: '#/components/schemas/PartialObject'
-                    description: 成功；响应结构片段以schema为准
+                    description: 成功；items 含 sourceId/state/requestedAt/completedAt/errorCode。errorCode 仅为稳定、非敏感分类码；详情见实现状态
                 default:
                     $ref: '#/components/responses/Error'
-            summary: 在线清理状态
+            summary: 在线清理状态（含失败码）
             tags:
                 - Admin
             x-required-capability: audit.read
@@ -3308,6 +3739,9 @@ paths:
     /admin/grants:
         get:
             operationId: getAdminGrants
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3365,6 +3799,9 @@ paths:
     /admin/imports:
         get:
             operationId: getAdminImports
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3497,6 +3934,9 @@ paths:
     /admin/index-jobs:
         get:
             operationId: getAdminIndexJobs
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3519,6 +3959,9 @@ paths:
     /admin/knowledge:
         get:
             operationId: getAdminKnowledge
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3534,6 +3977,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/KnowledgeVersion'
                                         type: array
+                                        nextCursor:
+                                            description: 存在后续页时返回；不透明服务端游标
+                                            type: string
                                 type: object
                     description: 成功；响应结构片段以schema为准
                 default:
@@ -3675,6 +4121,9 @@ paths:
     /admin/model-runs:
         get:
             operationId: getAdminModelRuns
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3773,6 +4222,9 @@ paths:
     /admin/sources:
         get:
             operationId: getAdminSources
+            parameters:
+                - $ref: '#/components/parameters/PageLimit'
+                - $ref: '#/components/parameters/PageCursor'
             responses:
                 "200":
                     content:
@@ -3783,12 +4235,7 @@ paths:
                                     value:
                                         items: []
                             schema:
-                                properties:
-                                    items:
-                                        items:
-                                            $ref: '#/components/schemas/KnowledgeSource'
-                                        type: array
-                                type: object
+                                $ref: '#/components/schemas/AdminKnowledgeSourceListResult'
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
@@ -3834,6 +4281,38 @@ paths:
                 - Admin
             x-required-capability: source.write
             x-source-file: server/internal/modules/admin/handler.go:132
+            x-transport: Go
+    /admin/sources/{id}/parse-context:
+        get:
+            operationId: getAdminSourcesIdParseContext
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    allowModel:
+                                        type: boolean
+                                    version:
+                                        type: integer
+                                required:
+                                    - allowModel
+                                    - version
+                                type: object
+                    description: 服务端固定解析策略所需的当前来源许可和版本
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 读取知识解析策略上下文
+            tags:
+                - Admin
+            x-required-capability: knowledge.import
+            x-source-file: server/internal/modules/admin/handler.go:204
             x-transport: Go
     /admin/sources/{id}:
         put:
@@ -3921,6 +4400,158 @@ paths:
                 - Admin
             x-required-capability: source.write
             x-source-file: server/internal/modules/admin/handler.go:149
+            x-transport: Go
+    /auth/recover:
+        post:
+            description: 按邮箱、一次性恢复码和新密码重置账号。有效码原子消费并撤销全部既有会话；无效、过期或已消费的凭证返回统一错误。此接口不自动登录。
+            operationId: postAuthRecover
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AccountRecoveryInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    sessionsRevoked:
+                                        type: boolean
+                                    status:
+                                        const: PASSWORD_RESET
+                                required:
+                                    - sessionsRevoked
+                                    - status
+                                type: object
+                    description: 密码已更新；全部既有会话已撤销
+                "400":
+                    description: 邮箱、恢复码或密码无效；错误信息不区分账号是否存在
+                default:
+                    $ref: '#/components/responses/Error'
+            security: []
+            summary: 使用自持恢复码重设密码
+            tags:
+                - Auth
+            x-source-file: server/internal/app/account.go
+            x-transport: Go
+    /auth/options:
+        get:
+            operationId: getAuthOptions
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    emailPasswordRecoveryEnabled:
+                                        type: boolean
+                                    emailVerificationEnabled:
+                                        type: boolean
+                                    registrationInviteRequired:
+                                        type: boolean
+                                required:
+                                    - emailPasswordRecoveryEnabled
+                                    - emailVerificationEnabled
+                                    - registrationInviteRequired
+                                type: object
+                    description: Public authentication capabilities; does not disclose account existence
+            security: []
+            summary: 读取可用的账号验证方式
+            tags:
+                - Auth
+            x-source-file: server/internal/app/server.go
+            x-transport: Go
+    /auth/email-verification/request:
+        post:
+            operationId: postAuthEmailVerificationRequest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AccountEmailRequest'
+                required: true
+            responses:
+                "200":
+                    description: 若该邮箱需要验证，则发送验证链接；响应不区分账号是否存在
+                "429":
+                    description: Rate limited
+                "403":
+                    description: 当前环境需要有效的邀请码
+                default:
+                    $ref: '#/components/responses/Error'
+            security: []
+            summary: 请求邮箱验证链接
+            tags:
+                - Auth
+            x-source-file: server/internal/app/account.go
+            x-transport: Go
+    /auth/email-verification/confirm:
+        post:
+            operationId: postAuthEmailVerificationConfirm
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AccountEmailTokenInput'
+                required: true
+            responses:
+                "200":
+                    description: 验证成功，一次性令牌已消费
+                "400":
+                    description: 无效、过期或已消费
+                default:
+                    $ref: '#/components/responses/Error'
+            security: []
+            summary: 确认邮箱所有权
+            tags:
+                - Auth
+            x-source-file: server/internal/app/account.go
+            x-transport: Go
+    /auth/password-reset/request:
+        post:
+            operationId: postAuthPasswordResetRequest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AccountEmailRequest'
+                required: true
+            responses:
+                "200":
+                    description: 若已验证邮箱属于账号，则发送短时效重设链接；响应不区分账号是否存在
+                "429":
+                    description: Rate limited
+                default:
+                    $ref: '#/components/responses/Error'
+            security: []
+            summary: 请求邮件密码重设
+            tags:
+                - Auth
+            x-source-file: server/internal/app/account.go
+            x-transport: Go
+    /auth/password-reset/confirm:
+        post:
+            operationId: postAuthPasswordResetConfirm
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/AccountEmailPasswordReset'
+                required: true
+            responses:
+                "200":
+                    description: 密码已更新，所有现有会话已撤销
+                "400":
+                    description: 无效、过期或已消费
+                default:
+                    $ref: '#/components/responses/Error'
+            security: []
+            summary: 确认邮件密码重设
+            tags:
+                - Auth
+            x-source-file: server/internal/app/account.go
             x-transport: Go
     /auth/login:
         post:
@@ -4064,10 +4695,10 @@ paths:
                     description: 成功；响应结构片段以schema为准
                 default:
                     $ref: '#/components/responses/Error'
-            summary: BFF提取TXT/MD/文本PDF（不保存文件）
+            summary: BFF解析知识文件与质量检查（不保存文件，外部解析需明确授权）
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:89
+            x-source-file: apps/bff/src/server.ts:102
             x-transport: BFF
     /health:
         get:
@@ -4107,7 +4738,7 @@ paths:
             summary: Go健康与配置能力
             tags:
                 - Health
-            x-source-file: server/internal/bootstrap/runtime.go:149
+            x-source-file: server/internal/bootstrap/runtime.go:154
             x-transport: Go
     /internal/interviews/{id}/assessment-context:
         get:
@@ -4137,8 +4768,8 @@ paths:
                                             items: []
                                             purpose: MODEL
                                             role: PLAN
-                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
-                                            vectorAvailable: false
+                                            strategy: MYSQL_FULLTEXT_NGRAM_SPARSE_VECTOR_RRF
+                                            vectorAvailable: true
                                         retrievalValidation:
                                             expectedVersion: 1
                                             packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
@@ -4313,8 +4944,8 @@ paths:
                                             items: []
                                             purpose: MODEL
                                             role: PLAN
-                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
-                                            vectorAvailable: false
+                                            strategy: MYSQL_FULLTEXT_NGRAM_SPARSE_VECTOR_RRF
+                                            vectorAvailable: true
                                         retrievalValidation:
                                             expectedVersion: 1
                                             packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
@@ -4368,8 +4999,8 @@ paths:
                                             items: []
                                             purpose: MODEL
                                             role: PLAN
-                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
-                                            vectorAvailable: false
+                                            strategy: MYSQL_FULLTEXT_NGRAM_SPARSE_VECTOR_RRF
+                                            vectorAvailable: true
                                         retrievalValidation:
                                             expectedVersion: 1
                                             packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
@@ -4485,8 +5116,8 @@ paths:
                                             items: []
                                             purpose: MODEL
                                             role: PLAN
-                                            strategy: MYSQL_FULLTEXT_NGRAM_KEYWORD
-                                            vectorAvailable: false
+                                            strategy: MYSQL_FULLTEXT_NGRAM_SPARSE_VECTOR_RRF
+                                            vectorAvailable: true
                                         retrievalValidation:
                                             expectedVersion: 1
                                             packageHash: "0000000000000000000000000000000000000000000000000000000000000000"
@@ -4660,6 +5291,45 @@ paths:
             x-internal: true
             x-source-file: server/internal/app/jobs.go:193
             x-transport: Go
+    /internal/me/model-credential:
+        get:
+            description: 必须同时有有效本人Cookie和X-Service-Token。未配置503 MODEL_KEY_REQUIRED；可选expectedVersion不符409 MODEL_CREDENTIAL_CHANGED；解密失败503 MODEL_CREDENTIAL_UNAVAILABLE；缺主key503 MODEL_CONFIG_UNAVAILABLE。固定provider端点，没有全局env密钥回退。每次外部模型attempt前和完成后按相同version复核，响应no-store，秘密仅请求内存。
+            operationId: getInternalMeModelCredential
+            parameters:
+                - in: query
+                  name: expectedVersion
+                  required: false
+                  schema:
+                    maximum: 9.007199254740991e+15
+                    minimum: 0
+                    type: integer
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        apiKey: internal-secret-placeholder
+                                        baseURL: illustrative-value
+                                        model: illustrative-value
+                                        provider: illustrative-value
+                                        version: 1
+                            schema:
+                                $ref: '#/components/schemas/ModelcredentialCredential'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            security:
+                - serviceToken: []
+                  sessionCookie: []
+            summary: 内部取用本人BYOK凭据
+            tags:
+                - Internal
+            x-internal: true
+            x-source-file: server/internal/modules/modelcredential/handler.go:79
+            x-transport: Go
     /internal/model-context:
         get:
             operationId: getInternalModelContext
@@ -4703,7 +5373,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/bootstrap/runtime.go:148
+            x-source-file: server/internal/bootstrap/runtime.go:153
             x-transport: Go
     /internal/model-lease:
         post:
@@ -4740,7 +5410,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/bootstrap/runtime.go:181
+            x-source-file: server/internal/bootstrap/runtime.go:186
             x-transport: Go
     /internal/model-runs:
         post:
@@ -4816,7 +5486,7 @@ paths:
             tags:
                 - Internal
             x-internal: true
-            x-source-file: server/internal/bootstrap/runtime.go:160
+            x-source-file: server/internal/bootstrap/runtime.go:165
             x-transport: Go
     /internal/resumes/{id}/analysis:
         post:
@@ -4911,6 +5581,21 @@ paths:
     /interviews:
         get:
             operationId: getInterviews
+            parameters:
+                - in: query
+                  name: limit
+                  required: false
+                  description: Optional page size from 1 through 100; omitted pagination preserves the legacy complete list.
+                  schema:
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: cursor
+                  required: false
+                  description: Opaque nextCursor from the preceding page.
+                  schema:
+                    type: string
             responses:
                 "200":
                     content:
@@ -4926,6 +5611,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/AppInterview'
                                         type: array
+                                    nextCursor:
+                                        description: Empty when there are no further pages.
+                                        type: string
                                 type: object
                     description: Current user's interviews
                 default:
@@ -5067,7 +5755,7 @@ paths:
             summary: BFF训练提示/参考/反馈或受限澄清
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:123
+            x-source-file: apps/bff/src/server.ts:136
             x-transport: BFF
     /interviews/{id}/complexity:
         put:
@@ -5198,7 +5886,7 @@ paths:
             summary: BFF动态面试官SSE（整题结构输出）
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:185
+            x-source-file: apps/bff/src/server.ts:198
             x-transport: BFF
     /interviews/{id}/intent:
         post:
@@ -5246,7 +5934,7 @@ paths:
             summary: BFF当前输入意图建议（不保存回答、不执行操作）
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:142
+            x-source-file: apps/bff/src/server.ts:155
             x-transport: BFF
     /interviews/{id}/plan/confirm:
         post:
@@ -5341,7 +6029,7 @@ paths:
             summary: BFF Plan Agent定制允许槽位目标
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:114
+            x-source-file: apps/bff/src/server.ts:127
             x-transport: BFF
     /interviews/{id}/report:
         post:
@@ -5426,7 +6114,7 @@ paths:
             summary: BFF Report Agent评价并保存评估记录
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:133
+            x-source-file: apps/bff/src/server.ts:146
             x-transport: BFF
     /interviews/{id}/runs/{runId}/failure:
         post:
@@ -5737,9 +6425,41 @@ paths:
                 - Interviews
             x-source-file: server/internal/app/interview.go:283
             x-transport: Go
+    /dashboard:
+        get:
+            operationId: getDashboard
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PartialObject'
+                    description: Current user's bounded dashboard summary
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 本人工作台摘要
+            tags:
+                - Account
+            x-source-file: server/internal/app/dashboard.go:15
+            x-transport: Go
     /jobs:
         get:
             operationId: getJobs
+            parameters:
+                - in: query
+                  name: limit
+                  required: false
+                  description: Optional page size from 1 through 100; omitted pagination preserves the legacy complete list.
+                  schema:
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: cursor
+                  required: false
+                  description: Opaque nextCursor from the preceding page.
+                  schema:
+                    type: string
             responses:
                 "200":
                     content:
@@ -5755,6 +6475,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/AppJob'
                                         type: array
+                                    nextCursor:
+                                        description: Empty when there are no further pages.
+                                        type: string
                                 type: object
                     description: Current user's job versions
                 default:
@@ -5887,7 +6610,7 @@ paths:
             summary: BFF按本次明确授权分析JD
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:103
+            x-source-file: apps/bff/src/server.ts:116
             x-transport: BFF
     /jobs/{id}/requirements/confirm:
         post:
@@ -6053,7 +6776,7 @@ paths:
             x-transport: Go
     /knowledge/search:
         get:
-            description: 默认DISPLAY。MODEL用途额外要求X-Service-Token和用户会话。仅MySQL关键词/ngram；vectorAvailable=false。
+            description: 默认DISPLAY。MODEL用途额外要求X-Service-Token和用户会话。使用MySQL FULLTEXT/ngram、受限关键词回退和本地稀疏词项向量的RRF排序；稀疏向量编码中文字符n-gram和标识符，不是神经Embedding或语义同义召回。
             operationId: getKnowledgeSearch
             parameters:
                 - in: query
@@ -6126,6 +6849,101 @@ paths:
             tags:
                 - Me
             x-source-file: server/internal/app/server.go:228
+            x-transport: Go
+    /me/model-config:
+        delete:
+            description: 仅本人Cookie，固定OPENAI/DEEPSEEK/DASHSCOPE，不接受自定义baseURL。GET/PUT/DELETE均直接返回完整脱敏配置对象，不包装。PUT每次必须提供非空key和model；AES-256-GCM密文存MySQL，MODEL_CREDENTIAL_ENCRYPTION_KEY须为base64的32字节主key。无有效主key时GET/PUT/internal503 MODEL_CONFIG_UNAVAILABLE；DELETE仍允许擦除。每次PUT/DELETE单调增加version，DELETE清密文/nonce/provider/model/hint并保留墓碑；账户删除同事务清除。响应no-store，不验证真实供应商key是否有效。
+            operationId: deleteMeModelConfig
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        configured: false
+                                        keyHint: illustrative-value
+                                        model: illustrative-value
+                                        provider: ""
+                                        providers: []
+                                        version: 0
+                            schema:
+                                $ref: '#/components/schemas/ModelcredentialPublicConfig'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 清除本人模型密钥并保留版本墓碑
+            tags:
+                - Me
+            x-source-file: server/internal/modules/modelcredential/handler.go:72
+            x-transport: Go
+        get:
+            description: 仅本人Cookie，固定OPENAI/DEEPSEEK/DASHSCOPE，不接受自定义baseURL。GET/PUT/DELETE均直接返回完整脱敏配置对象，不包装。PUT每次必须提供非空key和model；AES-256-GCM密文存MySQL，MODEL_CREDENTIAL_ENCRYPTION_KEY须为base64的32字节主key。无有效主key时GET/PUT/internal503 MODEL_CONFIG_UNAVAILABLE；DELETE仍允许擦除。每次PUT/DELETE单调增加version，DELETE清密文/nonce/provider/model/hint并保留墓碑；账户删除同事务清除。响应no-store，不验证真实供应商key是否有效。
+            operationId: getMeModelConfig
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        configured: false
+                                        keyHint: illustrative-value
+                                        model: illustrative-value
+                                        provider: ""
+                                        providers: []
+                                        version: 0
+                            schema:
+                                $ref: '#/components/schemas/ModelcredentialPublicConfig'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 读取本人脱敏BYOK配置
+            tags:
+                - Me
+            x-source-file: server/internal/modules/modelcredential/handler.go:43
+            x-transport: Go
+        put:
+            description: 仅本人Cookie，固定OPENAI/DEEPSEEK/DASHSCOPE，不接受自定义baseURL。GET/PUT/DELETE均直接返回完整脱敏配置对象，不包装。PUT每次必须提供非空key和model；AES-256-GCM密文存MySQL，MODEL_CREDENTIAL_ENCRYPTION_KEY须为base64的32字节主key。无有效主key时GET/PUT/internal503 MODEL_CONFIG_UNAVAILABLE；DELETE仍允许擦除。每次PUT/DELETE单调增加version，DELETE清密文/nonce/provider/model/hint并保留墓碑；账户删除同事务清除。响应no-store，不验证真实供应商key是否有效。
+            operationId: putMeModelConfig
+            requestBody:
+                content:
+                    application/json:
+                        examples:
+                            structureOnly:
+                                summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                value:
+                                    apiKey: user-owned-secret-placeholder
+                                    model: gpt-4o-mini
+                                    provider: OPENAI
+                        schema:
+                            $ref: '#/components/schemas/ModelcredentialPutInput'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            examples:
+                                structureOnly:
+                                    summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
+                                    value:
+                                        configured: false
+                                        keyHint: illustrative-value
+                                        model: illustrative-value
+                                        provider: ""
+                                        providers: []
+                                        version: 0
+                            schema:
+                                $ref: '#/components/schemas/ModelcredentialPublicConfig'
+                    description: 成功；响应结构片段以schema为准
+                default:
+                    $ref: '#/components/responses/Error'
+            summary: 加密保存本人模型API密钥
+            tags:
+                - Me
+            x-source-file: server/internal/modules/modelcredential/handler.go:50
             x-transport: Go
     /memory:
         get:
@@ -6606,6 +7424,21 @@ paths:
     /practices:
         get:
             operationId: getPractices
+            parameters:
+                - in: query
+                  name: limit
+                  required: false
+                  description: Optional page size from 1 through 100; omitted pagination preserves the legacy complete list.
+                  schema:
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: cursor
+                  required: false
+                  description: Opaque nextCursor from the preceding page.
+                  schema:
+                    type: string
             responses:
                 "200":
                     content:
@@ -6621,6 +7454,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/PracticeSession'
                                         type: array
+                                    nextCursor:
+                                        description: Empty when there are no further pages.
+                                        type: string
                                 type: object
                     description: 成功；响应结构片段以schema为准
                 default:
@@ -7440,7 +8276,7 @@ paths:
                                     summary: 仅结构片段，ID/时间/版本须读取真实服务，非执行结果
                                     value: {}
                             schema:
-                                $ref: '#/components/schemas/PartialObject'
+                                $ref: '#/components/schemas/ProblemPublic'
                     description: 当前已注册原创问题的公开题面、模板和样例；不包含正式隐藏测试或原始输出。
                     language templates and visible examples. No hidden tests or configured Judge.: null
                 "404":
@@ -7455,6 +8291,21 @@ paths:
     /reports:
         get:
             operationId: getReports
+            parameters:
+                - in: query
+                  name: limit
+                  required: false
+                  description: Optional page size from 1 through 100; omitted pagination preserves the legacy complete list.
+                  schema:
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: cursor
+                  required: false
+                  description: Opaque nextCursor from the preceding page.
+                  schema:
+                    type: string
             responses:
                 "200":
                     content:
@@ -7470,6 +8321,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/AppReport'
                                         type: array
+                                    nextCursor:
+                                        description: Empty when there are no further pages.
+                                        type: string
                                 type: object
                     description: Current user's saved report states
                 default:
@@ -7558,6 +8412,21 @@ paths:
     /resumes:
         get:
             operationId: getResumes
+            parameters:
+                - in: query
+                  name: limit
+                  required: false
+                  description: Optional page size from 1 through 100; omitted pagination preserves the legacy complete list.
+                  schema:
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: cursor
+                  required: false
+                  description: Opaque nextCursor from the preceding page.
+                  schema:
+                    type: string
             responses:
                 "200":
                     content:
@@ -7573,6 +8442,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/AppResume'
                                         type: array
+                                    nextCursor:
+                                        description: Empty when there are no further pages.
+                                        type: string
                                 type: object
                     description: Current user's resume versions
                 default:
@@ -7734,7 +8606,7 @@ paths:
             summary: BFF Resume Agent生成待确认提案
             tags:
                 - BFF
-            x-source-file: apps/bff/src/server.ts:94
+            x-source-file: apps/bff/src/server.ts:107
             x-transport: BFF
     /resumes/{id}/confirm:
         post:
@@ -8010,6 +8882,21 @@ paths:
     /tasks:
         get:
             operationId: getTasks
+            parameters:
+                - in: query
+                  name: limit
+                  required: false
+                  description: Optional page size from 1 through 100; omitted pagination preserves the legacy complete list.
+                  schema:
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: cursor
+                  required: false
+                  description: Opaque nextCursor from the preceding page.
+                  schema:
+                    type: string
             responses:
                 "200":
                     content:
@@ -8025,6 +8912,9 @@ paths:
                                         items:
                                             $ref: '#/components/schemas/AppTask'
                                         type: array
+                                    nextCursor:
+                                        description: Empty when there are no further pages.
+                                        type: string
                                 type: object
                     description: Current user's explicitly confirmed tasks
                 default:

@@ -1,0 +1,51 @@
+{
+  "name": "mobile-harmony",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "lint": "node scripts/tool.cjs lint App.tsx src __tests__ metro.config.js babel.config.js react-native.config.js scripts/bundle.cjs scripts/tool.cjs --ext .js,.cjs,.ts,.tsx",
+    "native:check": "powershell -NoProfile -File scripts/harmony.ps1 -Action Check",
+    "native:build": "powershell -NoProfile -File scripts/harmony.ps1 -Action Build",
+    "native:run": "powershell -NoProfile -File scripts/harmony.ps1 -Action Run",
+    "dev": "node scripts/bundle.cjs",
+    "bundle:harmony:release": "node scripts/bundle.cjs --release",
+    "typecheck": "node scripts/tool.cjs typecheck --noEmit",
+    "start": "node scripts/tool.cjs start start",
+    "test": "node scripts/tool.cjs test"
+  },
+  "dependencies": {
+    "@careerlab/api-client": "workspace:*",
+    "@careerlab/interview-core": "workspace:*",
+    "@careerlab/stream-client": "workspace:*",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "@react-native/new-app-screen": "0.86.3",
+    "@tanstack/react-query": "^5.90.0",
+    "@react-native-oh/react-native-harmony": "0.86.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.1.0",
+    "@react-native-community/cli-platform-android": "20.1.0",
+    "@react-native-community/cli-platform-ios": "20.1.0",
+    "@react-native/babel-preset": "0.86.3",
+    "@react-native/eslint-config": "0.86.3",
+    "@react-native/jest-preset": "0.86.3",
+    "@react-native/metro-config": "0.86.3",
+    "@react-native-oh/react-native-harmony-cli": "0.86.1",
+    "@react-native/typescript-config": "0.86.3",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^19.2.0",
+    "@types/react-test-renderer": "^19.1.0",
+    "eslint": "^8.19.0",
+    "jest": "^29.6.3",
+    "prettier": "2.8.8",
+    "react-test-renderer": "19.2.3",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-11-14T20:14:39.855Z",
+  "status": "blocked_external",
+  "staticChecks": {
+    "passed": 16,
+    "total": 16
+  },
+  "liveDockerAvailable": false,
+  "checks": [
+    {
+      "name": "all runtime and build images require operator input",
+      "passed": true,
+      "detail": "found=GO_BUILDER_IMAGE,GATEWAY_RUNTIME_IMAGE,REDIS_IMAGE,JUDGE0_IMAGE,JUDGE0_POSTGRES_IMAGE"
+    },
+    {
+      "name": "no floating image tag",
+      "passed": true,
+      "detail": "all runtime and build image declarations require operator-supplied sha256 digests"
+    },
+    {
+      "name": "control networks are internal",
+      "passed": true,
+      "detail": "control and sandbox-control are internal"
+    },
+    {
+      "name": "gateway binds loopback only",
+      "passed": true,
+      "detail": "gateway is not published on all interfaces"
+    },
+    {
+      "name": "gateway has read-only and dropped capabilities",
+      "passed": true,
+      "detail": "gateway filesystem and Linux capabilities are restricted"
+    },
+    {
+      "name": "gateway has no-new-privileges",
+      "passed": true,
+      "detail": "gateway cannot gain privileges"
+    },
+    {
+      "name": "sandbox network is disabled by configuration",
+      "passed": true,
+      "detail": "Judge0 server and worker disable network enablement"
+    },
+    {
+      "name": "no business host directories are mounted",
+      "passed": true,
+      "detail": "only named volumes are present"
+    },
+    {
+      "name": "privileged is limited to the reviewed worker",
+      "passed": true,
+      "detail": "only Judge0 worker requires privileged setup"
+    },
+    {
+      "name": "resource ceilings are declared",
+      "passed": true,
+      "detail": "gateway limits are explicit"
+    },
+    {
+      "name": "privileged worker has aggregate resource ceilings",
+      "passed": true,
+      "detail": "the privileged execution worker is bounded by memory, CPU and process count"
+    },
+    {
+      "name": "only the loopback gateway is host-published",
+      "passed": true,
+      "detail": "Judge0, Redis and PostgreSQL have no host-published ports"
+    },
+    {
+      "name": "Docker control socket is not mounted",
+      "passed": true,
+      "detail": "sandbox stack has no Docker daemon socket mount"
+    },
+    {
+      "name": "example files contain no populated secrets",
+      "passed": true,
+      "detail": "only blank secret placeholders are retained"
+    },
+    {
+      "name": "Judge gateway protocol and Redis tests",
+      "passed": true,
+      "detail": "ok  \tcareerlab/server/internal/judgegateway\t3.205s"
+    },
+    {
+      "name": "Judge gateway static analysis",
+      "passed": true,
+      "detail": "passed"
+    },
+    {
+      "name": "docker daemon available for live isolation acceptance",
+      "passed": false,
+      "detail": "docker server unavailable; live sandbox checks remain external"
+    }
+  ],
+  "scope": "Compose and secret-template preflight only; no candidate code was executed by this script"
+}

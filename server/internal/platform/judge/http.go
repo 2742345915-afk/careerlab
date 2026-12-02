@@ -12,6 +12,10 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 )
 
 type HTTP struct {
@@ -86,6 +90,8 @@ func safeToken(token string) bool {
 }
 
 func (h *HTTP) do(ctx context.Context, method, path string, body any, out any) error {
+	ctx, span := otel.Tracer("careerlab/judge-client").Start(ctx, "judge.gateway."+strings.ToLower(method), trace.WithSpanKind(trace.SpanKindClient))
+	defer span.End()
 	var data []byte
 	var err error
 	if body != nil {
@@ -102,6 +108,7 @@ func (h *HTTP) do(ctx context.Context, method, path string, body any, out any) e
 	}
 	req.Header.Set("Authorization", "Bearer "+h.token)
 	req.Header.Set("Content-Type", "application/json")
+	otel.GetTextMapPropagator().Inject(ctx, propagation.HeaderCarrier(req.Header))
 	if spec, ok := body.(ExecutionSpec); ok {
 		req.Header.Set("Idempotency-Key", spec.IdempotencyKey)
 	}

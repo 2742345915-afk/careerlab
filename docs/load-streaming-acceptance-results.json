@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-11-14T06:10:26.972Z",
+  "status": "passed",
+  "storage": "mysql",
+  "schema": "dedicated *_load_test",
+  "redis": true,
+  "model": "explicit synthetic provider; no external model",
+  "clients": 20,
+  "syntheticProviderLatencyMs": 10000,
+  "activeLoopDurationMs": 315153,
+  "sustainedMs": 315184,
+  "sustainedMsIncludesCleanup": true,
+  "totalElapsedMs": 318438,
+  "peakProviderConcurrency": 20,
+  "completedStreams": 450,
+  "providerCalls": 450,
+  "remainingProviderRequests": 0,
+  "ordinaryHttp": {
+    "count": 1820,
+    "p95Ms": 1042,
+    "p99Ms": 1313
+  },
+  "generation": {
+    "count": 450,
+    "p95Ms": 14076,
+    "p99Ms": 17775
+  },
+  "failures": [],
+  "processesStopped": true,
+  "limitations": [
+    "HTTP and synthetic structured completions; not real provider streaming latency or quality",
+    "No browser, Judge execution, deployment or multi-machine capacity claim",
+    "Single local development machine and transitional core transaction adapter"
+  ]
+}

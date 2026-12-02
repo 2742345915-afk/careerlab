@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "completedAt": "2026-11-14T18:18:59.217Z",
+  "storage": "mysql",
+  "redis": true,
+  "scope": "Real local Go+BFF HTTP with real MySQL and isolated Redis test database; per-user encrypted BYOK configuration, key isolation/rotation/deletion and eight explicit local Agent provider roles. Provider URL override exists only in the explicitly selected Go test binary. No external model, no Judge, no browser.",
+  "checks": [
+    {
+      "name": "BFF cookie forwarding, authentication, Origin and internal-service boundary",
+      "status": "passed"
+    },
+    {
+      "name": "User credential required before a run is created; configured global environment key cannot enable AI and internal credentials require both session and service identity",
+      "status": "passed"
+    },
+    {
+      "name": "Per-user BYOK configuration exposes redacted metadata only; two accounts use distinct credentials, rotation rejects stale versions, deletion blocks new AI, and the other account remains configured",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit per-request JD consent, source-exact AI proposal, replay and separate human confirmation with real MySQL",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit Resume and Plan Agent provider fixtures persist source-bound proposals, replay without another call and require user confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "Private MySQL original attachment crosses BFF with idempotent upload, owner metadata and safe download headers; deletion tombstone blocks resurrection and preserves corrected text",
+      "status": "passed"
+    },
+    {
+      "name": "Input classification uses explicit/rule priority, minimal provider text, formal restrictions and version checks; uncertain and FINISH suggestions require confirmation and never mutate interview",
+      "status": "passed"
+    },
+    {
+      "name": "Formal CLARIFY crosses real Go+BFF and isolated provider fixture with question-only input, preserves independent answers/flow, and replays a complete interview without another call; formal HINT denied",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit upstream SSE provider fixture → tentative question deltas → LangGraph validation → Go commit → persisted citation/done; replay avoids duplicate model call",
+      "status": "passed"
+    },
+    {
+      "name": "Cancel during provider fixture blocks a stale question while retaining the saved answer",
+      "status": "passed"
+    },
+    {
+      "name": "Report Agent fixture persists cited dimensions, keeps missing groups null, replays the same assessment and creates exactly one explicitly accepted task",
+      "status": "passed"
+    },
+    {
+      "name": "Training HINT persists assistance provenance through real Go+BFF/provider fixture without answering/advancing; exact replay and changed-kind conflicts avoid another provider call",
+      "status": "passed"
+    },
+    {
+      "name": "Removing a key fails an already accepted generation run while retaining the answer; deterministic intent and replay of persisted review remain available without calling AI",
+      "status": "passed"
+    }
+  ],
+  "modelFixtureCalls": 13,
+  "fixtureRoles": {
+    "careerlab_resume_analysis": 2,
+    "careerlab_job_requirements": 1,
+    "careerlab_interview_plan": 1,
+    "careerlab_interview_decision": 4,
+    "careerlab_input_intent": 2,
+    "careerlab_question_clarification": 1,
+    "careerlab_review": 1,
+    "careerlab_training_assistance": 1
+  },
+  "fixtureCredentialAccounts": {
+    "secondary": 1,
+    "primary": 12
+  },
+  "generationTimings": [
+    {
+      "requestId": "fixture-first-question",
+      "timeoutMs": 30000,
+      "firstDeltaMs": 158,
+      "totalMs": 232,
+      "status": "done"
+    },
+    {
+      "requestId": "fixture-saved-answer",
+      "timeoutMs": 30000,
+      "firstDeltaMs": 162,
+      "totalMs": 233,
+      "status": "done"
+    },
+    {
+      "requestId": "fixture-cancel-request",
+      "timeoutMs": 30000,
+      "firstDeltaMs": 226,
+      "totalMs": 306,
+      "status": "error"
+    },
+    {
+      "requestId": "fixture-training-question",
+      "timeoutMs": 30000,
+      "firstDeltaMs": 156,
+      "totalMs": 230,
+      "status": "done"
+    }
+  ],
+  "processStopped": true
+}

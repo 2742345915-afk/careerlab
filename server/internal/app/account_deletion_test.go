@@ -130,7 +130,7 @@ func TestMySQLAccountDeletionClearsModulesInOneTransaction(t *testing.T) {
 	if err = q.LockCoreState(ctx); err != nil {
 		t.Fatal(err)
 	}
-	before, err := readCore(ctx, q)
+	before, err := readCore(ctx, tx, q)
 	if err != nil {
 		t.Fatal(err)
 	}

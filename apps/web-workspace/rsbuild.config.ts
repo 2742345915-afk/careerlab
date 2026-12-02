@@ -1,7 +1,8 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
+const desktopBuild = process.env.CAREERLAB_DESKTOP_BUILD === '1';
 export default defineConfig({
-  output: { assetPrefix: 'auto' }, plugins: [pluginReact()], html: { title: 'CareerLab · 工作空间' },
+  output: { assetPrefix: desktopBuild ? '/remotes/workspace/' : 'auto' }, plugins: [pluginReact()], html: { title: 'CareerLab · 工作空间' },
   server: { host: '127.0.0.1', port: 3002, strictPort: true, headers: { 'Access-Control-Allow-Origin': 'http://localhost:3001' }, proxy: { '/api': { target: 'http://127.0.0.1:3000', changeOrigin: false } } },
   dev: { assetPrefix: 'http://localhost:3002/', lazyCompilation: false },
   // Use Rsbuild's Federation integration so remote chunks and HMR stay coherent.

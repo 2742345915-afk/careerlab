@@ -10,3 +10,4 @@ verifyDepsBeforeRun: false
 allowBuilds:
   esbuild: true
   core-js: false
+  electron: true

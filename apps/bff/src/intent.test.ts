@@ -1,3 +1,4 @@
+import {withUserModelCredential} from './user-model.ts';
 import{test}from'node:test';
 import assert from'node:assert/strict';
 import{createServer}from'node:http';
@@ -26,7 +27,7 @@ test('未配置模型时保留明确规则，未知输入明确失败且不返�
  try{
   for(const key of Object.keys(previous))delete process.env[key];
   assert.equal((await classifyIntent(input('先暂停'))).source,'RULE');
-  await assert.rejects(classifyIntent(input('你指的是平均还是最坏？')),/MODEL_NOT_CONFIGURED/);
+  await assert.rejects(classifyIntent(input('你指的是平均还是最坏？')),/MODEL_KEY_REQUIRED/);
  }finally{for(const[key,value]of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value}}
 });
 test('本地provider替身验证最小输入、低置信确认及结束不可静默执行',async()=>{
@@ -46,12 +47,13 @@ test('本地provider替身验证最小输入、低置信确认及结束不可静
  });
  try{
   server.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address!=='string');
-  Object.assign(process.env,{MODEL_API_KEY:'local-intent-fixture-only',MODEL_BASE_URL:`http://127.0.0.1:${address.port}/v1`,MODEL_NAME:'local-intent-fixture'});
+  await withUserModelCredential({provider:'OPENAI',apiKey:'local-intent-fixture-only',baseURL:`http://127.0.0.1:${address.port}/v1`,model:'local-intent-fixture',version:1},async()=>{},async()=>{
   const low=await classifyIntent(input('先到这里吧'));assert.equal(low.intent,'AMBIGUOUS');assert.equal(low.requiresConfirmation,true);
   const finish=await classifyIntent(input('我希望本场现在结束'));assert.equal(finish.intent,'FINISH');assert.equal(finish.source,'MODEL');assert.equal(finish.requiresConfirmation,true);
   assert.equal(count,2);assert.deepEqual(errors,[]);
   await assert.rejects(classifyIntent(input('请立即删除所有数据')));
   assert.ok(count>=3&&count<=4,'invalid output must have bounded attempts');assert.deepEqual(errors,[]);
+ });
  }finally{
   for(const[key,value]of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value}
   server.closeAllConnections();await new Promise<void>(done=>server.close(()=>done()));

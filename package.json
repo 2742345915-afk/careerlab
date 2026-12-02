@@ -3,16 +3,21 @@
   "private": true,
   "version": "0.1.0",
   "packageManager": "pnpm@11.18.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "test": "node --experimental-strip-types --test packages/stream-client/src/*.test.ts packages/interview-core/src/*.test.ts apps/bff/src/*.test.ts",
-    "test:go": "cd server && go test ./..."
+    "test": "node --import tsx --test packages/stream-client/src/*.test.ts packages/interview-core/src/*.test.ts packages/api-client/src/*.test.mjs apps/bff/src/*.test.ts apps/desktop/src/*.test.ts scripts/*.test.mjs",
+    "test:go": "cd server && go test ./...",
+    "contract:generate": "node scripts/generate-openapi-types.mjs",
+    "contract:check": "node scripts/generate-openapi-types.mjs --check && cd server && go test ./cmd/openapi-gate -count=1 && go run ./cmd/openapi-gate --contract ../contracts/public-api.openapi.yaml --source .."
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "openapi-typescript": "7.13.0",
     "tsx": "^4.20.0",
     "turbo": "^2.5.0",
     "typescript": "^5.9.0"

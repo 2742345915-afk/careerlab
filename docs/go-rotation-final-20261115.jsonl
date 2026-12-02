@@ -1,0 +1,8 @@
+{"Time":"2026-11-15T06:48:41.0074934+08:00","Action":"start","Package":"careerlab/server/internal/modules/modelcredential"}
+{"Time":"2026-11-15T06:48:43.3982677+08:00","Action":"run","Package":"careerlab/server/internal/modules/modelcredential","Test":"TestMySQLRotateAllPreservesVersionsAndSkipsTombstones"}
+{"Time":"2026-11-15T06:48:43.3982677+08:00","Action":"output","Package":"careerlab/server/internal/modules/modelcredential","Test":"TestMySQLRotateAllPreservesVersionsAndSkipsTombstones","Output":"=== RUN   TestMySQLRotateAllPreservesVersionsAndSkipsTombstones\n","OutputType":"frame"}
+{"Time":"2026-11-15T06:48:44.5405682+08:00","Action":"output","Package":"careerlab/server/internal/modules/modelcredential","Test":"TestMySQLRotateAllPreservesVersionsAndSkipsTombstones","Output":"--- PASS: TestMySQLRotateAllPreservesVersionsAndSkipsTombstones (1.14s)\n","OutputType":"frame"}
+{"Time":"2026-11-15T06:48:44.5405682+08:00","Action":"pass","Package":"careerlab/server/internal/modules/modelcredential","Test":"TestMySQLRotateAllPreservesVersionsAndSkipsTombstones","Elapsed":1.14}
+{"Time":"2026-11-15T06:48:44.5405682+08:00","Action":"output","Package":"careerlab/server/internal/modules/modelcredential","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-15T06:48:44.5424788+08:00","Action":"output","Package":"careerlab/server/internal/modules/modelcredential","Output":"ok  \tcareerlab/server/internal/modules/modelcredential\t3.535s\n"}
+{"Time":"2026-11-15T06:48:44.5424788+08:00","Action":"pass","Package":"careerlab/server/internal/modules/modelcredential","Elapsed":3.535}

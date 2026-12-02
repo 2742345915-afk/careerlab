@@ -17,4 +17,8 @@
 5. 分别实际提交 Go/JS 正确解、错解、语法错误、异常、死循环、内存/进程/文件/输出膨胀、读宿主文件、访问内网/公网、打印输入等用例。检查资源回收、网络拒绝、隐藏输出隔离、容器/VM边界和日志。再验证中断、重启、重复提交、晚到结果与业务报告所选 attempt 固定。
 6. 隔离与业务真实闭环都通过后，才配置业务 `JUDGE_URL`、`JUDGE_TOKEN`、`JUDGE_GO_RUNTIME` 与 `JUDGE_JS_RUNTIME`。此仓库不能代替该部署的安全审核记录。
 
-可在当前机器执行的检查是 `go test ./internal/judgegateway`、`go build ./cmd/judge-gateway`。其中 httptest 明确为 Judge0 HTTP 协议替身，只验证固定驱动、资源字段、比较和隐藏输出边界，未执行候选代码。
+可在当前机器执行 `node scripts/judge-isolation-preflight.mjs`。它会逐项检查 Compose 静态安全约束、样例密钥占位符，并运行 `go test ./internal/judgegateway -count=1` 与 `go vet ./internal/judgegateway`，将证据写入 `docs/judge-isolation-preflight.json`。如果 Docker daemon 不可用，结果会是 `blocked_external`，而不是通过。此脚本不启动 Compose，也不执行候选代码。
+
+其中 httptest 明确为 Judge0 HTTP 协议替身，只验证固定驱动、资源字段、比较和隐藏输出边界。实际执行验收仍须在前述独立 Linux VM/节点运行：正确解、错解、编译/运行错误、死循环、内存/进程/文件/输出上限、宿主文件读取和网络访问攻击，并检查重启、重复受理、回执和日志。通过后应把逐场景结果、镜像摘要、内核/隔离配置、运行时 ID/名称及审查人记录归档，再配置业务 `JUDGE_URL`。
+
+网关启动配置会拒绝远程明文 HTTP Judge0 地址、URL 内嵌凭据、查询参数和片段；只有 loopback 测试端点或隔离 Compose 内的 `judge0-server` 可使用 HTTP。部署文件也为特权 worker 限制总内存、CPU 和 PID 数量；这些容器级上限不能替代在隔离 VM 上的逃逸与拒网实测。

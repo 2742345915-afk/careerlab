@@ -16,7 +16,11 @@ import (
 
 	"careerlab/server/internal/platform/judge"
 	"careerlab/server/internal/platform/outbox"
+	"careerlab/server/internal/platform/telemetry"
 	"github.com/redis/go-redis/v9"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/propagation"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 )
 
 // The Redis dependency is real. The HTTP endpoint is an explicit Judge0
@@ -29,9 +33,11 @@ func TestRedisDurableTokensRestartAndAmbiguousSubmission(t *testing.T) {
 	var mu sync.Mutex
 	submits := 0
 	outputs := map[string]string{}
+	judgeTraceparents := []string{}
 	external := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		mu.Lock()
 		defer mu.Unlock()
+		judgeTraceparents = append(judgeTraceparents, r.Header.Get("traceparent"))
 		if r.Method == "POST" {
 			var input struct {
 				Stdin string `json:"stdin"`
@@ -67,6 +73,16 @@ func TestRedisDurableTokensRestartAndAmbiguousSubmission(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
+	provider := sdktrace.NewTracerProvider()
+	previousProvider := otel.GetTracerProvider()
+	previousPropagator := otel.GetTextMapPropagator()
+	otel.SetTracerProvider(provider)
+	otel.SetTextMapPropagator(propagation.TraceContext{})
+	t.Cleanup(func() {
+		_ = provider.Shutdown(context.Background())
+		otel.SetTracerProvider(previousProvider)
+		otel.SetTextMapPropagator(previousPropagator)
+	})
 	if err = g.db.Ping(ctx).Err(); err != nil {
 		t.Fatal("real Redis test dependency unavailable")
 	}
@@ -90,8 +106,9 @@ func TestRedisDurableTokensRestartAndAmbiguousSubmission(t *testing.T) {
 		r := httptest.NewRequest("POST", "/v1/executions", bytes.NewReader(body))
 		r.Header.Set("Authorization", "Bearer "+cfg.Token)
 		r.Header.Set("Idempotency-Key", in.IdempotencyKey)
+		r.Header.Set("traceparent", "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01")
 		w := httptest.NewRecorder()
-		current.Handler().ServeHTTP(w, r)
+		telemetry.HTTPMiddleware(current.Handler()).ServeHTTP(w, r)
 		return w
 	}
 	first := post(g, spec)
@@ -103,6 +120,14 @@ func TestRedisDurableTokensRestartAndAmbiguousSubmission(t *testing.T) {
 	}
 	_ = json.Unmarshal(first.Body.Bytes(), &accepted)
 	tokens = append(tokens, accepted.Token)
+	stored, err := g.db.Get(ctx, "careerlab:judge:job:"+accepted.Token).Bytes()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var storedJob record
+	if json.Unmarshal(stored, &storedJob) != nil || !telemetry.ValidTraceparent(storedJob.Traceparent) || !strings.HasPrefix(storedJob.Traceparent, "00-4bf92f3577b34da6a3ce929d0e0e4736-") || strings.HasSuffix(storedJob.Traceparent, "-00f067aa0ba902b7-01") {
+		t.Fatalf("Redis record did not persist the request's server trace context: %q", storedJob.Traceparent)
+	}
 	second := post(g, spec)
 	if second.Code != 202 || second.Body.String() != first.Body.String() {
 		t.Fatal("same request did not replay durable token")
@@ -135,6 +160,18 @@ func TestRedisDurableTokensRestartAndAmbiguousSubmission(t *testing.T) {
 	if job.Result.Outcome != "PASSED" || job.Result.PassedCount != 3 || job.Result.ResultHash == "" || job.Spec.Code != "" || submits != 3 {
 		t.Fatalf("restart did not preserve one external submission per input: outcome=%s passed=%d submits=%d", job.Result.Outcome, job.Result.PassedCount, submits)
 	}
+	mu.Lock()
+	for _, traceparent := range judgeTraceparents {
+		if !telemetry.ValidTraceparent(traceparent) || !strings.HasPrefix(traceparent, "00-4bf92f3577b34da6a3ce929d0e0e4736-") || strings.HasSuffix(traceparent, "-00f067aa0ba902b7-01") {
+			mu.Unlock()
+			t.Fatalf("Judge0 did not receive a child traceparent: %q", traceparent)
+		}
+	}
+	if len(judgeTraceparents) < 6 {
+		mu.Unlock()
+		t.Fatalf("expected traceparent on submit and poll requests, got %d calls", len(judgeTraceparents))
+	}
+	mu.Unlock()
 	// Simulate only the owned durable state left by a crash during submit.
 	job = record{Spec: spec, Result: baseResult(spec), Phase: "SUBMITTING", CreatedAt: time.Now().UTC()}
 	data, _ = json.Marshal(job)

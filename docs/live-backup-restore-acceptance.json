@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "temporaryArtifactsRemovedAfterVerification": true,
+  "scope": "isolated MySQL acceptance instance only",
+  "source": "127.0.0.1:3311/careerlab_test",
+  "target": "127.0.0.1:3311/careerlab_backup_restore_20261115_test",
+  "backup": {
+    "manifest": "C:/Users/lin/AppData/Local/Temp/careerlab-v1-isolated-acceptance-20261115/backup-restore-acceptance/careerlab-mysql-2026-11-14T18-24-13-218Z.json",
+    "sql": "C:/Users/lin/AppData/Local/Temp/careerlab-v1-isolated-acceptance-20261115/backup-restore-acceptance/careerlab-mysql-2026-11-14T18-24-13-218Z.sql",
+    "bytes": 270251,
+    "sha256": "16a4ebe2f225d662bf62bc8c676ee0ab79ca90488d228d7b55df671e96bb43b0"
+  },
+  "checks": {
+    "dryRun": "passed",
+    "apply": "passed",
+    "sourceTableCount": 47,
+    "restoredTableCount": 47,
+    "tableNamesMatch": true,
+    "tableRowCountMismatches": 0,
+    "sourceViewCount": 0,
+    "restoredViewCount": 0,
+    "probeTable": "acceptance_backup_probe_20261115",
+    "probeRowCount": 3,
+    "probeRowsMatch": true
+  },
+  "commands": [
+    "mysql --protocol=tcp -h 127.0.0.1 -P 3311 -u root careerlab_test -e \"CREATE TABLE acceptance_backup_probe_20261115 ...; INSERT INTO acceptance_backup_probe_20261115 ...;\"",
+    "node scripts/backup-careerlab.mjs --output-dir <isolated-backup-directory>",
+    "node scripts/restore-careerlab.mjs --manifest <manifest> --target-database careerlab_backup_restore_20261115_test",
+    "node scripts/restore-careerlab.mjs --manifest <manifest> --target-database careerlab_backup_restore_20261115_test --apply",
+    "mysql --protocol=tcp -h 127.0.0.1 -P 3311 -u root -e \"compare source and restored table names, row counts, and probe rows\""
+  ],
+  "limitations": [
+    "This is an isolated local MySQL rehearsal and is not evidence of production restore permissions or disaster recovery readiness.",
+    "The synthetic probe and restored database must be removed during final temporary-environment cleanup."
+  ]
+}

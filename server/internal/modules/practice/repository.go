@@ -11,6 +11,7 @@ import (
 
 	"careerlab/server/internal/modules/account"
 	"careerlab/server/internal/platform/outbox"
+	"careerlab/server/internal/platform/telemetry"
 )
 
 type Service struct {
@@ -75,21 +76,41 @@ func (s *Service) Get(ctx context.Context, actor, id string) (*Session, error) {
 	return result, nil
 }
 
-func (s *Service) List(ctx context.Context, actor string) ([]Session, error) {
-	rows, err := s.Pool.QueryContext(ctx, `SELECT `+sessionColumns+` FROM practice_sessions s WHERE s.organizer_id=? OR (s.visibility='PUBLIC' AND s.status<>'DRAFT') OR EXISTS(SELECT 1 FROM practice_registrations r WHERE r.session_id=s.id AND r.user_id=?) ORDER BY s.starts_at DESC LIMIT 100`, actor, actor)
+func (s *Service) ListPage(ctx context.Context, actor string, cursor *sessionCursor, limit int) ([]Session, bool, error) {
+	query := `SELECT ` + sessionColumns + ` FROM practice_sessions s WHERE (s.organizer_id=? OR (s.visibility='PUBLIC' AND s.status<>'DRAFT') OR EXISTS(SELECT 1 FROM practice_registrations r WHERE r.session_id=s.id AND r.user_id=?))`
+	args := []any{actor, actor}
+	if cursor != nil {
+		query += ` AND (s.starts_at<? OR (s.starts_at=? AND s.id<?))`
+		args = append(args, cursor.StartsAt, cursor.StartsAt, cursor.ID)
+	}
+	query += ` ORDER BY s.starts_at DESC,s.id DESC LIMIT ?`
+	args = append(args, limit+1)
+	rows, err := s.Pool.QueryContext(ctx, query, args...)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	defer rows.Close()
 	items := []Session{}
 	for rows.Next() {
 		entry, err := scanSession(rows)
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		items = append(items, *entry)
 	}
-	return items, rows.Err()
+	if err = rows.Err(); err != nil {
+		return nil, false, err
+	}
+	more := len(items) > limit
+	if more {
+		items = items[:limit]
+	}
+	return items, more, nil
+}
+
+func (s *Service) List(ctx context.Context, actor string) ([]Session, error) {
+	items, _, err := s.ListPage(ctx, actor, nil, 100)
+	return items, err
 }
 
 // command locks the request before the aggregate. Every mutation then acquires
@@ -156,13 +177,8 @@ func (s *Service) command(ctx context.Context, actor, requestID, action string, 
 }
 
 func trace(ctx context.Context) string {
-	if v, ok := ctx.Value(traceKey{}).(string); ok {
-		return v
-	}
-	return ""
+	return telemetry.TraceID(ctx)
 }
-
-type traceKey struct{}
 
 func event(ctx context.Context, tx *sql.Tx, recipient, kind, id string, version int) error {
 	return outbox.Enqueue(ctx, tx, recipient, kind, id, version, trace(ctx))

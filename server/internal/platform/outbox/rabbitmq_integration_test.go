@@ -10,6 +10,7 @@ import (
 
 	"careerlab/server/internal/platform/message"
 	_ "github.com/go-sql-driver/mysql"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func TestMySQLRabbitMQPublishConsumeAndDuplicateDelivery(t *testing.T) {
@@ -42,11 +43,15 @@ func TestMySQLRabbitMQPublishConsumeAndDuplicateDelivery(t *testing.T) {
 		t.Fatal(err)
 	}
 	event := Event{ID: eventID, Aggregate: aggregate, Version: 1, Type: "PRACTICE_CONFIRMED", Recipient: owner, Payload: json.RawMessage(`{}`), CreatedAt: time.Now().UTC()}
+	traceID, _ := trace.TraceIDFromHex("4bf92f3577b34da6a3ce929d0e0e4736")
+	spanID, _ := trace.SpanIDFromHex("00f067aa0ba902b7")
+	traceCtx := trace.ContextWithSpanContext(ctx, trace.NewSpanContext(trace.SpanContextConfig{TraceID: traceID, SpanID: spanID, TraceFlags: trace.FlagsSampled}))
+	event.Traceparent = "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err = Enqueue(ctx, tx, owner, event.Type, aggregate, event.Version, ""); err != nil {
+	if err = Enqueue(traceCtx, tx, owner, event.Type, aggregate, event.Version, ""); err != nil {
 		_ = tx.Rollback()
 		t.Fatal(err)
 	}
@@ -57,6 +62,10 @@ func TestMySQLRabbitMQPublishConsumeAndDuplicateDelivery(t *testing.T) {
 	event.ID = eventID
 	if err = tx.Commit(); err != nil {
 		t.Fatal(err)
+	}
+	var storedTraceparent string
+	if err = db.QueryRowContext(ctx, `SELECT traceparent FROM platform_outbox WHERE event_id=?`, eventID).Scan(&storedTraceparent); err != nil || storedTraceparent != event.Traceparent {
+		t.Fatalf("outbox did not persist full traceparent %q: %v", storedTraceparent, err)
 	}
 	workerCtx, stopWorker := context.WithCancel(ctx)
 	done := make(chan error, 1)

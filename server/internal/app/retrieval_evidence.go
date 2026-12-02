@@ -19,6 +19,10 @@ type EvidencePackage struct {
 	Scope            string          `json:"scope"`
 	Purpose          string          `json:"purpose"`
 	Strategy         string          `json:"strategy"`
+	VectorAvailable  bool            `json:"vectorAvailable"`
+	DenseAvailable   bool            `json:"denseAvailable"`
+	Reranked         bool            `json:"reranked"`
+	Degraded         []string        `json:"degraded,omitempty"`
 	Refs             []retrieval.Ref `json:"refs"`
 }
 
@@ -42,9 +46,9 @@ func retrievalScope(i *Interview, role string) string {
 }
 func retrievalQueries(i *Interview, role string) []string {
 	queries := append([]string{}, i.Topics...)
-	if role == "TRAINING" {
+	if role == "TRAINING" || role == "QUESTION" {
 		if q := currentQuestion(i); q != nil {
-			queries = append(queries, q.Text)
+			queries = append([]string{q.Text}, queries...)
 		}
 	}
 	if len(queries) == 0 {
@@ -66,7 +70,7 @@ func retrievalQueries(i *Interview, role string) []string {
 	return out
 }
 func freezeEvidence(ctx context.Context, d *Data, i *Interview, role, scope string) (*EvidencePackage, error) {
-	p := &EvidencePackage{InterviewID: i.ID, InterviewVersion: i.Version, Role: role, Scope: scope, Purpose: "MODEL", Strategy: "MYSQL_FULLTEXT_NGRAM_KEYWORD", Refs: []retrieval.Ref{}}
+	p := &EvidencePackage{InterviewID: i.ID, InterviewVersion: i.Version, Role: role, Scope: scope, Purpose: "MODEL", Strategy: retrieval.Strategy, Refs: []retrieval.Ref{}}
 	if d.sqlTx == nil {
 		return p, nil
 	} // explicit file adapter tests have no knowledge store
@@ -75,14 +79,40 @@ func freezeEvidence(ctx context.Context, d *Data, i *Interview, role, scope stri
 		contentType = "EXPERIENCE"
 	} // coverage inspiration, never scoring truth
 	seen := map[string]bool{}
-	for _, query := range retrievalQueries(i, role) {
+	seenText := map[string]bool{}
+	characters := 0
+	queries := retrievalQueries(i, role)
+	if len(queries) > 1 && retrieval.HasExternalPipeline(ctx) {
+		combined := []rune(strings.Join(queries, "；"))
+		if len(combined) > 300 {
+			combined = combined[:300]
+		}
+		queries = []string{string(combined)}
+	}
+	for _, query := range queries {
 		result, err := retrieval.SearchTx(ctx, d.sqlTx, query, "MODEL", contentType, 4)
 		if err != nil {
 			return nil, retrievalFailure(err)
 		}
+		p.VectorAvailable = p.VectorAvailable || result.VectorAvailable
+		p.DenseAvailable = p.DenseAvailable || result.DenseAvailable
+		p.Reranked = p.Reranked || result.Reranked
+		for _, code := range result.Degraded {
+			found := false
+			for _, old := range p.Degraded {
+				if old == code {
+					found = true
+				}
+			}
+			if !found {
+				p.Degraded = append(p.Degraded, code)
+			}
+		}
 		for _, e := range result.Items {
-			if e.AllowDerived && !seen[e.ID] && len(p.Refs) < 6 {
+			if e.AllowDerived && !seen[e.ID] && !seenText[e.Text] && len(p.Refs) < 6 && characters+len([]rune(e.Text)) <= 6000 {
 				seen[e.ID] = true
+				seenText[e.Text] = true
+				characters += len([]rune(e.Text))
 				ref := retrieval.Reference(e, "MODEL")
 				ref.DerivedUse = true
 				p.Refs = append(p.Refs, ref)
@@ -131,7 +161,7 @@ func addEvidence(ctx context.Context, d *Data, i *Interview, p *EvidencePackage,
 	if err != nil {
 		return err
 	}
-	out["retrievalEvidence"] = map[string]any{"purpose": "MODEL", "role": role, "strategy": "MYSQL_FULLTEXT_NGRAM_KEYWORD", "vectorAvailable": false, "items": items}
+	out["retrievalEvidence"] = map[string]any{"purpose": "MODEL", "role": role, "strategy": p.Strategy, "vectorAvailable": p.VectorAvailable, "denseAvailable": p.DenseAvailable, "reranked": p.Reranked, "degraded": p.Degraded, "items": items}
 	allowed, _ := out["allowedEvidenceIds"].([]string)
 	for _, item := range items {
 		allowed = append(allowed, item.ID)

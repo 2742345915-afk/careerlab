@@ -7,13 +7,13 @@ import {recordModelDetails} from './model-run.ts';
 import {checkModelInput} from './model-input-guard.ts';
 import {OutputParserException} from '@langchain/core/output_parsers';
 import {$ZodError} from 'zod/v4/core';
+import {userModelSettings} from './user-model.ts';
+import {withLocalTokenEstimator} from './model-token-count.ts';
 
 export function schemaFailure(error:unknown){return error instanceof z.ZodError||error instanceof $ZodError||error instanceof OutputParserException;}
 
 export function modelSettings(){
-  const apiKey=process.env.MODEL_API_KEY,baseURL=process.env.MODEL_BASE_URL,model=process.env.MODEL_NAME;
-  if(!apiKey||!baseURL||!model)throw new Error('MODEL_NOT_CONFIGURED');
-  return {apiKey,baseURL,model};
+  return userModelSettings();
 }
 // Each role has its own bounded graph. The graph state is temporary and never
 // substitutes for the stable records committed by Go.
@@ -23,7 +23,7 @@ export async function runStructuredAgent<S extends z.ZodType>(name:string,prompt
   const parameterHash=createHash('sha256').update(JSON.stringify(params)).digest('hex');
   let inputTokens:number|null=null,outputTokens:number|null=null;
   recordModelDetails({model:settings.model,promptVersion,parameterHash,inputTokens,outputTokens});
-  const model=new ChatOpenAI({apiKey:settings.apiKey,configuration:{baseURL:settings.baseURL},model:settings.model,...params,maxRetries:0,timeout:Number(process.env.MODEL_TIMEOUT_MS||120000)});
+  const model=withLocalTokenEstimator(new ChatOpenAI({apiKey:settings.apiKey,configuration:{baseURL:settings.baseURL,fetchOptions:{redirect:'error'}},model:settings.model,...params,maxRetries:0,timeout:Number(process.env.MODEL_TIMEOUT_MS||120000)}));
   const structured=model.withStructuredOutput(schema,{name,includeRaw:true});
   const State=Annotation.Root({result:Annotation<z.output<S>|null>,usage:Annotation<{inputTokens:number;outputTokens:number}>});
   const graph=new StateGraph(State).addNode('validated_generation',async()=>{

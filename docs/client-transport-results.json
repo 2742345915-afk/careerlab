@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-14T06:05:46.115Z",
+  "status": "passed",
+  "scope": "Actual shared API client through running same-origin Shell/BFF HTTP proxy; bodyless GET and unauthorized DELETE avoid empty-JSON parsing errors and retain Headers instance values. No browser execution.",
+  "checks": [
+    "GET health reads real MySQL adapter",
+    "Bodyless DELETE reaches authentication (401), with no JSON Content-Type (previously 400)",
+    "Caller-supplied Headers values are retained"
+  ]
+}

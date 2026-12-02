@@ -7,6 +7,7 @@ import (
 
 	"careerlab/server/internal/modules/catalog"
 	codingmodule "careerlab/server/internal/modules/coding"
+	"careerlab/server/internal/modules/codingprotocol"
 )
 
 // ConfigureJudge is called during bootstrap before requests are served. A nil
@@ -16,9 +17,9 @@ func (s *Server) ConfigureJudge(service *codingmodule.Service) { s.judge = servi
 
 func (s *Server) JudgeConfigured() bool { return s.judge != nil }
 
-func (s *Server) judgeAttempt(requestID, language, kind string) Attempt {
+func (s *Server) judgeAttempt(requestID, language, kind, problemID string) Attempt {
 	if s.judge != nil {
-		return s.judge.NewAttempt(requestID, language, kind)
+		return s.judge.NewAttemptForProblem(requestID, language, kind, problemID)
 	}
 	return unavailableJudgeAttempt(requestID)
 }
@@ -33,10 +34,12 @@ type submissionInput struct {
 
 func (s *Server) codingRoutes() {
 	s.route("GET /api/v1/problems/{id}", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
-		if r.PathValue("id") != "original-missing-integer" {
+		problemID := r.PathValue("id")
+		definition, ok := codingprotocol.Lookup(problemID)
+		if !ok {
 			return nil, fail(404, "NOT_FOUND", "题目不存在")
 		}
-		problem := originalProblem()
+		problem := publicProblem(definition)
 		versionID := r.URL.Query().Get("version")
 		if versionID == "" && s.Pool() != nil {
 			published, err := catalog.ActiveProblemTx(r.Context(), d.sqlTx)
@@ -45,8 +48,8 @@ func (s *Server) codingRoutes() {
 			}
 			versionID = published.ID
 		}
-		if versionID != "" && versionID != "problem-v1" {
-			config, err := catalog.ResolveProblemTx(r.Context(), d.sqlTx, versionID)
+		if versionID != "" && versionID != definition.Version {
+			config, err := catalog.ResolveProblemByIDTx(r.Context(), d.sqlTx, versionID, problemID)
 			if err != nil {
 				return nil, fail(404, "PROBLEM_VERSION_UNAVAILABLE", "题目版本不可用")
 			}
@@ -54,6 +57,8 @@ func (s *Server) codingRoutes() {
 			problem["title"] = config.Title
 			problem["rightsHolder"] = config.RightsHolder
 			problem["licenseEvidence"] = config.LicenseEvidence
+			problem["topics"] = config.Topics
+			problem["difficulty"] = config.Difficulty
 		}
 		if s.judge != nil {
 			problem["runtimeVersions"] = s.judge.RuntimeVersions()
@@ -127,7 +132,7 @@ func (s *Server) codingRoutes() {
 			if err = codingWritable(i, b); err != nil {
 				return nil, err
 			}
-			existing.Attempts = append(existing.Attempts, s.judgeAttempt(b.RequestID, b.Language, b.Kind))
+			existing.Attempts = append(existing.Attempts, s.judgeAttempt(b.RequestID, b.Language, b.Kind, i.ProblemID))
 			return withStatus(http.StatusCreated, existing), nil
 		}
 		if submissionIDIsValid(submissionID) == "" {
@@ -136,7 +141,7 @@ func (s *Server) codingRoutes() {
 		if err = codingWritable(i, b); err != nil {
 			return nil, err
 		}
-		sub := &Submission{ID: submissionID, OwnerID: u.ID, InterviewID: i.ID, RequestID: b.RequestID, Kind: b.Kind, ProblemID: i.ProblemID, ProblemVersion: i.ProblemVersion, Language: b.Language, Code: b.Code, Hash: codeHash, Attempts: []Attempt{s.judgeAttempt(b.RequestID, b.Language, b.Kind)}, CreatedAt: time.Now().UTC()}
+		sub := &Submission{ID: submissionID, OwnerID: u.ID, InterviewID: i.ID, RequestID: b.RequestID, Kind: b.Kind, ProblemID: i.ProblemID, ProblemVersion: i.ProblemVersion, Language: b.Language, Code: b.Code, Hash: codeHash, Attempts: []Attempt{s.judgeAttempt(b.RequestID, b.Language, b.Kind, i.ProblemID)}, CreatedAt: time.Now().UTC()}
 		d.Submissions[sub.ID] = sub
 		return withStatus(http.StatusCreated, sub), nil
 	})
@@ -180,13 +185,21 @@ func codingWritable(i *Interview, b submissionInput) error {
 }
 
 func originalProblem() map[string]any {
+	definition, _ := codingprotocol.Lookup(catalog.OriginalProblem)
+	return publicProblem(definition)
+}
+
+func publicProblem(definition codingprotocol.Definition) map[string]any {
+	examples := make([]map[string]any, 0, len(definition.Examples))
+	for _, example := range definition.Examples {
+		examples = append(examples, map[string]any{"input": example.Input, "output": example.Output})
+	}
 	return map[string]any{
-		"id": "original-missing-integer", "version": "problem-v1", "title": "找到缺失的最小非负整数",
-		"statement":       "给定一个包含非负整数的数组，返回没有出现在数组中的最小非负整数。输入可以为空，也可以包含重复值。请独立实现函数，并说明时间与空间复杂度。",
-		"constraints":     []string{"0 ≤ nums.length ≤ 100000", "0 ≤ nums[i] ≤ 1000000", "允许修改输入；请在解释中说明"},
-		"examples":        []map[string]any{{"input": []int{0, 2, 2, 4}, "output": 1}, {"input": []int{1, 2, 3}, "output": 0}, {"input": []int{}, "output": 0}},
-		"templates":       map[string]string{"GO": "func missingInteger(nums []int) int {\n    // 在此独立实现\n    return 0\n}", "JAVASCRIPT": "function missingInteger(nums) {\n  // 在此独立实现\n  return 0;\n}"},
-		"license":         "本项目原创开发示例题；未接入 Hot 100。代码提交会保存快照，执行设施未配置时不会伪造测试结果。",
+		"id": definition.ID, "version": definition.Version, "title": definition.Title, "statement": definition.Statement,
+		"constraints": definition.Constraints, "examples": examples,
+		"templates": map[string]string{"GO": definition.GoTemplate, "JAVASCRIPT": definition.JavaScriptTemplate},
+		"topics":    definition.Topics, "difficulty": definition.Difficulty,
+		"license":         "本项目原创开发题；不包含第三方题库。代码提交会保存快照，执行设施未配置时不会伪造测试结果。",
 		"runtimeVersions": map[string]string{"GO": "unconfigured", "JAVASCRIPT": "unconfigured"},
 	}
 }

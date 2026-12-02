@@ -65,6 +65,7 @@ services:
     depends_on: [judge0-db, judge0-redis]
     mem_limit: 2g
     cpus: 2
+    pids_limit: 256
     networks: [sandbox-control]
   judge0-db:
     profiles: [isolated-node-reviewed]

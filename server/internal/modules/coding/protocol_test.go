@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"careerlab/server/internal/modules/codingprotocol"
 	"careerlab/server/internal/platform/judge"
 )
 
@@ -47,5 +48,23 @@ func TestFrozenProtocolAndRestrictedResultValidation(t *testing.T) {
 	}
 	if strings.Contains(string(public), "driver") || strings.Contains(string(public), "tests") || strings.Contains(string(public), "externalToken") {
 		t.Fatal("private execution protocol in public attempt")
+	}
+}
+
+func TestEveryRegisteredProblemBuildsFrozenGoAndJavaScriptSpecs(t *testing.T) {
+	service := &Service{options: Options{GoRuntimeVersion: "go-test-image-sha256", JavaScriptRuntimeVersion: "node-test-image-sha256"}}
+	for _, definition := range codingprotocol.All() {
+		for _, language := range []string{"GO", "JAVASCRIPT"} {
+			code, ok := definition.Template(language)
+			if !ok { t.Fatalf("%s missing %s template", definition.ID, language) }
+			hash := sha256.Sum256([]byte(code))
+			sub := submission{ID: "submission-" + definition.ID, Kind: "FORMAL", ProblemID: definition.ID, ProblemVersion: definition.Version, Language: language, Code: code, Hash: hex.EncodeToString(hash[:])}
+			attempt := service.NewAttemptForProblem("request-"+definition.ID, language, "FORMAL", definition.ID)
+			spec, err := specFor(sub, attempt)
+			if err != nil { t.Fatalf("%s/%s: %v", definition.ID, language, err) }
+			if spec.ProtocolVersion != definition.Version || len(spec.Tests) != 3+len(definition.FormalTests) || spec.Limits != definition.Limits {
+				t.Fatalf("%s/%s spec does not match its registry contract: %+v", definition.ID, language, spec)
+			}
+		}
 	}
 }

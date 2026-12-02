@@ -113,9 +113,24 @@ func opaque(owner string) string {
 	return hex.EncodeToString(digest[:])[:20]
 }
 func (s *Service) List(ctx context.Context) ([]Run, error) {
-	rows, err := s.DB.QueryContext(ctx, `SELECT id,owner_id,payload,created_at FROM model_runs ORDER BY created_at DESC LIMIT 200`)
+	items, _, err := s.ListPage(ctx, 200, time.Time{}, "")
+	return items, err
+}
+func (s *Service) ListPage(ctx context.Context, limit int, before time.Time, beforeID string) ([]Run, bool, error) {
+	if limit < 1 || limit > 200 {
+		limit = 50
+	}
+	query := `SELECT id,owner_id,payload,created_at FROM model_runs`
+	args := []any{}
+	if !before.IsZero() && beforeID != "" {
+		query += ` WHERE (created_at < ? OR (created_at = ? AND id < ?))`
+		args = append(args, before.UTC(), before.UTC(), beforeID)
+	}
+	query += ` ORDER BY created_at DESC,id DESC LIMIT ?`
+	args = append(args, limit+1)
+	rows, err := s.DB.QueryContext(ctx, query, args...)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	defer rows.Close()
 	items := []Run{}
@@ -124,15 +139,22 @@ func (s *Service) List(ctx context.Context) ([]Run, error) {
 		var owner string
 		var body []byte
 		if err = rows.Scan(&value.ID, &owner, &body, &value.CreatedAt); err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		if err = json.Unmarshal(body, &value.Input); err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		value.OwnerRef = opaque(owner)
 		items = append(items, value)
 	}
-	return items, rows.Err()
+	if err = rows.Err(); err != nil {
+		return nil, false, err
+	}
+	hasMore := len(items) > limit
+	if hasMore {
+		items = items[:limit]
+	}
+	return items, hasMore, nil
 }
 func New(db *sql.DB, authenticate func(*http.Request) (string, error), token string) http.Handler {
 	mux := http.NewServeMux()

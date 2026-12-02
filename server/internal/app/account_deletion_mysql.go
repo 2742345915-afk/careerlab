@@ -8,6 +8,7 @@ import (
 	"careerlab/server/internal/modules/admin"
 	"careerlab/server/internal/modules/documentfile"
 	"careerlab/server/internal/modules/memory"
+	"careerlab/server/internal/modules/modelcredential"
 	"careerlab/server/internal/modules/practice"
 )
 
@@ -22,6 +23,9 @@ func writeAccountDeletions(ctx context.Context, tx *sql.Tx, before, after Data) 
 	}
 	sort.Strings(owners)
 	for _, owner := range owners {
+		if err := modelcredential.DeleteAccountTx(ctx, tx, owner); err != nil {
+			return err
+		}
 		if err := documentfile.DeleteAccountTx(ctx, tx, owner); err != nil {
 			return err
 		}

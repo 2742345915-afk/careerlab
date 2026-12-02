@@ -11,13 +11,31 @@ import (
 // No model result can silently turn an observation into a long-term user label.
 func (s *Server) taskRoutes() {
 	s.route("GET /api/v1/tasks", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+		limit, cursor, paged, err := parsePage(r)
+		if err != nil {
+			return nil, err
+		}
 		items := []*Task{}
 		for _, task := range d.Tasks {
-			if task.OwnerID == u.ID {
+			if task.OwnerID == u.ID && isAfterPageCursor(task.CreatedAt, task.ID, cursor) {
 				items = append(items, task)
 			}
 		}
-		sort.Slice(items, func(i, j int) bool { return items[i].CreatedAt.After(items[j].CreatedAt) })
+		sort.Slice(items, func(i, j int) bool {
+			if items[i].CreatedAt.Equal(items[j].CreatedAt) {
+				return items[i].ID > items[j].ID
+			}
+			return items[i].CreatedAt.After(items[j].CreatedAt)
+		})
+		if paged {
+			var nextCursor string
+			if len(items) > limit {
+				last := items[limit-1]
+				nextCursor = encodePageCursor(last.CreatedAt, last.ID)
+				items = items[:limit]
+			}
+			return map[string]any{"items": items, "nextCursor": nextCursor}, nil
+		}
 		return map[string]any{"items": items}, nil
 	})
 	s.route("POST /api/v1/tasks", true, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {

@@ -1,5 +1,6 @@
 // Package retrieval selects currently authorized public knowledge evidence.
-// MySQL FULLTEXT/ngram is the active implementation; no vector score is invented.
+// The application owns the hybrid policy and every fallback; clients do not
+// select stages. No vector score is invented.
 package retrieval
 
 import (
@@ -15,19 +16,22 @@ import (
 )
 
 type Evidence struct {
-	ID            string  `json:"id"`
-	VersionID     string  `json:"versionId"`
-	DocumentID    string  `json:"documentId"`
-	SourceID      string  `json:"sourceId"`
-	SourceVersion int     `json:"sourceVersion"`
-	AllowDerived  bool    `json:"allowDerived"`
-	Title         string  `json:"title"`
-	ContentType   string  `json:"contentType"`
-	Text          string  `json:"text"`
-	Ordinal       int     `json:"ordinal"`
-	Version       int     `json:"version"`
-	OriginalURL   string  `json:"originalUrl"`
-	Score         float64 `json:"score"`
+	ID            string   `json:"id"`
+	VersionID     string   `json:"versionId"`
+	DocumentID    string   `json:"documentId"`
+	SourceID      string   `json:"sourceId"`
+	SourceVersion int      `json:"sourceVersion"`
+	AllowDerived  bool     `json:"allowDerived"`
+	Title         string   `json:"title"`
+	ContentType   string   `json:"contentType"`
+	Text          string   `json:"text"`
+	Ordinal       int      `json:"ordinal"`
+	Version       int      `json:"version"`
+	OriginalURL   string   `json:"originalUrl"`
+	Score         float64  `json:"score"`
+	VectorScore   float64  `json:"vectorScore"`
+	FusionScore   float64  `json:"fusionScore"`
+	RankSources   []string `json:"rankSources"`
 }
 
 // Ref is a frozen dependency, never a stored copy of source text. Source
@@ -58,20 +62,28 @@ type Result struct {
 	Strategy        string     `json:"strategy"`
 	Purpose         string     `json:"purpose"`
 	VectorAvailable bool       `json:"vectorAvailable"`
+	DenseAvailable  bool       `json:"denseAvailable"`
+	Reranked        bool       `json:"reranked"`
+	Degraded        []string   `json:"degraded,omitempty"`
 }
-type Service struct{ DB *sql.DB }
+type Service struct {
+	DB       *sql.DB
+	Pipeline *Pipeline
+}
+
+const Strategy = "HYBRID_WEIGHTED_RRF"
 
 // Search checks source dates, current version, purpose and readiness in the
 // SQL query, then rechecks returned IDs immediately before response. A source
 // revoke never waits for chunk cleanup or a cache TTL. Private resumes are absent.
 func (s *Service) Search(ctx context.Context, query, purpose, contentType string, limit int) (Result, error) {
-	return SearchTx(ctx, s.DB, query, purpose, contentType, limit)
+	return SearchTx(WithPipeline(ctx, s.Pipeline), s.DB, query, purpose, contentType, limit)
 }
 
 // SearchTx reuses the owning operation's connection; it never borrows another
 // pool connection while the core transaction is held.
 func SearchTx(ctx context.Context, q Queryer, query, purpose, contentType string, limit int) (Result, error) {
-	result := Result{Items: []Evidence{}, Strategy: "MYSQL_FULLTEXT_NGRAM_KEYWORD", Purpose: purpose, VectorAvailable: false}
+	result := Result{Items: []Evidence{}, Strategy: Strategy, Purpose: purpose}
 	query = strings.TrimSpace(query)
 	if query == "" || len([]rune(query)) > 300 {
 		return result, &Error{400, "INVALID_QUERY", "查询需为1至300字符"}
@@ -89,30 +101,117 @@ func SearchTx(ctx context.Context, q Queryer, query, purpose, contentType string
 	if purpose == "MODEL" {
 		condition = "s.allow_model=TRUE AND v.allow_model=TRUE"
 	}
-	where := ` FROM knowledge_chunks c JOIN knowledge_versions v ON v.id=c.version_id JOIN knowledge_documents d ON d.id=v.document_id JOIN knowledge_sources s ON s.id=d.source_id WHERE d.state='ACTIVE' AND s.state='ACTIVE' AND s.allow_storage=TRUE AND (s.valid_from IS NULL OR s.valid_from<=UTC_TIMESTAMP(6)) AND (s.valid_until IS NULL OR s.valid_until>UTC_TIMESTAMP(6)) AND v.version=d.current_version AND v.review_status='APPROVED' AND v.index_status='READY' AND ` + condition + ` AND (?='' OR v.content_type=?) `
-	// LIKE is a bounded keyword fallback for one-character Chinese/technical
-	// identifiers that the configured ngram token size cannot emit.
-	like := "%" + escapeLike(query) + "%"
-	rows, err := q.QueryContext(ctx, `SELECT c.id,v.id,d.id,s.id,s.version,(s.allow_summary AND s.allow_display AND v.allow_display),v.title,v.content_type,c.body,c.ordinal,v.version,v.original_url,MATCH(c.body) AGAINST(? IN NATURAL LANGUAGE MODE) AS score`+where+` AND (MATCH(c.body) AGAINST(? IN NATURAL LANGUAGE MODE)>0 OR c.body LIKE ? ESCAPE '!') ORDER BY score DESC,v.id,c.ordinal LIMIT ?`, query, contentType, contentType, query, like, limit)
-	if err != nil {
-		return result, err
+	joinsClause := ` JOIN knowledge_versions v ON v.id=c.version_id JOIN knowledge_documents d ON d.id=v.document_id JOIN knowledge_sources s ON s.id=d.source_id `
+	fromClause := ` FROM knowledge_chunks c` + joinsClause
+	filterClause := `d.state='ACTIVE' AND s.state='ACTIVE' AND s.allow_storage=TRUE AND (s.valid_from IS NULL OR s.valid_from<=UTC_TIMESTAMP(6)) AND (s.valid_until IS NULL OR s.valid_until>UTC_TIMESTAMP(6)) AND v.version=d.current_version AND v.review_status='APPROVED' AND v.index_status='READY' AND ` + condition + ` AND (?='' OR v.content_type=?)`
+	pool := limit * 4
+	if pool < 24 {
+		pool = 24
 	}
-	defer rows.Close()
-	for rows.Next() {
-		var e Evidence
-		if err = rows.Scan(&e.ID, &e.VersionID, &e.DocumentID, &e.SourceID, &e.SourceVersion, &e.AllowDerived, &e.Title, &e.ContentType, &e.Text, &e.Ordinal, &e.Version, &e.OriginalURL, &e.Score); err != nil {
-			return result, err
+	if pool > 80 {
+		pool = 80
+	}
+	pipeline := pipelineFrom(ctx)
+	original := query
+	if purpose == "MODEL" && pipeline != nil && pipeline.RewriteModel != "" {
+		stage, cancel := context.WithTimeout(ctx, 1500*time.Millisecond)
+		rewritten, rewriteErr := pipeline.Rewrite(stage, query)
+		cancel()
+		if rewriteErr == nil {
+			query = rewritten
+		} else {
+			result.Degraded = append(result.Degraded, "REWRITE_FAILED")
 		}
-		result.Items = append(result.Items, e)
 	}
-	if err = rows.Err(); err != nil {
-		return result, err
+	keyword, keywordErr := queryBM25(ctx, q, fromClause, filterClause, original, contentType, pool)
+	if keywordErr != nil || len(keyword) == 0 {
+		if keywordErr != nil {
+			result.Degraded = append(result.Degraded, "BM25_FAILED")
+		}
+		keyword, keywordErr = queryCandidates(ctx, q, fromClause, filterClause, original, contentType, pool, true)
 	}
-	rows.Close()
+	like := "%" + escapeLike(original) + "%"
+	if len(keyword) == 0 {
+		keyword, keywordErr = queryCandidates(ctx, q, fromClause, filterClause, like, contentType, pool, false)
+	}
+	var vector []RankedCandidate
+	var vectorErr error
+	useDense := purpose == "MODEL" && pipeline != nil && pipeline.Dense != nil
+	if useDense {
+		stage, cancel := context.WithTimeout(ctx, 2*time.Second)
+		vector, vectorErr = queryDenseCandidates(stage, q, pipeline.Dense, fromClause, filterClause, query, contentType, pool)
+		cancel()
+		result.DenseAvailable = vectorErr == nil
+		if vectorErr != nil {
+			result.Degraded = append(result.Degraded, "DENSE_FAILED")
+		}
+	}
+	// A failed dense lane must not quietly become a lexical vector and then
+	// receive the 70% semantic weight. In the configured pipeline, the healthy
+	// keyword lane alone serves a dense failure (and vice versa). Local sparse
+	// retrieval remains the compatibility path for DISPLAY/isolated services.
+	if !useDense {
+		vector, vectorErr = queryVectorCandidates(ctx, q, joinsClause, filterClause, original, contentType, pool)
+	}
+	result.VectorAvailable = vectorErr == nil
+	if keywordErr != nil {
+		result.Degraded = append(result.Degraded, "KEYWORD_FAILED")
+	}
+	if vectorErr != nil {
+		if !useDense {
+			result.Degraded = append(result.Degraded, "SPARSE_FAILED")
+		}
+	}
+	if keywordErr != nil && vectorErr != nil {
+		return result, &Error{503, "RETRIEVAL_UNAVAILABLE", "全部检索通道不可用"}
+	}
+	fused := WeightedReciprocalRankFusion([]float64{.7, .3}, vector, keyword)
+	mode, _ := ctx.Value(evaluationKey{}).(string)
+	if mode == "VECTOR" {
+		fused = WeightedReciprocalRankFusion([]float64{1}, vector)
+	}
+	if mode == "LINEAR" {
+		fused = linearFusion(vector, keyword)
+	}
+	// Revalidate before sending text to the reranker. Resolve is also repeated
+	// at model generation/commit by the existing evidence-package boundary.
+	verified := []FusedCandidate{}
+	for _, candidate := range fused {
+		e := candidate.Evidence
+		if _, resolveErr := Resolve(ctx, q, []Ref{Reference(e, purpose)}, purpose, false); resolveErr == nil {
+			verified = append(verified, candidate)
+		} else if _, typed := resolveErr.(*Error); !typed {
+			return result, resolveErr
+		}
+	}
+	fused = verified
+	if len(fused) > 24 {
+		fused = fused[:24]
+	}
+	if mode == "" && purpose == "MODEL" && pipeline != nil && pipeline.RerankModel != "" && len(fused) > 0 {
+		stage, cancel := context.WithTimeout(ctx, 2*time.Second)
+		ranked, rankErr := pipeline.Rerank(stage, original, fused)
+		cancel()
+		if rankErr == nil {
+			fused = ranked
+			result.Reranked = true
+		} else {
+			result.Degraded = append(result.Degraded, "RERANK_FAILED")
+		}
+	}
+	if len(fused) > limit {
+		fused = fused[:limit]
+	}
+	for _, candidate := range fused {
+		evidence := candidate.Evidence
+		evidence.FusionScore = candidate.FusionScore
+		evidence.RankSources = candidate.Sources
+		result.Items = append(result.Items, evidence)
+	}
 	current := []Evidence{}
 	for _, e := range result.Items {
 		var ok int
-		err = q.QueryRowContext(ctx, `SELECT COUNT(*)`+where+` AND c.id=? AND s.version=?`, contentType, contentType, e.ID, e.SourceVersion).Scan(&ok)
+		err := q.QueryRowContext(ctx, `SELECT COUNT(*)`+fromClause+` WHERE `+filterClause+` AND c.id=? AND s.version=?`, contentType, contentType, e.ID, e.SourceVersion).Scan(&ok)
 		if err != nil {
 			return result, err
 		}
@@ -122,6 +221,76 @@ func SearchTx(ctx context.Context, q Queryer, query, purpose, contentType string
 	}
 	result.Items = current
 	return result, nil
+}
+
+func queryVectorCandidates(ctx context.Context, q Queryer, joinsClause, filterClause, query, contentType string, limit int) ([]RankedCandidate, error) {
+	features, _ := normalizedVector(query)
+	if len(features) == 0 {
+		return []RankedCandidate{}, nil
+	}
+	values := make([]string, len(features))
+	args := make([]any, 0, len(features)*2+3)
+	for i, feature := range features {
+		if i == 0 {
+			values[i] = "SELECT ? AS term_hash, ? AS weight"
+		} else {
+			values[i] = "SELECT ?, ?"
+		}
+		args = append(args, VectorTermHash(feature.Term), feature.Weight)
+	}
+	args = append(args, contentType, contentType, limit)
+	rows, err := q.QueryContext(ctx, `SELECT c.id,v.id,d.id,s.id,s.version,(s.allow_summary AND s.allow_display AND v.allow_display),v.title,v.content_type,c.body,c.ordinal,v.version,v.original_url,vs.score/NULLIF(c.vector_norm,0) AS score FROM knowledge_chunks c JOIN (SELECT ct.chunk_id,SUM(qv.weight*ct.weight) AS score FROM knowledge_chunk_terms ct JOIN (`+strings.Join(values, " UNION ALL ")+`) qv ON qv.term_hash=ct.term_hash GROUP BY ct.chunk_id) vs ON vs.chunk_id=c.id`+joinsClause+` WHERE `+filterClause+` AND c.vector_norm>0 AND vs.score>0 ORDER BY score DESC,c.id LIMIT ?`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []RankedCandidate{}
+	for rows.Next() {
+		var e Evidence
+		if err := rows.Scan(&e.ID, &e.VersionID, &e.DocumentID, &e.SourceID, &e.SourceVersion, &e.AllowDerived, &e.Title, &e.ContentType, &e.Text, &e.Ordinal, &e.Version, &e.OriginalURL, &e.Score); err != nil {
+			return nil, err
+		}
+		e.VectorScore = e.Score
+		e.Score = 0
+		out = append(out, RankedCandidate{Evidence: e, Rank: len(out) + 1, Source: "SPARSE_VECTOR"})
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func queryCandidates(ctx context.Context, q Queryer, fromClause, filterClause, query, contentType string, limit int, fulltext bool) ([]RankedCandidate, error) {
+	selectScore := "0"
+	condition := "c.body LIKE ? ESCAPE '!'"
+	order := "v.id,c.ordinal"
+	source := "KEYWORD"
+	args := []any{contentType, contentType, query}
+	if fulltext {
+		selectScore = "MATCH(c.body) AGAINST(? IN NATURAL LANGUAGE MODE)"
+		condition = "MATCH(c.body) AGAINST(? IN NATURAL LANGUAGE MODE)>0"
+		order = "score DESC,v.id,c.ordinal"
+		source = "FULLTEXT"
+		args = []any{query, contentType, contentType, query}
+	}
+	args = append(args, limit)
+	rows, err := q.QueryContext(ctx, `SELECT c.id,v.id,d.id,s.id,s.version,(s.allow_summary AND s.allow_display AND v.allow_display),v.title,v.content_type,c.body,c.ordinal,v.version,v.original_url,`+selectScore+` AS score`+fromClause+` WHERE `+filterClause+` AND `+condition+` ORDER BY `+order+` LIMIT ?`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []RankedCandidate{}
+	for rows.Next() {
+		var e Evidence
+		if err := rows.Scan(&e.ID, &e.VersionID, &e.DocumentID, &e.SourceID, &e.SourceVersion, &e.AllowDerived, &e.Title, &e.ContentType, &e.Text, &e.Ordinal, &e.Version, &e.OriginalURL, &e.Score); err != nil {
+			return nil, err
+		}
+		out = append(out, RankedCandidate{Evidence: e, Rank: len(out) + 1, Source: source})
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 // Resolve rechecks every dependency, including material the model did not cite.
@@ -191,8 +360,11 @@ type Error struct {
 }
 
 func (e *Error) Error() string { return e.Code + ": " + e.Message }
-func New(db *sql.DB, authenticate func(*http.Request) (string, error), token string) http.Handler {
+func New(db *sql.DB, authenticate func(*http.Request) (string, error), token string, pipelines ...*Pipeline) http.Handler {
 	service := &Service{DB: db}
+	if len(pipelines) > 0 {
+		service.Pipeline = pipelines[0]
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/v1/knowledge/search", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")

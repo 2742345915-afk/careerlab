@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"time"
 
 	"careerlab/server/internal/modules/account"
 )
@@ -64,6 +65,59 @@ func (s *Service) ListVersions(ctx context.Context) ([]Version, error) {
 		items = append(items, v)
 	}
 	return items, nil
+}
+
+// ListVersionsPage returns a bounded descending page. The timestamp and ID
+// returned with the page are cursor material owned by the admin transport;
+// Version intentionally does not expose created_at as business data.
+func (s *Service) ListVersionsPage(ctx context.Context, limit int, before time.Time, beforeID string) (items []Version, hasMore bool, lastCreatedAt time.Time, lastID string, err error) {
+	if limit < 1 {
+		limit = 1
+	}
+	query := `SELECT v.id,v.created_at FROM knowledge_versions v JOIN knowledge_documents d ON d.id=v.document_id`
+	args := []any{}
+	if !before.IsZero() && beforeID != "" {
+		query += ` WHERE (v.created_at < ? OR (v.created_at = ? AND v.id < ?))`
+		args = append(args, before, before, beforeID)
+	}
+	query += ` ORDER BY v.created_at DESC,v.id DESC LIMIT ?`
+	args = append(args, limit+1)
+	rows, err := s.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, false, time.Time{}, "", err
+	}
+	defer rows.Close()
+	ids := []string{}
+	created := []time.Time{}
+	for rows.Next() {
+		var id string
+		var at time.Time
+		if err = rows.Scan(&id, &at); err != nil {
+			return nil, false, time.Time{}, "", err
+		}
+		ids = append(ids, id)
+		created = append(created, at)
+	}
+	if err = rows.Err(); err != nil {
+		return nil, false, time.Time{}, "", err
+	}
+	hasMore = len(ids) > limit
+	if hasMore {
+		ids = ids[:limit]
+		created = created[:limit]
+	}
+	items = make([]Version, 0, len(ids))
+	for _, id := range ids {
+		item, loadErr := s.GetVersion(ctx, id)
+		if loadErr != nil {
+			return nil, false, time.Time{}, "", loadErr
+		}
+		items = append(items, item)
+	}
+	if len(ids) > 0 {
+		lastCreatedAt, lastID = created[len(created)-1], ids[len(ids)-1]
+	}
+	return items, hasMore, lastCreatedAt, lastID, nil
 }
 
 // Editing ALWAYS creates a new current version and suspends the previous

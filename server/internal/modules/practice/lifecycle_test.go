@@ -263,4 +263,50 @@ func TestMySQLFeedbackSharingAttendanceAndReopen(t *testing.T) {
 	if err = db.QueryRowContext(ctx, `SELECT status FROM practice_registrations WHERE session_id=? AND user_id=?`, reopen.ID, users[2]).Scan(&status); err != nil || status != "CONFIRMED" {
 		t.Fatalf("explicit reopening did not promote first waiter: %v", err)
 	}
+	// Before the deadline, an explicit capacity increase promotes the existing
+	// FIFO waitlist in the same transaction and emits the normal promotion event.
+	expand := create(1, "expand")
+	if _, err = s.Register(ctx, users[1], expand.ID, Command{RequestID: prefix + "_expand_first", AutoPromote: true}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = s.Register(ctx, users[2], expand.ID, Command{RequestID: prefix + "_expand_waiter", AutoPromote: true}); err != nil {
+		t.Fatal(err)
+	}
+	got, err = s.Get(ctx, users[0], expand.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var expanded Session
+	raw, err := s.Update(ctx, users[0], expand.ID, UpdateInput{
+		CreateInput: CreateInput{
+			RequestID:            prefix + "_expand_update",
+			Title:                got.Title,
+			StartsAt:             got.StartsAt,
+			EndsAt:               got.EndsAt,
+			RegistrationDeadline: got.RegistrationDeadline,
+			Capacity:             2,
+			Visibility:           got.Visibility,
+			ParticipantRole:      got.ParticipantRole,
+			Location:             got.Location,
+			MeetingURL:           got.MeetingURL,
+		},
+		ExpectedVersion: got.Version,
+		ConfirmAffected: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = json.Unmarshal(raw, &expanded); err != nil {
+		t.Fatal(err)
+	}
+	if expanded.Capacity != 2 || expanded.ConfirmedCount != 2 {
+		t.Fatalf("capacity expansion did not fill the new seat: capacity=%d confirmed=%d", expanded.Capacity, expanded.ConfirmedCount)
+	}
+	if err = db.QueryRowContext(ctx, `SELECT status FROM practice_registrations WHERE session_id=? AND user_id=?`, expand.ID, users[2]).Scan(&status); err != nil || status != "CONFIRMED" {
+		t.Fatalf("capacity expansion did not promote FIFO waiter: %v", err)
+	}
+	var promotedEvents int
+	if err = db.QueryRowContext(ctx, `SELECT count(*) FROM platform_outbox WHERE aggregate_id=? AND event_type='PRACTICE_PROMOTED' AND recipient_id=?`, expand.ID, users[2]).Scan(&promotedEvents); err != nil || promotedEvents != 1 {
+		t.Fatalf("capacity expansion did not emit one promotion event: count=%d err=%v", promotedEvents, err)
+	}
 }

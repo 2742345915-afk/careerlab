@@ -1,4 +1,9 @@
 // Explicit local test fixture, never imported by a production application.
+export function fixtureAccount(request,credentials){
+ const account=credentials.get(request.headers.authorization);
+ if(account===undefined)throw new Error('Provider fixture requires a recognized per-user credential; global credentials are not accepted.');
+ return account;
+}
 export function structuredFixture(response,input,role,decision,model='local-contract-fixture'){
  const useTools=Boolean(input.tools?.length),id='fixture-'+Date.now();
  if(!input.stream){

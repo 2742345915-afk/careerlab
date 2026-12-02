@@ -1,3 +1,4 @@
+import {withUserModelCredential} from './user-model.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -39,13 +40,14 @@ test('真实HTTP上游SSE在模型结束前传出题干delta，最终仍经结�
  const previous={MODEL_API_KEY:process.env.MODEL_API_KEY,MODEL_BASE_URL:process.env.MODEL_BASE_URL,MODEL_NAME:process.env.MODEL_NAME};
  try{
   server.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address!=='string');
-  Object.assign(process.env,{MODEL_API_KEY:'local-stream-fixture-only',MODEL_BASE_URL:`http://127.0.0.1:${address.port}/v1`,MODEL_NAME:'local-stream-fixture'});
+  await withUserModelCredential({provider:'OPENAI',apiKey:'local-stream-fixture-only',baseURL:`http://127.0.0.1:${address.port}/v1`,model:'local-stream-fixture',version:1},async()=>{},async()=>{
   const context:InterviewContext={interview:{id:'i',mode:'FORMAL',version:1,stage:'FOUNDATION',questionCount:3,questions:[],turns:[],runs:{}},allowedEvidenceIds:[]};
   let complete=false;
   const result=planNextQuestion(context,AbortSignal.timeout(15000),(text)=>{pieces.push(text);seen();}).finally(()=>{complete=true});
   await Promise.race([preview,result.then(()=>{throw new Error('No question delta before completion')})]);
   assert.equal(complete,false);assert.equal(pieces.join(''),'中文');
   release();const question=await result;assert.equal(question.question,'中文题干🙂');assert.equal(pieces.join(''),question.question);assert.deepEqual(errors,[]);
+ });
  }finally{
   release();for(const [key,value] of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}
   server.closeAllConnections();await new Promise<void>(done=>server.close(()=>done()));

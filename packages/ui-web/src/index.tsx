@@ -6,10 +6,10 @@ export function Icon({ name, size = 20 }: {
     name: IconName;
     size?: number;
 }) { return <svg className={s.icon} width={size} height={size} style={{ width: size, height: size }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>; }
-export function Button({ variant = 'default', busy = false, children, className = '', ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export function Button({ variant = 'default', busy = false, children, className = '', type, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: 'default' | 'primary' | 'danger' | 'quiet';
     busy?: boolean;
-}) { return <button {...props} disabled={props.disabled || busy} className={`${s.button} ${variant === 'default' ? '' : s[variant]} ${className}`}>{busy && <span className={s.spinner}/>} {children}</button>; }
+}) { return <button {...props} type={type ?? (props.onClick ? 'button' : 'submit')} disabled={props.disabled || busy} aria-busy={busy || undefined} className={`${s.button} ${variant === 'default' ? '' : s[variant]} ${className}`}>{busy && <span className={s.spinner}/>} {children}</button>; }
 export function Panel({ children, title, className = '' }: {
     children: React.ReactNode;
     title?: string;
@@ -46,3 +46,8 @@ export function Checkbox({ children, ...props }: React.InputHTMLAttributes<HTMLI
 export function ErrorNotice({ error }: {
     error: unknown;
 }) { return error ? <Notice tone="error">{error instanceof Error ? error.message : typeof error === 'string' ? error : '请求失败，请重试。'}</Notice> : null; }
+export function AIConfigNotice({configured,loading,error,onRetry}:{configured:boolean;loading?:boolean;error?:unknown;onRetry?:()=>void}) {
+    if(error)return <Notice tone="error">暂时无法读取你的 AI 配置，AI 操作暂不可用。{onRetry&&<Button type="button" onClick={onRetry}>重试读取配置</Button>} <a href="/settings#ai-model">前往 AI 设置</a></Notice>;
+    if(loading)return <Notice>正在确认你的 AI 配置…</Notice>;
+    return configured?null:<Notice tone="warning">AI 功能使用你自己的 API Key。请先<a href="/settings#ai-model">前往设置配置服务商、模型与 API Key</a>；手工录入、确认和查看记录仍可使用。</Notice>;
+}

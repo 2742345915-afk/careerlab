@@ -2,6 +2,7 @@ package app
 
 import (
 	"careerlab/server/internal/modules/memory"
+	"careerlab/server/internal/modules/retrieval"
 	"context"
 	"encoding/json"
 	"strings"
@@ -88,8 +89,8 @@ func TestMySQLAgentRetrievalAuthorizationDependenciesAndRevocation(t *testing.T)
 		if len(items) != 1 || items[0].(map[string]any)["id"] != want {
 			t.Fatalf("retrieval did not filter type/state/purpose: %v", p)
 		}
-		if p["vectorAvailable"] != false {
-			t.Fatal("invented vector retrieval")
+		if p["vectorAvailable"] != true || p["strategy"] != retrieval.Strategy {
+			t.Fatal("sparse vector strategy was not reported")
 		}
 	}
 	validate := func(i Interview, c map[string]any, code int) {

@@ -26,6 +26,7 @@ type ExecutionSpec struct {
 	IdempotencyKey    string `json:"idempotencyKey"`
 	ProblemID         string `json:"problemId"`
 	ProblemVersion    string `json:"problemVersion"`
+	ProtocolVersion   string `json:"protocolVersion"`
 	Language          string `json:"language"`
 	Code              string `json:"code"`
 	CodeHash          string `json:"codeHash"`

@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-14T23:15:35.5506950Z",
+  "status": "failed",
+  "totalTests": 143,
+  "passed": 141,
+  "failed": 1,
+  "skipped": 1,
+  "packagesPassed": 22,
+  "mysql": "isolated MySQL 8.4.9 / 127.0.0.1:3311 / careerlab_final_acceptance_20261115_test",
+  "redis": "authenticated isolated Redis DB 14",
+  "rabbitmq": "dedicated careerlab_test vhost",
+  "migrations": 17
+}

@@ -16,6 +16,10 @@ export function useGeneration(id: string) {
     const [stage, setStage] = useState('');
     const active = useRef<PendingRequest | null>(null);
     const mounted = useRef(true);
+    const scope = useRef({ id });
+    if (scope.current.id !== id) scope.current = { id };
+    const currentScope = scope.current;
+    const isCurrentScope = () => mounted.current && scope.current === currentScope;
     useEffect(() => {
         mounted.current = true;
         setBusy(false);setStopping(false);setError('');setStreamText('');setStage('');
@@ -48,19 +52,19 @@ export function useGeneration(id: string) {
     async function finish(pending: PendingRequest) {
         if (active.current === pending) {
             active.current = null;
-            if (mounted.current)
+            if (isCurrentScope())
                 setBusy(false);
         }
         await refresh();
     }
     function captureError(e: unknown, pending: PendingRequest) {
-        if (mounted.current && active.current === pending && !pending.controller.signal.aborted){
+        if (isCurrentScope() && active.current === pending && !pending.controller.signal.aborted){
             setStreamText('');
             setError(e instanceof Error ? e.message : '请求中断，请检查服务器保存状态。');
         }
     }
     async function stream(pending: PendingRequest, expectedVersion: number, runId?: string) {
-        if (pending.controller.signal.aborted)
+        if (pending.controller.signal.aborted || !isCurrentScope() || active.current !== pending)
             return;
         setStage('正在生成');
         let terminal = false;
@@ -82,10 +86,10 @@ export function useGeneration(id: string) {
             throw new Error('生成服务没有返回事件流');
         let draft='',batch:ReturnType<typeof setTimeout>|undefined;
         const clearBatch=()=>{if(batch)clearTimeout(batch);batch=undefined;};
-        const flush=()=>{clearBatch();if(draft&&mounted.current&&active.current===pending){const text=draft;setStreamText(current=>current+text);}draft='';};
+        const flush=()=>{clearBatch();if(draft&&isCurrentScope()&&active.current===pending){const text=draft;setStreamText(current=>current+text);}draft='';};
         try{
         await consumeSSE(response.body, (event: StreamEvent) => {
-            if (!mounted.current || active.current !== pending)
+            if (!isCurrentScope() || active.current !== pending)
                 return;
             if (event.interviewId !== id)
                 throw new Error('生成事件与当前面试不匹配');
@@ -143,18 +147,18 @@ export function useGeneration(id: string) {
                 if (active.current === pending)
                     active.current = null;
             }
-            if (mounted.current && !active.current) {
+            if (isCurrentScope() && !active.current) {
                 setBusy(false);
                 setStage('已停止');
                 setStreamText('');
             }
         }
         catch (e) {
-            if (mounted.current)
+            if (isCurrentScope())
                 setError(e instanceof Error ? e.message : '取消未获确认，任务可能仍在运行。');
         }
         finally {
-            if (mounted.current)
+            if (isCurrentScope())
                 setStopping(false);
             await refresh();
         }
@@ -162,7 +166,7 @@ export function useGeneration(id: string) {
     async function start(expectedVersion: number) {
         await generate({ requestId: crypto.randomUUID(), expectedVersion });
     }
-    async function answer(intent: 'ANSWER' | 'SKIP', text: string, expectedVersion: number) {
+    async function answer(intent: 'ANSWER' | 'SKIP', text: string, expectedVersion: number, allowGeneration = true) {
         const pending = begin(crypto.randomUUID(), '正在保存回答');
         let persisted = false;
         try {
@@ -172,10 +176,18 @@ export function useGeneration(id: string) {
             });
             persisted = true;
             client.setQueryData(['interview', id], transition.interview);
-            if (transition.generationError)
+            if (transition.generationError && isCurrentScope() && active.current === pending)
                 setError(transition.generationError.message);
-            if (transition.run)
-                await stream(pending, transition.interview.version, transition.run.id);
+            if (transition.run) {
+                if (allowGeneration) await stream(pending, transition.interview.version, transition.run.id);
+                else {
+                    const saved=await post<Interview>(`/interviews/${id}/control`,{action:'CANCEL',requestId:pending.requestId});
+                    client.setQueryData(['interview',id],saved);
+                    if(isCurrentScope()&&active.current===pending){
+                        setStage('回答已保存');setError('回答已保存，尚未调用 AI。请在设置中配置你自己的 API Key，再手动生成下一题。');
+                    }
+                }
+            }
         }
         catch (e) {
             captureError(e, pending);

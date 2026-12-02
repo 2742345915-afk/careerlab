@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-14T23:41:24.1812200Z",
+  "command": "go test -json ./... -p 1 -count=1",
+  "exitCode": 1,
+  "testCasesRun": 143,
+  "testCasesPassed": 141,
+  "testCasesFailed": 1,
+  "testCasesSkipped": 1,
+  "packagePassEvents": 22,
+  "packageFailEvents": 1,
+  "packagesWithoutTestFiles": 9,
+  "mysql": "isolated MySQL 8.4.9 / 127.0.0.1:3311 / careerlab_full_acceptance2_20261115_test",
+  "redis": "authenticated Redis DB 14",
+  "rabbitmq": "dedicated careerlab_test vhost",
+  "failures": [
+    "careerlab/server/internal/modules/knowledge"
+  ]
+}

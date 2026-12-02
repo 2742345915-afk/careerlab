@@ -7,8 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"sort"
+	"strings"
 	"time"
 
+	accountmodule "careerlab/server/internal/modules/account"
 	codingmodule "careerlab/server/internal/modules/coding"
 	mysqlplatform "careerlab/server/internal/platform/mysql"
 	coredb "careerlab/server/internal/platform/mysql/sqlc"
@@ -44,7 +46,7 @@ func (s *mysqlStore) ViewContext(parent context.Context, fn func(Data) error) er
 		return err
 	}
 	defer tx.Rollback()
-	d, err := readCore(ctx, coredb.New(tx))
+	d, err := readCore(ctx, tx, coredb.New(tx))
 	if err != nil {
 		return err
 	}
@@ -69,7 +71,7 @@ func (s *mysqlStore) UpdateContext(parent context.Context, fn func(*Data) error)
 	if err := q.LockCoreState(ctx); err != nil {
 		return err
 	}
-	d, err := readCore(ctx, q)
+	d, err := readCore(ctx, tx, q)
 	if err != nil {
 		return err
 	}
@@ -100,7 +102,7 @@ func (s *mysqlStore) UpdateContext(parent context.Context, fn func(*Data) error)
 	return tx.Commit()
 }
 
-func readCore(ctx context.Context, q *coredb.Queries) (Data, error) {
+func readCore(ctx context.Context, tx *sql.Tx, q *coredb.Queries) (Data, error) {
 	d := NewData()
 	users, err := q.ListUsers(ctx)
 	if err != nil {
@@ -123,6 +125,46 @@ func readCore(ctx context.Context, q *coredb.Queries) (Data, error) {
 			return d, err
 		}
 		d.Sessions[row.ID] = v
+	}
+	recoveryRows, err := tx.QueryContext(ctx, `SELECT user_id, digest, created_at FROM account_recovery_codes`)
+	if err != nil {
+		return d, err
+	}
+	for recoveryRows.Next() {
+		var userID, digest string
+		var createdAt time.Time
+		if err := recoveryRows.Scan(&userID, &digest, &createdAt); err != nil {
+			recoveryRows.Close()
+			return d, err
+		}
+		d.RecoveryCodes[userID] = accountmodule.RecoveryCode{Digest: digest, CreatedAt: createdAt}
+	}
+	if err := recoveryRows.Err(); err != nil {
+		recoveryRows.Close()
+		return d, err
+	}
+	if err := recoveryRows.Close(); err != nil {
+		return d, err
+	}
+	emailRows, err := tx.QueryContext(ctx, `SELECT user_id, kind, digest, created_at, expires_at FROM account_email_tokens`)
+	if err != nil {
+		return d, err
+	}
+	for emailRows.Next() {
+		var userID, kind, digest string
+		var createdAt, expiresAt time.Time
+		if err := emailRows.Scan(&userID, &kind, &digest, &createdAt, &expiresAt); err != nil {
+			emailRows.Close()
+			return d, err
+		}
+		d.EmailTokens[userID+"\x00"+kind] = accountmodule.EmailToken{Kind: kind, Digest: digest, CreatedAt: createdAt, ExpiresAt: expiresAt}
+	}
+	if err := emailRows.Err(); err != nil {
+		emailRows.Close()
+		return d, err
+	}
+	if err := emailRows.Close(); err != nil {
+		return d, err
 	}
 	resumes, err := q.ListResumeVersions(ctx)
 	if err != nil {
@@ -273,6 +315,43 @@ func writeCore(ctx context.Context, tx *sql.Tx, q *coredb.Queries, before, after
 			return err
 		}
 		if err := q.UpsertSession(ctx, coredb.UpsertSessionParams{ID: key, UserID: v.UserID, ExpiresAt: timestamp(v.ExpiresAt), Payload: b}); err != nil {
+			return err
+		}
+	}
+	for key := range before.RecoveryCodes {
+		if _, ok := after.RecoveryCodes[key]; !ok {
+			if _, err := tx.ExecContext(ctx, `DELETE FROM account_recovery_codes WHERE user_id=?`, key); err != nil {
+				return err
+			}
+		}
+	}
+	for key, v := range after.RecoveryCodes {
+		if old, ok := before.RecoveryCodes[key]; ok && equalJSON(old, v) {
+			continue
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT INTO account_recovery_codes(user_id,digest,created_at) VALUES (?,?,?) ON DUPLICATE KEY UPDATE digest=VALUES(digest),created_at=VALUES(created_at)`, key, v.Digest, timestamp(v.CreatedAt)); err != nil {
+			return err
+		}
+	}
+	for key := range before.EmailTokens {
+		if _, ok := after.EmailTokens[key]; !ok {
+			parts := strings.SplitN(key, "\x00", 2)
+			if len(parts) == 2 {
+				if _, err := tx.ExecContext(ctx, `DELETE FROM account_email_tokens WHERE user_id=? AND kind=?`, parts[0], parts[1]); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	for key, v := range after.EmailTokens {
+		if old, ok := before.EmailTokens[key]; ok && equalJSON(old, v) {
+			continue
+		}
+		parts := strings.SplitN(key, "\x00", 2)
+		if len(parts) != 2 {
+			return errors.New("invalid email token key")
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT INTO account_email_tokens(user_id,kind,digest,created_at,expires_at) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE digest=VALUES(digest),created_at=VALUES(created_at),expires_at=VALUES(expires_at)`, parts[0], parts[1], v.Digest, timestamp(v.CreatedAt), timestamp(v.ExpiresAt)); err != nil {
 			return err
 		}
 	}

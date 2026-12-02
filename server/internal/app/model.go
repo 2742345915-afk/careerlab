@@ -111,46 +111,47 @@ type Complexity struct {
 	Explanation string `json:"explanation"`
 }
 type Interview struct {
-	RetrievalPackages      map[string]*EvidencePackage `json:"retrievalPackages,omitempty"`
-	AssessmentDependencies map[string]*EvidencePackage `json:"assessmentDependencies,omitempty"`
-	RetrievalInvalidated   bool                        `json:"retrievalInvalidated,omitempty"`
-	Deleted                bool                        `json:"deleted,omitempty"`
-	DeletedAt              *time.Time                  `json:"deletedAt,omitempty"`
-	Direction              string                      `json:"direction"`
-	TargetLevel            string                      `json:"targetLevel"`
-	Difficulty             string                      `json:"difficulty"`
-	Topics                 []string                    `json:"topics"`
-	Assistance             []Assistance                `json:"assistance"`
-	PlanProposal           *PlanProposal               `json:"planProposal,omitempty"`
-	Plan                   planmodule.Plan             `json:"plan"`
-	OriginalMode           string                      `json:"originalMode"`
-	ID                     string                      `json:"id"`
-	OwnerID                string                      `json:"ownerId"`
-	Version                int                         `json:"version"`
-	Mode                   string                      `json:"mode"`
-	Duration               int                         `json:"duration"`
-	QuestionCount          int                         `json:"questionCount"`
-	CodingEnabled          bool                        `json:"codingEnabled"`
-	ResumeVersionID        string                      `json:"resumeVersionId"`
-	JobID                  string                      `json:"jobId"`
-	RubricVersion          string                      `json:"rubricVersion"`
-	TemplateVersion        string                      `json:"templateVersion"`
-	Status                 string                      `json:"status"`
-	Stage                  string                      `json:"stage"`
-	Consent                bool                        `json:"consent"`
-	Assisted               bool                        `json:"assisted"`
-	Questions              []Question                  `json:"questions"`
-	Turns                  []Turn                      `json:"turns"`
-	Runs                   map[string]*Run             `json:"runs"`
-	Requests               map[string]Receipt          `json:"requests"`
-	CancelledRequests      map[string]bool             `json:"cancelledRequests"`
-	ProblemID              string                      `json:"problemId"`
-	ProblemVersion         string                      `json:"problemVersion"`
-	SelectedSubmissionID   string                      `json:"selectedSubmissionId"`
-	SelectedAttemptID      string                      `json:"selectedAttemptId"`
-	CodingSkipped          bool                        `json:"codingSkipped"`
-	Complexity             Complexity                  `json:"complexity"`
-	CreatedAt              time.Time                   `json:"createdAt"`
+	RetrievalPackages        map[string]*EvidencePackage `json:"retrievalPackages,omitempty"`
+	AssessmentDependencies   map[string]*EvidencePackage `json:"assessmentDependencies,omitempty"`
+	RetrievalInvalidated     bool                        `json:"retrievalInvalidated,omitempty"`
+	Deleted                  bool                        `json:"deleted,omitempty"`
+	DeletedAt                *time.Time                  `json:"deletedAt,omitempty"`
+	Direction                string                      `json:"direction"`
+	TargetLevel              string                      `json:"targetLevel"`
+	Difficulty               string                      `json:"difficulty"`
+	Topics                   []string                    `json:"topics"`
+	Assistance               []Assistance                `json:"assistance"`
+	PlanProposal             *PlanProposal               `json:"planProposal,omitempty"`
+	Plan                     planmodule.Plan             `json:"plan"`
+	OriginalMode             string                      `json:"originalMode"`
+	ID                       string                      `json:"id"`
+	OwnerID                  string                      `json:"ownerId"`
+	Version                  int                         `json:"version"`
+	Mode                     string                      `json:"mode"`
+	Duration                 int                         `json:"duration"`
+	QuestionCount            int                         `json:"questionCount"`
+	CodingEnabled            bool                        `json:"codingEnabled"`
+	ResumeVersionID          string                      `json:"resumeVersionId"`
+	JobID                    string                      `json:"jobId"`
+	RubricVersion            string                      `json:"rubricVersion"`
+	TemplateVersion          string                      `json:"templateVersion"`
+	Status                   string                      `json:"status"`
+	Stage                    string                      `json:"stage"`
+	Consent                  bool                        `json:"consent"`
+	Assisted                 bool                        `json:"assisted"`
+	Questions                []Question                  `json:"questions"`
+	Turns                    []Turn                      `json:"turns"`
+	Runs                     map[string]*Run             `json:"runs"`
+	Requests                 map[string]Receipt          `json:"requests"`
+	CancelledRequests        map[string]bool             `json:"cancelledRequests"`
+	ProblemID                string                      `json:"problemId"`
+	ProblemVersion           string                      `json:"problemVersion"`
+	ProblemSelectionFallback string                      `json:"problemSelectionFallback,omitempty"`
+	SelectedSubmissionID     string                      `json:"selectedSubmissionId"`
+	SelectedAttemptID        string                      `json:"selectedAttemptId"`
+	CodingSkipped            bool                        `json:"codingSkipped"`
+	Complexity               Complexity                  `json:"complexity"`
+	CreatedAt                time.Time                   `json:"createdAt"`
 }
 type Attempt = codingmodule.Attempt
 type Submission struct {
@@ -216,6 +217,8 @@ type Data struct {
 	SuggestionDecisions map[string]*assessmentmodule.Decision `json:"suggestionDecisions"`
 	Users               map[string]userRecord                 `json:"users"`
 	Sessions            map[string]Session                    `json:"sessions"`
+	RecoveryCodes       map[string]accountmodule.RecoveryCode `json:"recoveryCodes,omitempty"`
+	EmailTokens         map[string]accountmodule.EmailToken   `json:"emailTokens,omitempty"`
 	Resumes             map[string]*Resume                    `json:"resumes"`
 	Jobs                map[string]*Job                       `json:"jobs"`
 	Interviews          map[string]*Interview                 `json:"interviews"`
@@ -225,5 +228,5 @@ type Data struct {
 }
 
 func NewData() Data {
-	return Data{Users: map[string]userRecord{}, Sessions: map[string]Session{}, Resumes: map[string]*Resume{}, Jobs: map[string]*Job{}, Interviews: map[string]*Interview{}, Submissions: map[string]*Submission{}, Reports: map[string]*Report{}, Tasks: map[string]*Task{}, Assessments: map[string]*assessmentmodule.Record{}, SuggestionDecisions: map[string]*assessmentmodule.Decision{}}
+	return Data{Users: map[string]userRecord{}, Sessions: map[string]Session{}, RecoveryCodes: map[string]accountmodule.RecoveryCode{}, EmailTokens: map[string]accountmodule.EmailToken{}, Resumes: map[string]*Resume{}, Jobs: map[string]*Job{}, Interviews: map[string]*Interview{}, Submissions: map[string]*Submission{}, Reports: map[string]*Report{}, Tasks: map[string]*Task{}, Assessments: map[string]*assessmentmodule.Record{}, SuggestionDecisions: map[string]*assessmentmodule.Decision{}}
 }

@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-11-14T08:55:14.748Z",
+  "status": "passed",
+  "storage": "mysql",
+  "schema": "dedicated *_load_test",
+  "redis": true,
+  "model": "explicit synthetic provider; no external model",
+  "credentialMode": "BYOK; one encrypted user credential per authenticated account; global model key ignored",
+  "configuredUserKeys": 20,
+  "distinctProviderCredentialAccounts": 20,
+  "clients": 20,
+  "syntheticProviderLatencyMs": 10000,
+  "activeLoopDurationMs": 311238,
+  "sustainedMs": 311263,
+  "sustainedMsIncludesCleanup": true,
+  "totalElapsedMs": 325273,
+  "peakProviderConcurrency": 20,
+  "completedStreams": 465,
+  "providerCalls": 465,
+  "remainingProviderRequests": 0,
+  "ordinaryHttp": {
+    "count": 1920,
+    "p95Ms": 711,
+    "p99Ms": 1001
+  },
+  "generation": {
+    "count": 465,
+    "p95Ms": 13874,
+    "p99Ms": 15046
+  },
+  "failures": [],
+  "processesStopped": true,
+  "limitations": [
+    "HTTP and synthetic structured completions; not real provider streaming latency or quality",
+    "Provider URL override belongs only to the explicitly selected Go fixture test binary; production provider URLs are fixed",
+    "No browser, Judge execution, deployment or multi-machine capacity claim",
+    "Single local development machine and transitional core transaction adapter"
+  ]
+}

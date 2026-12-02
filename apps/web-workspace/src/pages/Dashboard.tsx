@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, post, date, statusLabel, Task } from '@careerlab/api-client';
 import { PageHeader, Panel, Button, Icon, Badge, Empty, ErrorNotice, Loading } from '@careerlab/ui-web';
 import s from '../workspace.module.css';
@@ -14,23 +14,23 @@ const steps = [
 export default function Dashboard() {
   const navigate = useNavigate();
   const client = useQueryClient();
-  const resumes = useQuery({ queryKey: ['resumes'], queryFn: api.resumes });
-  const interviews = useQuery({ queryKey: ['interviews'], queryFn: api.interviews });
-  const tasks = useQuery({ queryKey: ['tasks'], queryFn: api.tasks });
+  const overview = useQuery({ queryKey: ['dashboard'], queryFn: api.dashboard });
+  const tasks = useInfiniteQuery({ queryKey: ['tasks', 'dashboard-pages'], queryFn: ({ pageParam }) => api.taskPage(pageParam), initialPageParam: '', getNextPageParam: page => page.nextCursor || undefined });
+  const taskItems = tasks.data?.pages.flatMap(page => page.items) ?? [];
   const update = useMutation({
     mutationFn: ({ id, done }: { id: string; done: boolean }) => post<Task>(`/tasks/${id}`, { done }),
-    onSuccess: () => client.invalidateQueries({ queryKey: ['tasks'] }),
+    onSuccess: () => { client.invalidateQueries({ queryKey: ['tasks'] }); client.invalidateQueries({ queryKey: ['dashboard'] }); },
   });
-  const active = interviews.data?.filter(x => x.status !== 'COMPLETED') ?? [];
-  const openTasks = tasks.data?.filter(x => !x.done) ?? [];
+  const active = overview.data?.activeInterviews ?? [];
+  const openTasks = taskItems.filter(x => !x.done);
   const stats = [
-    { label: '资料版本', value: resumes.data?.length, note: '属于你的经历与证据', icon: 'file' as const },
-    { label: '完成练习', value: interviews.data?.filter(x => x.status === 'COMPLETED').length, note: '每次练习，都留有记录', icon: 'check' as const },
-    { label: '复习待办', value: tasks.data ? openTasks.length : undefined, note: '从复盘走向下一次行动', icon: 'target' as const },
+    { label: '资料版本', value: overview.data?.resumeCount, note: '属于你的经历与证据', icon: 'file' as const },
+    { label: '完成练习', value: overview.data?.completedInterviewCount, note: '每次练习，都留有记录', icon: 'check' as const },
+    { label: '复习待办', value: overview.data?.openTaskCount, note: '从复盘走向下一次行动', icon: 'target' as const },
   ];
   return <>
     <PageHeader eyebrow="OVERVIEW / 练习概览" title="让下一次面试，更从容。" description="整理经历，专注练习。在每一次真实回答里，找到进步的线索。" actions={<Button variant="primary" onClick={() => navigate('/interviews')}><Icon name="plus" size={16} />新建面试</Button>} />
-    <ErrorNotice error={resumes.error || interviews.error || tasks.error} />
+    <ErrorNotice error={overview.error || tasks.error} />
     <section className={s.overviewStats} aria-label="个人练习统计">
       {stats.map(stat => <div className={s.overviewStat} key={stat.label}><div className={s.statTop}><span>{stat.label}</span><Icon name={stat.icon} size={17} /></div><div className={s.number}>{stat.value ?? '—'}</div><div className={s.statBottom}>{stat.note}</div></div>)}
     </section>
@@ -39,11 +39,12 @@ export default function Dashboard() {
       <div className={s.bannerAside} aria-hidden="true"><span>PREPARE WITH PURPOSE</span><div className={s.bannerPath}><i /><i /><i /></div><small>整理 · 练习 · 复盘</small></div>
     </section>
     <div className={s.dashboardColumns}>
-      <section><div className={s.section}><h2>进行中的练习 <span>{active.length}</span></h2><Link to="/history">全部记录 <Icon name="arrow" size={14} /></Link></div><Panel>
-        {interviews.isLoading ? <Loading /> : active.length ? <div className={s.list}>{active.slice(0, 3).map(x => <div className={s.row} key={x.id}><div><strong>{statusLabel(x.mode)} · {x.duration} 分钟</strong><small>{date(x.createdAt)} · {statusLabel(x.stage)} · {x.turns?.length ?? 0} 条回答</small></div><div className={s.rowActions}><Badge tone={x.status === 'PREP_FAILED' ? 'warning' : 'neutral'}>{statusLabel(x.status)}</Badge><Button onClick={() => navigate(`/interviews/${x.id}`)}>继续练习</Button></div></div>)}</div> : <Empty title="留给下一次练习的位置" action={<Button onClick={() => navigate('/interviews')}>创建第一场面试</Button>}>可以从基础知识开始，也可以带上自己的简历。</Empty>}
+      <section><div className={s.section}><h2>进行中的练习 <span>{overview.data?.activeInterviewCount ?? '—'}</span></h2><Link to="/history">全部记录 <Icon name="arrow" size={14} /></Link></div><Panel>
+        {overview.isLoading ? <Loading /> : active.length ? <div className={s.list}>{active.map(x => <div className={s.row} key={x.id}><div><strong>{statusLabel(x.mode)} · {x.duration} 分钟</strong><small>{date(x.createdAt)} · {statusLabel(x.stage)} · {x.turns?.length ?? 0} 条回答</small></div><div className={s.rowActions}><Badge tone={x.status === 'PREP_FAILED' ? 'warning' : 'neutral'}>{statusLabel(x.status)}</Badge><Button onClick={() => navigate(`/interviews/${x.id}`)}>继续练习</Button></div></div>)}</div> : <Empty title="留给下一次练习的位置" action={<Button onClick={() => navigate('/interviews')}>创建第一场面试</Button>}>可以从基础知识开始，也可以带上自己的简历。</Empty>}
       </Panel></section>
       <section><div className={s.section}><h2>复习待办 <span>{openTasks.length}</span></h2><Link to="/history">去复盘 <Icon name="arrow" size={14} /></Link></div><Panel>
-        {tasks.isLoading ? <Loading /> : tasks.data?.length ? tasks.data.map(t => <label className={s.taskRow} key={t.id}><input type="checkbox" checked={t.done} disabled={update.isPending} onChange={e => update.mutate({ id: t.id, done: e.target.checked })} /><span style={{ textDecoration: t.done ? 'line-through' : 'none' }}>{t.text}</span></label>) : <Empty title="把值得改进的事，记在这里" action={<Link className={s.link} to="/history">查看练习记录 →</Link>}>完成练习后，在复盘中确认你的下一步。</Empty>}
+        {tasks.isLoading ? <Loading /> : taskItems.length ? taskItems.map(t => <label className={s.taskRow} key={t.id}><input type="checkbox" checked={t.done} disabled={update.isPending} onChange={e => update.mutate({ id: t.id, done: e.target.checked })} /><span style={{ textDecoration: t.done ? 'line-through' : 'none' }}>{t.text}</span></label>) : <Empty title="把值得改进的事，记在这里" action={<Link className={s.link} to="/history">查看练习记录 →</Link>}>完成练习后，在复盘中确认你的下一步。</Empty>}
+        {tasks.hasNextPage && <Button busy={tasks.isFetchingNextPage} disabled={tasks.isFetchingNextPage} onClick={() => void tasks.fetchNextPage()}>加载更多待办</Button>}
         <ErrorNotice error={update.error} />
       </Panel></section>
     </div>

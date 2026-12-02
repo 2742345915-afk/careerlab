@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -21,10 +22,12 @@ import (
 	"careerlab/server/internal/modules/documentfile"
 	"careerlab/server/internal/modules/knowledge"
 	"careerlab/server/internal/modules/memory"
+	"careerlab/server/internal/modules/modelcredential"
 	"careerlab/server/internal/modules/modelregistry"
 	"careerlab/server/internal/modules/practice"
 	"careerlab/server/internal/modules/retrieval"
 	"careerlab/server/internal/platform/cache"
+	emailplatform "careerlab/server/internal/platform/email"
 	"careerlab/server/internal/platform/judge"
 	"careerlab/server/internal/platform/outbox"
 	"careerlab/server/internal/platform/telemetry"
@@ -34,13 +37,46 @@ import (
 type Config struct {
 	Address, MySQLDSN, MigrationDSN, RedisURL, RabbitURL, ServiceToken string
 	JudgeURL, JudgeToken, JudgeGoRuntime, JudgeJSRuntime, OTLPEndpoint string
+	ModelCredentialEncryptionKey                                       string
+	ModelCredentialPreviousEncryptionKey                               string
+	ModelProviderBaseURLs                                              map[string]string
+	EmailMailer                                                        app.EmailMailer
+	EmailPublicURL                                                     string
+	RegistrationInviteCode                                             string
+	RegistrationInviteCodes                                            []string
 	Origins                                                            []string
 	RunMigrations, SecureCookies                                       bool
+	Retrieval                                                          *retrieval.Pipeline
 }
 
 func ConfigFromEnv() (Config, error) {
-	c := Config{Address: env("GO_ADDR", "127.0.0.1:8080"), MySQLDSN: os.Getenv("MYSQL_DSN"), MigrationDSN: os.Getenv("MYSQL_MIGRATION_DSN"), RedisURL: os.Getenv("REDIS_URL"), RabbitURL: os.Getenv("RABBITMQ_URL"), ServiceToken: os.Getenv("SERVICE_TOKEN"), JudgeURL: os.Getenv("JUDGE_URL"), JudgeToken: os.Getenv("JUDGE_TOKEN"), JudgeGoRuntime: os.Getenv("JUDGE_GO_RUNTIME"), JudgeJSRuntime: os.Getenv("JUDGE_JS_RUNTIME"), OTLPEndpoint: os.Getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")}
+	c := Config{Address: env("GO_ADDR", "127.0.0.1:8080"), MySQLDSN: os.Getenv("MYSQL_DSN"), MigrationDSN: os.Getenv("MYSQL_MIGRATION_DSN"), RedisURL: os.Getenv("REDIS_URL"), RabbitURL: os.Getenv("RABBITMQ_URL"), ServiceToken: os.Getenv("SERVICE_TOKEN"), JudgeURL: os.Getenv("JUDGE_URL"), JudgeToken: os.Getenv("JUDGE_TOKEN"), JudgeGoRuntime: os.Getenv("JUDGE_GO_RUNTIME"), JudgeJSRuntime: os.Getenv("JUDGE_JS_RUNTIME"), OTLPEndpoint: os.Getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"), EmailPublicURL: os.Getenv("EMAIL_PUBLIC_URL"), RegistrationInviteCode: os.Getenv("REGISTRATION_INVITE_CODE")}
+	for _, code := range strings.Split(os.Getenv("REGISTRATION_INVITE_CODES"), ",") {
+		if code = strings.TrimSpace(code); code != "" {
+			c.RegistrationInviteCodes = append(c.RegistrationInviteCodes, code)
+		}
+	}
+	if host := os.Getenv("SMTP_HOST"); host != "" || os.Getenv("SMTP_PORT") != "" || os.Getenv("SMTP_USERNAME") != "" || os.Getenv("SMTP_PASSWORD") != "" || os.Getenv("SMTP_FROM") != "" {
+		mailer, mailErr := emailplatform.NewSMTP(emailplatform.Config{Host: host, Port: os.Getenv("SMTP_PORT"), Username: os.Getenv("SMTP_USERNAME"), Password: os.Getenv("SMTP_PASSWORD"), From: os.Getenv("SMTP_FROM")})
+		if mailErr != nil {
+			return c, errors.New("invalid SMTP configuration")
+		}
+		if c.EmailPublicURL == "" {
+			return c, errors.New("EMAIL_PUBLIC_URL is required when SMTP is configured")
+		}
+		parsed, urlErr := url.Parse(c.EmailPublicURL)
+		if urlErr != nil || parsed.Host == "" || parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" || (parsed.Scheme != "https" && !(parsed.Scheme == "http" && (parsed.Hostname() == "localhost" || parsed.Hostname() == "127.0.0.1" || parsed.Hostname() == "::1"))) {
+			return c, errors.New("EMAIL_PUBLIC_URL must be HTTPS (HTTP is allowed only on loopback)")
+		}
+		c.EmailMailer = mailer
+	}
+	c.ModelCredentialEncryptionKey = os.Getenv("MODEL_CREDENTIAL_ENCRYPTION_KEY")
+	c.ModelCredentialPreviousEncryptionKey = os.Getenv("MODEL_CREDENTIAL_ENCRYPTION_KEY_PREVIOUS")
 	var err error
+	c.Retrieval, err = retrieval.PipelineFromEnv()
+	if err != nil {
+		return c, err
+	}
 	c.RunMigrations, err = strconv.ParseBool(env("RUN_MIGRATIONS", "false"))
 	if err != nil {
 		return c, errors.New("RUN_MIGRATIONS must be true or false")
@@ -82,7 +118,7 @@ func New(ctx context.Context, cfg Config, logger *slog.Logger) (*Runtime, error)
 	if cfg.MySQLDSN == "" || cfg.RedisURL == "" {
 		return nil, errors.New("MySQL and Redis configuration required")
 	}
-	api, err := app.New(app.Config{DatabaseDSN: cfg.MySQLDSN, MigrationDSN: cfg.MigrationDSN, RunMigrations: cfg.RunMigrations, ServiceToken: cfg.ServiceToken, AllowedOrigins: cfg.Origins, SecureCookies: cfg.SecureCookies})
+	api, err := app.New(app.Config{DatabaseDSN: cfg.MySQLDSN, MigrationDSN: cfg.MigrationDSN, RunMigrations: cfg.RunMigrations, ServiceToken: cfg.ServiceToken, AllowedOrigins: cfg.Origins, SecureCookies: cfg.SecureCookies, EmailMailer: cfg.EmailMailer, EmailPublicURL: cfg.EmailPublicURL, RegistrationInviteCode: cfg.RegistrationInviteCode, RegistrationInviteCodes: cfg.RegistrationInviteCodes, Retrieval: cfg.Retrieval})
 	if err != nil {
 		return nil, err
 	}
@@ -127,10 +163,15 @@ func New(ctx context.Context, cfg Config, logger *slog.Logger) (*Runtime, error)
 	sources := sourcePort{api: api, practice: practiceService}
 	practiceHandler := practice.New(api.Pool(), api.Authenticate, api)
 	memoryHandler := memory.New(api.Pool(), api.Authenticate, sources)
-	adminHandler := admin.New(api.Pool(), api.Authenticate)
+	adminHandler := admin.New(api.Pool(), api.Authenticate, cfg.Retrieval)
 	modelRunsHandler := modelregistry.New(api.Pool(), api.Authenticate, cfg.ServiceToken)
 	documentFilesHandler := documentfile.New(api.Pool(), api.Authenticate)
-	retrievalHandler := retrieval.New(api.Pool(), api.Authenticate, cfg.ServiceToken)
+	modelCredentialsHandler := modelcredential.New(api.Pool(), api.Authenticate, modelcredential.Options{EncryptionKey: cfg.ModelCredentialEncryptionKey, PreviousEncryptionKey: cfg.ModelCredentialPreviousEncryptionKey, ServiceToken: cfg.ServiceToken, ProviderBaseURLs: cfg.ModelProviderBaseURLs})
+	retrievalHandler := retrieval.New(api.Pool(), api.Authenticate, cfg.ServiceToken, cfg.Retrieval)
+	if cfg.Retrieval != nil && cfg.Retrieval.Dense != nil {
+		denseWorker := &knowledge.DenseWorker{DB: api.Pool(), Dense: cfg.Retrieval.Dense}
+		runtime.workers = append(runtime.workers, denseWorker.Run)
+	}
 	indexWorker := &knowledge.IndexWorker{DB: api.Pool()}
 	runtime.workers = append(runtime.workers, func(ctx context.Context) error { indexWorker.Run(ctx); return nil })
 	if email := os.Getenv("BOOTSTRAP_ADMIN_EMAIL"); email != "" {
@@ -224,6 +265,10 @@ func New(ctx context.Context, cfg Config, logger *slog.Logger) (*Runtime, error)
 		// the standard implicit 200 when writing a successful response body.
 		c.Status(http.StatusOK)
 		path := c.Request.URL.Path
+		if path == "/api/v1/me/model-config" || path == "/api/v1/internal/me/model-credential" {
+			modelCredentialsHandler.ServeHTTP(c.Writer, c.Request)
+			return
+		}
 		if strings.HasPrefix(path, "/api/v1/resumes/") && (strings.HasSuffix(path, "/file") || strings.HasSuffix(path, "/file/content")) {
 			documentFilesHandler.ServeHTTP(c.Writer, c.Request)
 			return
@@ -286,9 +331,13 @@ func (r *Runtime) guard(cfg Config) gin.HandlerFunc {
 				return
 			}
 		}
-		if c.Request.URL.Path == "/api/v1/auth/login" || c.Request.URL.Path == "/api/v1/auth/register" {
+		if c.Request.URL.Path == "/api/v1/auth/login" || c.Request.URL.Path == "/api/v1/auth/register" || c.Request.URL.Path == "/api/v1/auth/recover" || c.Request.URL.Path == "/api/v1/account/recovery-code" || strings.HasPrefix(c.Request.URL.Path, "/api/v1/auth/email-verification/") || strings.HasPrefix(c.Request.URL.Path, "/api/v1/auth/password-reset/") {
 			ip, _, _ := net.SplitHostPort(c.Request.RemoteAddr)
-			d, err := r.limiter.Allow(c.Request.Context(), "auth:ip:"+opaque(ip), 30, time.Minute, false)
+			limit := int64(30)
+			if strings.HasPrefix(c.Request.URL.Path, "/api/v1/auth/email-verification/") || strings.HasPrefix(c.Request.URL.Path, "/api/v1/auth/password-reset/") {
+				limit = 5
+			}
+			d, err := r.limiter.Allow(c.Request.Context(), "auth:ip:"+opaque(ip), limit, time.Minute, false)
 			if err != nil || !d.Allowed {
 				c.Header("Retry-After", "60")
 				c.AbortWithStatusJSON(429, gin.H{"error": gin.H{"code": "RATE_LIMITED", "message": "尝试过于频繁，请稍后重试"}})

@@ -11,7 +11,12 @@ import (
 
 	"careerlab/server/internal/modules/catalog"
 	"careerlab/server/internal/platform/judge"
+	"careerlab/server/internal/platform/telemetry"
 	mysqldriver "github.com/go-sql-driver/mysql"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/propagation"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+	"go.opentelemetry.io/otel/trace"
 )
 
 // This is an explicit protocol double. It never compiles or runs code and is
@@ -19,11 +24,13 @@ import (
 type integrationPort struct {
 	spec           judge.ExecutionSpec
 	submits, polls int
+	traceparent    string
 }
 
 func (p *integrationPort) Submit(ctx context.Context, spec judge.ExecutionSpec) (string, error) {
 	p.submits++
 	p.spec = spec
+	p.traceparent = telemetry.Traceparent(ctx)
 	return "private-external-token", nil
 }
 func (p *integrationPort) Status(ctx context.Context, token string) (judge.Result, error) {
@@ -49,6 +56,16 @@ func TestRemoteMySQLDurableDispatchResumesWithoutResubmit(t *testing.T) {
 	defer db.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
+	provider := sdktrace.NewTracerProvider()
+	previousProvider := otel.GetTracerProvider()
+	previousPropagator := otel.GetTextMapPropagator()
+	otel.SetTracerProvider(provider)
+	otel.SetTextMapPropagator(propagation.TraceContext{})
+	t.Cleanup(func() {
+		_ = provider.Shutdown(context.Background())
+		otel.SetTracerProvider(previousProvider)
+		otel.SetTextMapPropagator(previousPropagator)
+	})
 	if err = db.PingContext(ctx); err != nil {
 		t.Fatal("configured test MySQL unavailable")
 	}
@@ -111,7 +128,11 @@ func TestRemoteMySQLDurableDispatchResumesWithoutResubmit(t *testing.T) {
 	if _, err = tx.ExecContext(ctx, `INSERT INTO coding_attempts(id,submission_id,request_id,status,payload) VALUES(?,?,?,'QUEUED',?)`, attempt.ID, sid, attempt.RequestID, attemptPayload); err != nil {
 		t.Fatal(err)
 	}
-	if err = EnqueueTx(ctx, tx, attempt.ID); err != nil {
+	traceID, _ := trace.TraceIDFromHex("4bf92f3577b34da6a3ce929d0e0e4736")
+	parentSpanID, _ := trace.SpanIDFromHex("00f067aa0ba902b7")
+	traceparent := "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+	enqueueCtx := trace.ContextWithSpanContext(ctx, trace.NewSpanContext(trace.SpanContextConfig{TraceID: traceID, SpanID: parentSpanID, TraceFlags: trace.FlagsSampled}))
+	if err = EnqueueTx(enqueueCtx, tx, attempt.ID); err != nil {
 		t.Fatal(err)
 	}
 	if err = tx.Commit(); err != nil {
@@ -121,8 +142,15 @@ func TestRemoteMySQLDurableDispatchResumesWithoutResubmit(t *testing.T) {
 	if err = db.QueryRowContext(ctx, `SELECT COUNT(*) FROM coding_dispatch_jobs WHERE attempt_id=?`, attempt.ID).Scan(&count); err != nil || count != 1 {
 		t.Fatal("accepted attempt not atomically scheduled", err)
 	}
+	var storedTraceparent string
+	if err = db.QueryRowContext(ctx, `SELECT traceparent FROM coding_dispatch_jobs WHERE attempt_id=?`, attempt.ID).Scan(&storedTraceparent); err != nil || storedTraceparent != traceparent {
+		t.Fatalf("dispatch did not persist complete traceparent %q: %v", storedTraceparent, err)
+	}
 	if err = service.Step(ctx); err != nil {
 		t.Fatal(err)
+	}
+	if !telemetry.ValidTraceparent(port.traceparent) || !strings.HasPrefix(port.traceparent, "00-4bf92f3577b34da6a3ce929d0e0e4736-") || port.traceparent == traceparent {
+		t.Fatalf("dispatch worker did not create a child span: %q", port.traceparent)
 	}
 	var token, state string
 	if err = db.QueryRowContext(ctx, `SELECT external_token,state FROM coding_dispatch_jobs WHERE attempt_id=?`, attempt.ID).Scan(&token, &state); err != nil {

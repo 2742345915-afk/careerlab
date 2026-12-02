@@ -55,3 +55,11 @@ func TestChunksCoverLongChineseWithoutSplittingRunes(t *testing.T) {
 		t.Fatal("first content altered")
 	}
 }
+
+func TestChunksPreferDocumentStructureAndPreserveCode(t *testing.T) {
+	body := "# 受控组件\n状态由 React 管理。\n\n# 非受控组件\n使用 DOM。\n\n## 代码\n```ts\nconst title = '# not a heading';\n```"
+	parts := Chunks(body)
+	if len(parts) != 3 || !strings.Contains(parts[0], "受控组件") || !strings.Contains(parts[1], "非受控组件") || !strings.Contains(parts[2], "# not a heading") {
+		t.Fatalf("structured chunks split unexpectedly: %#v", parts)
+	}
+}

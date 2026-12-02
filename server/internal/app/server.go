@@ -13,6 +13,7 @@ import (
 	"time"
 
 	codingmodule "careerlab/server/internal/modules/coding"
+	"careerlab/server/internal/modules/retrieval"
 	"careerlab/server/internal/platform/store"
 )
 
@@ -26,12 +27,34 @@ func (e *APIError) Error() string             { return e.Code + ": " + e.Message
 func fail(status int, code, msg string) error { return &APIError{status, code, msg} }
 
 type Config struct {
-	DataPath, ServiceToken string
-	DatabaseDSN            string
-	MigrationDSN           string
-	RunMigrations          bool
-	AllowedOrigins         []string
-	SecureCookies          bool
+	DataPath, ServiceToken  string
+	DatabaseDSN             string
+	MigrationDSN            string
+	RegistrationInviteCode  string
+	RegistrationInviteCodes []string
+	EmailMailer             EmailMailer
+	EmailPublicURL          string
+	RunMigrations           bool
+	AllowedOrigins          []string
+	SecureCookies           bool
+	Retrieval               *retrieval.Pipeline
+}
+
+func (c Config) registrationInvites() []string {
+	values := make([]string, 0, len(c.RegistrationInviteCodes)+1)
+	if code := strings.TrimSpace(c.RegistrationInviteCode); code != "" {
+		values = append(values, code)
+	}
+	for _, code := range c.RegistrationInviteCodes {
+		if code = strings.TrimSpace(code); code != "" {
+			values = append(values, code)
+		}
+	}
+	return values
+}
+
+type EmailMailer interface {
+	Send(context.Context, string, string, string) error
 }
 type Server struct {
 	judge  *codingmodule.Service
@@ -144,6 +167,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 func (s *Server) route(pattern string, write, internal bool, fn handler) {
 	s.mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
+		r = r.WithContext(retrieval.WithPipeline(r.Context(), s.cfg.Retrieval))
 		var result any
 		action := func(d *Data) error {
 			u, err := s.user(r, d)
@@ -218,16 +242,26 @@ func (s *Server) allowAuth(r *http.Request) bool {
 	return bucket.Count <= 30
 }
 func (s *Server) routes() {
+	s.mux.HandleFunc("GET /api/v1/auth/options", func(w http.ResponseWriter, _ *http.Request) {
+		json.NewEncoder(w).Encode(map[string]bool{"emailVerificationEnabled": s.cfg.EmailMailer != nil, "emailPasswordRecoveryEnabled": s.cfg.EmailMailer != nil, "registrationInviteRequired": len(s.cfg.registrationInvites()) > 0})
+	})
 	s.mux.HandleFunc("GET /api/v1/health", func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{"status": "ok", "storage": s.StorageName(), "modelConfigured": false, "judgeConfigured": s.JudgeConfigured(), "version": "0.2.0"})
 	})
 	s.mux.HandleFunc("POST /api/v1/auth/register", s.register)
 	s.mux.HandleFunc("POST /api/v1/auth/login", s.login)
+	s.mux.HandleFunc("POST /api/v1/auth/recover", s.recoverAccount)
+	s.mux.HandleFunc("POST /api/v1/auth/email-verification/request", s.requestEmailVerification)
+	s.mux.HandleFunc("POST /api/v1/auth/email-verification/confirm", s.verifyEmail)
+	s.mux.HandleFunc("POST /api/v1/auth/password-reset/request", s.requestPasswordReset)
+	s.mux.HandleFunc("POST /api/v1/auth/password-reset/confirm", s.resetPasswordWithEmail)
 	s.mux.HandleFunc("POST /api/v1/auth/logout", s.logout)
+	s.mux.HandleFunc("POST /api/v1/account/recovery-code", s.createRecoveryCode)
 	s.mux.HandleFunc("DELETE /api/v1/account", s.deleteAccount)
 	s.route("GET /api/v1/me", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
 		return map[string]any{"user": publicUser(u)}, nil
 	})
+	s.dashboardRoutes()
 	s.resumeRoutes()
 	s.jobRoutes()
 	s.interviewRoutes()

@@ -3,6 +3,7 @@ package app
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -59,6 +60,17 @@ func deleteAccountData(d *Data, owner string, at time.Time) {
 	credential.Hash = ""
 	credential.Salt = ""
 	d.Users[owner] = credential
+	delete(d.RecoveryCodes, owner)
+	for key := range d.EmailTokens {
+		if strings.HasPrefix(key, owner+"\x00") {
+			delete(d.EmailTokens, key)
+		}
+	}
+	for key := range d.EmailTokens {
+		if strings.HasPrefix(key, owner+"\x00") {
+			delete(d.EmailTokens, key)
+		}
+	}
 	for key, session := range d.Sessions {
 		if session.UserID == owner {
 			delete(d.Sessions, key)

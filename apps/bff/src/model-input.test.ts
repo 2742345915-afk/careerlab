@@ -1,3 +1,4 @@
+import {withUserModelCredential} from './user-model.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -18,7 +19,7 @@ test('实际 provider 请求不包含未确认资料、内部哈希、回放记�
   question:{id:'question',groupId:'slot-0',text:'事务如何提交？',stage:'FOUNDATION',kind:'MAIN'},
   preferences:[{category:'GOAL',content:'已确认的练习目标',state:'ACTIVE',confirmedAt:'2026-01-01',ownerId:`${forbidden}_PREFERENCE_OWNER`,sources:[{id:`${forbidden}_PREFERENCE_SOURCE`}]},{category:'GOAL',content:`${forbidden}_UNCONFIRMED_MEMORY`,state:'PROPOSED',confirmedAt:null}],
   allowedEvidenceIds:['resume','job','confirmed-claim','turn',`${forbidden}_UNCONFIRMED_CLAIM`,`${forbidden}_UNCONFIRMED_REQUIREMENT`],
-  retrievalEvidence:{purpose:'MODEL',role:'QUESTION',strategy:'MYSQL_FULLTEXT_NGRAM_KEYWORD',items:[{id:'public-chunk',versionId:'public-version',documentId:'public-document',sourceId:'public-source',sourceVersion:2,version:1,title:'授权技术材料',contentType:'TECHNICAL',text:'AUTHORIZED_PUBLIC_REFERENCE',ordinal:0,originalUrl:'https://example.test/reference',hash:`${forbidden}_RETRIEVAL_HASH`,licenseEvidence:`${forbidden}_LICENSE`,score:7}]},
+  retrievalEvidence:{purpose:'MODEL',role:'QUESTION',strategy:'MYSQL_FULLTEXT_NGRAM_SPARSE_VECTOR_RRF',vectorAvailable:true,items:[{id:'public-chunk',versionId:'public-version',documentId:'public-document',sourceId:'public-source',sourceVersion:2,version:1,title:'授权技术材料',contentType:'TECHNICAL',text:'AUTHORIZED_PUBLIC_REFERENCE',ordinal:0,originalUrl:'https://example.test/reference',hash:`${forbidden}_RETRIEVAL_HASH`,licenseEvidence:`${forbidden}_LICENSE`,score:7,fusionScore:0.03,rankSources:['FULLTEXT','KEYWORD','SPARSE_VECTOR']}]},
   retrievalValidation:{packageHash:`${forbidden}_PACKAGE_HASH`,scope:`${forbidden}_PACKAGE_SCOPE`},
   groupEvidence:{'slot-0':{assigned:true,answered:true,skippedWithoutAnswer:false,allowedEvidence:{turn:true}}},
   selectedSubmission:{id:'selected-submission',language:'GO',code:'SELECTED_CODE',hash:`${forbidden}_CODE_HASH`,attempts:[{message:`${forbidden}_OTHER_ATTEMPT_OUTPUT`}]},
@@ -57,12 +58,13 @@ test('实际 provider 请求不包含未确认资料、内部哈希、回放记�
  const previous={MODEL_API_KEY:process.env.MODEL_API_KEY,MODEL_BASE_URL:process.env.MODEL_BASE_URL,MODEL_NAME:process.env.MODEL_NAME};
  try{
   server.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address!=='string');
-  Object.assign(process.env,{MODEL_API_KEY:'local-fixture-only',MODEL_BASE_URL:`http://127.0.0.1:${address.port}/v1`,MODEL_NAME:'local-privacy-fixture'});
+  await withUserModelCredential({provider:'OPENAI',apiKey:'local-fixture-only',baseURL:`http://127.0.0.1:${address.port}/v1`,model:'local-privacy-fixture',version:1},async()=>{},async()=>{
   const analyzed=await analyzeResume(context,'privacy-resume');assert.equal(analyzed.sourceHash,context.resume.hash);
   const proposed=await createPlan(context,'privacy-plan');assert.equal(proposed.inputPlanHash,context.interview.plan.hash);
   await planNextQuestion(context);await assistTraining(context,'privacy-training','FEEDBACK');
   const reviewed=await assessInterview(context,'privacy-review');assert.equal(reviewed.evidenceHash,context.evidenceHash);assert.equal(reviewed.planHash,context.planHash);
   assert.deepEqual(violations,[]);assert.equal(new Set(seen).size,5);
+ });
  }finally{
   for(const [key,value] of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value}
   server.closeAllConnections();await new Promise<void>(done=>server.close(()=>done()));

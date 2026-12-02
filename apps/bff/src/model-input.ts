@@ -26,7 +26,7 @@ export function resumeAnalysisInput(context:any){
 export function retrievalEvidence(context:any){
  const p=context.retrievalEvidence;
  if(p?.purpose!=='MODEL'||!Array.isArray(p.items))return {purpose:'MODEL',items:[]};
- return {purpose:'MODEL',role:p.role,strategy:p.strategy,vectorAvailable:false,items:p.items.slice(0,6).map((e:any)=>({id:e.id,versionId:e.versionId,documentId:e.documentId,sourceId:e.sourceId,sourceVersion:e.sourceVersion,version:e.version,title:e.title,contentType:e.contentType,text:e.text,ordinal:e.ordinal,originalUrl:e.originalUrl}))};
+ return {purpose:'MODEL',role:p.role,strategy:p.strategy,vectorAvailable:p.vectorAvailable===true,items:p.items.slice(0,6).map((e:any)=>({id:e.id,versionId:e.versionId,documentId:e.documentId,sourceId:e.sourceId,sourceVersion:e.sourceVersion,version:e.version,title:e.title,contentType:e.contentType,text:e.text,ordinal:e.ordinal,originalUrl:e.originalUrl}))};
 }
 export function confirmedPreferences(context:any){
  return (Array.isArray(context.preferences)?context.preferences:[]).filter((p:any)=>p.state==='ACTIVE'&&p.confirmedAt!=null).slice(0,20).map((p:any)=>({category:p.category,content:p.content}));

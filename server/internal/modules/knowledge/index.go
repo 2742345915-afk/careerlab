@@ -4,11 +4,17 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"math"
 	"time"
+
+	"careerlab/server/internal/modules/retrieval"
 )
 
 func nowUTC() time.Time { return time.Now().UTC() }
-func Chunks(body string) []string {
+
+var errCleanupSourceNotWithdrawn = errors.New("cleanup source is not withdrawn")
+
+func slidingChunks(body string) []string {
 	r := []rune(body)
 	items := []string{}
 	for start := 0; start < len(r); {
@@ -55,32 +61,43 @@ func (w *IndexWorker) Run(ctx context.Context) {
 func (w *IndexWorker) CleanupOne(parent context.Context) (worked bool, operationErr error) {
 	ctx, cancel := context.WithTimeout(parent, 10*time.Second)
 	defer cancel()
-	var id string
+	id, token, claimed, err := w.claimCleanup(ctx)
+	if err != nil || !claimed {
+		return false, err
+	}
 	defer func() {
-		if operationErr != nil && id != "" {
+		if operationErr != nil {
 			recordCtx, recordCancel := context.WithTimeout(context.WithoutCancel(parent), 3*time.Second)
 			defer recordCancel()
-			w.DB.ExecContext(recordCtx, `UPDATE knowledge_cleanup_jobs SET state='FAILED' WHERE source_id=? AND state='READY'`, id)
+			// Keep failure details bounded and non-sensitive. The operator can
+			// inspect logs separately; the admin API only needs a stable retry code.
+			code := "CLEANUP_FAILED"
+			if errors.Is(operationErr, errCleanupSourceNotWithdrawn) {
+				code = "SOURCE_NOT_WITHDRAWN"
+			}
+			w.DB.ExecContext(recordCtx, `UPDATE knowledge_cleanup_jobs SET state='FAILED',last_error=?,lease_until=NULL,lease_token=NULL WHERE source_id=? AND state='READY' AND lease_token=?`, code, id, token)
 		}
 	}()
-	err := w.DB.QueryRowContext(ctx, `SELECT source_id FROM knowledge_cleanup_jobs WHERE state='READY' ORDER BY requested_at LIMIT 1`).Scan(&id)
-	if err == sql.ErrNoRows {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
-	}
 	tx, err := w.DB.BeginTx(ctx, nil)
 	if err != nil {
-		return false, err
+		return true, err
 	}
 	defer tx.Rollback()
+	// Keep the source-before-job lock order used by withdrawal transactions.
 	source, err := loadSource(ctx, tx, id, true)
 	if err != nil {
 		return true, err
 	}
+	var currentToken sql.NullString
+	err = tx.QueryRowContext(ctx, `SELECT lease_token FROM knowledge_cleanup_jobs WHERE source_id=? AND state='READY' FOR UPDATE`, id).Scan(&currentToken)
+	if err == sql.ErrNoRows || (err == nil && (!currentToken.Valid || currentToken.String != token)) {
+		return false, nil
+	}
+	if err != nil {
+		return true, err
+	}
 	if source.State != "WITHDRAWN" {
-		return true, errors.New("cleanup source is not withdrawn")
+		return true, errCleanupSourceNotWithdrawn
 	}
 	if _, err = tx.ExecContext(ctx, `DELETE c FROM knowledge_chunks c JOIN knowledge_versions v ON v.id=c.version_id JOIN knowledge_documents d ON d.id=v.document_id WHERE d.source_id=?`, id); err != nil {
 		return true, err
@@ -94,13 +111,50 @@ func (w *IndexWorker) CleanupOne(parent context.Context) (worked bool, operation
 	if _, err = tx.ExecContext(ctx, `UPDATE knowledge_index_jobs j JOIN knowledge_versions v ON v.id=j.version_id JOIN knowledge_documents d ON d.id=v.document_id SET j.state='FAILED',j.last_error='SOURCE_WITHDRAWN',j.lease_until=NULL WHERE d.source_id=?`, id); err != nil {
 		return true, err
 	}
-	if _, err = tx.ExecContext(ctx, `UPDATE knowledge_cleanup_jobs SET state='DONE',completed_at=UTC_TIMESTAMP(6) WHERE source_id=?`, id); err != nil {
+	result, err := tx.ExecContext(ctx, `UPDATE knowledge_cleanup_jobs SET state='DONE',last_error='',completed_at=UTC_TIMESTAMP(6),lease_until=NULL,lease_token=NULL WHERE source_id=? AND state='READY' AND lease_token=?`, id, token)
+	if err != nil {
 		return true, err
+	}
+	if affected, affectedErr := result.RowsAffected(); affectedErr != nil || affected != 1 {
+		if affectedErr != nil {
+			return true, affectedErr
+		}
+		return true, errors.New("cleanup lease was lost")
 	}
 	if err = tx.Commit(); err != nil {
 		return true, err
 	}
 	return true, nil
+}
+
+func (w *IndexWorker) claimCleanup(ctx context.Context) (id, token string, claimed bool, err error) {
+	tx, err := w.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelReadCommitted})
+	if err != nil {
+		return "", "", false, err
+	}
+	defer tx.Rollback()
+	err = tx.QueryRowContext(ctx, `SELECT source_id FROM knowledge_cleanup_jobs WHERE state='READY' AND (lease_until IS NULL OR lease_until<UTC_TIMESTAMP(6)) ORDER BY requested_at,source_id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id)
+	if err == sql.ErrNoRows {
+		return "", "", false, tx.Commit()
+	}
+	if err != nil {
+		return "", "", false, err
+	}
+	token = ID("cleanup_claim")
+	result, err := tx.ExecContext(ctx, `UPDATE knowledge_cleanup_jobs SET lease_token=?,lease_until=DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 30 SECOND) WHERE source_id=? AND state='READY'`, token, id)
+	if err != nil {
+		return "", "", false, err
+	}
+	if affected, affectedErr := result.RowsAffected(); affectedErr != nil || affected != 1 {
+		if affectedErr != nil {
+			return "", "", false, affectedErr
+		}
+		return "", "", false, errors.New("cleanup job claim was lost")
+	}
+	if err = tx.Commit(); err != nil {
+		return "", "", false, err
+	}
+	return id, token, true, nil
 }
 
 // ProcessOne is bounded and holds no DB transaction while chunking. Its final
@@ -188,9 +242,25 @@ func (w *IndexWorker) commitChunks(ctx context.Context, snapshot Version, chunks
 	if _, err = tx.ExecContext(ctx, `DELETE FROM knowledge_chunks WHERE version_id=?`, v.ID); err != nil {
 		return err
 	}
+	termInsert, err := tx.PrepareContext(ctx, `INSERT INTO knowledge_chunk_terms(chunk_id,term_hash,weight,term_frequency) VALUES(?,?,?,?)`)
+	if err != nil {
+		return err
+	}
+	defer termInsert.Close()
 	for ordinal, body := range chunks {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO knowledge_chunks(id,version_id,ordinal,body) VALUES(?,?,?,?)`, ID("chunk"), v.ID, ordinal, body); err != nil {
+		chunkID := ID("chunk")
+		features, norm := retrieval.SparseVector(body)
+		length := 0
+		for _, feature := range features {
+			length += int(math.Round(math.Expm1(feature.Weight)))
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO knowledge_chunks(id,version_id,ordinal,body,vector_norm,term_count) VALUES(?,?,?,?,?,?)`, chunkID, v.ID, ordinal, body, norm, length); err != nil {
 			return err
+		}
+		for _, feature := range features {
+			if _, err = termInsert.ExecContext(ctx, chunkID, retrieval.VectorTermHash(feature.Term), feature.Weight, int(math.Round(math.Expm1(feature.Weight)))); err != nil {
+				return err
+			}
 		}
 	}
 	if _, err = tx.ExecContext(ctx, `UPDATE knowledge_versions SET index_status='READY' WHERE id=?`, v.ID); err != nil {

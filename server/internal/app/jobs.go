@@ -70,13 +70,31 @@ func jobLineage(j *Job) string {
 func (s *Server) jobRoutes() {
 	s.jobAnalysisRoutes()
 	s.route("GET /api/v1/jobs", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+		limit, cursor, paged, err := parsePage(r)
+		if err != nil {
+			return nil, err
+		}
 		items := []*Job{}
 		for _, j := range d.Jobs {
-			if j.OwnerID == u.ID && !j.Deleted {
+			if j.OwnerID == u.ID && !j.Deleted && isAfterPageCursor(j.CreatedAt, j.ID, cursor) {
 				items = append(items, j)
 			}
 		}
-		sort.Slice(items, func(a, b int) bool { return items[a].CreatedAt.After(items[b].CreatedAt) })
+		sort.Slice(items, func(a, b int) bool {
+			if items[a].CreatedAt.Equal(items[b].CreatedAt) {
+				return items[a].ID > items[b].ID
+			}
+			return items[a].CreatedAt.After(items[b].CreatedAt)
+		})
+		if paged {
+			var nextCursor string
+			if len(items) > limit {
+				last := items[limit-1]
+				nextCursor = encodePageCursor(last.CreatedAt, last.ID)
+				items = items[:limit]
+			}
+			return map[string]any{"items": items, "nextCursor": nextCursor}, nil
+		}
 		return map[string]any{"items": items}, nil
 	})
 	s.route("GET /api/v1/jobs/{id}", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {

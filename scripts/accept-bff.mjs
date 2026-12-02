@@ -9,7 +9,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {randomUUID} from 'node:crypto';
 import {consumeSSE} from '../packages/stream-client/src/index.ts';
 import {acceptanceEnvironment,safeDiagnostic} from './acceptance-env.mjs';
-import {structuredFixture} from './provider-fixture.mjs';
+import {fixtureAccount,structuredFixture} from './provider-fixture.mjs';
 
 // Real Go+BFF HTTP, with an explicit local provider test double. This verifies
 // contracts/persistence, not the quality or availability of a real model.
@@ -20,11 +20,16 @@ const scratch=resolve(args.get('--work-dir')||resolve(root,'.data/bff-acceptance
 const testDir=await mkdtemp(resolve(scratch,'run-'));
 const serviceEnvironment=acceptanceEnvironment(),accountEmail=`bff-${randomUUID()}@acceptance.test`;
 const serviceToken='local-bff-acceptance-service-token',origin='http://localhost:3001';
-const checks=[];const children=[];let bff,base,cookie;let modelCalls=0;let questionCalls=0;const modelRoles={};let waitingForModel;
+const primaryKey='contract-test-only',secondaryKey='contract-test-account-two',rotatedSecondaryKey='contract-test-account-two-rotated';
+const fixtureCredentials=new Map([[`Bearer ${primaryKey}`,'primary'],[`Bearer ${secondaryKey}`,'secondary'],[`Bearer ${rotatedSecondaryKey}`,'secondary-rotated']]);
+const credentialCalls={};
+const generationTimings=[];
+const checks=[];const children=[];let bff,base,goBase,cookie;let modelCalls=0;let questionCalls=0;const modelRoles={};let waitingForModel;
 let releaseModel;let pendingModel=false;
 const modelServer=createHTTPServer(async(req,res)=>{
   try {
   if(req.url!=='/v1/chat/completions'){res.writeHead(404).end();return}
+  const account=fixtureAccount(req,fixtureCredentials);credentialCalls[account]=(credentialCalls[account]??0)+1;
   let raw='';for await(const chunk of req)raw+=chunk;const body=JSON.parse(raw);
   const useTools=Boolean(body.tools?.length);assert.ok(useTools||body.response_format?.type==='json_schema','structured output schema is required');modelCalls++;
   const role=body.tools?.[0]?.function?.name??body.response_format?.json_schema?.name;
@@ -66,15 +71,30 @@ const modelServer=createHTTPServer(async(req,res)=>{
 async function port(){const s=createServer();s.listen(0,'127.0.0.1');await once(s,'listening');const p=s.address().port;await new Promise(done=>s.close(done));return p}
 async function launch(command,cmdArgs,env,ready){const child=spawn(command,cmdArgs,{cwd:root,env:{...process.env,...env},stdio:['ignore','pipe','pipe'],windowsHide:true});children.push(child);let logs='',spawnError;child.acceptanceLogs=()=>logs;for(const stream of [child.stdout,child.stderr]){stream.setEncoding('utf8');stream.on('data',text=>{logs=(logs+text).slice(-16000)})}child.on('error',e=>{spawnError=e});for(let n=0;n<600;n++){if(spawnError)throw new Error(safeDiagnostic(spawnError));if(child.exitCode!==null||child.signalCode!==null)throw new Error(safeDiagnostic(logs||'process exited'));try{const r=await fetch(ready,{signal:AbortSignal.timeout(500)});if(r.ok)return child}catch{}await delay(50)}throw new Error(safeDiagnostic(`server readiness failed: ${logs}`))}
 async function stop(child){if(!child||child.exitCode!==null||child.signalCode!==null)return;const ended=once(child,'close');child.kill('SIGTERM');await Promise.race([ended,delay(3000)]);if(child.exitCode===null&&child.signalCode===null){child.kill('SIGKILL');await ended}}
-async function request(method,path,body,status=200,extra={}){const r=await fetch(`${base}/api/v1${path}`,{method,headers:{'content-type':'application/json',Origin:origin,...(cookie?{cookie}:{}),...extra},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(10000)});const text=await r.text();assert.equal(r.status,status,`${method} ${path}: ${text}`);return {body:JSON.parse(text),response:r}}
-async function generation(id,body){const r=await fetch(`${base}/api/v1/interviews/${id}/generate`,{method:'POST',headers:{'content-type':'application/json',Origin:origin,cookie},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});assert.equal(r.status,200,await(r.ok?Promise.resolve(''):r.text()));assert.match(r.headers.get('content-type'),/text\/event-stream/);const events=[];await consumeSSE(r.body,event=>events.push(event));return events}
-async function startBFF(goUrl,modelUrl){const p=await port();base=`http://127.0.0.1:${p}`;bff=await launch(process.execPath,['apps/bff/dist/server.js'],{BFF_PORT:String(p),GO_API_URL:goUrl,SERVICE_TOKEN:serviceToken,ALLOWED_ORIGINS:origin,ENFORCE_SHARED_MODEL_QUOTA:'true',MODEL_API_KEY:modelUrl?'contract-test-only':'',MODEL_BASE_URL:modelUrl||'',MODEL_NAME:modelUrl?'local-contract-fixture':''},`${base}/health`)}
+async function request(method,path,body,status=200,extra={}){const r=await fetch(`${base}/api/v1${path}`,{method,headers:{...(body===undefined?{}:{'content-type':'application/json'}),Origin:origin,...(cookie?{cookie}:{}),...extra},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(10000)});const text=await r.text();assert.equal(r.status,status,`${method} ${path}: ${text}`);return {body:JSON.parse(text),response:r}}
+async function generation(id,body){
+ const started=Date.now(),timing={requestId:body.requestId,timeoutMs:30000,firstDeltaMs:null,totalMs:null,status:'running'};generationTimings.push(timing);
+ const events=[];
+ try{
+  const r=await fetch(`${base}/api/v1/interviews/${id}/generate`,{method:'POST',headers:{'content-type':'application/json',Origin:origin,cookie},body:JSON.stringify(body),signal:AbortSignal.timeout(timing.timeoutMs)});
+  assert.equal(r.status,200,await(r.ok?Promise.resolve(''):r.text()));assert.match(r.headers.get('content-type'),/text\/event-stream/);
+  await consumeSSE(r.body,event=>{events.push(event);if(event.event==='delta'&&timing.firstDeltaMs===null)timing.firstDeltaMs=Date.now()-started});timing.status=events.at(-1)?.event??'empty';return events;
+ }catch(error){timing.status='interrupted';throw new Error(`Generation fixture interrupted after events: ${events.map(event=>event.event).join(', ')}`,{cause:error})}
+ finally{timing.totalMs=Date.now()-started}
+}
+async function internalCredential(session,status=200,expectedVersion,includeToken=true){
+ const r=await fetch(`${goBase}/api/v1/internal/me/model-credential${expectedVersion===undefined?'':`?expectedVersion=${expectedVersion}`}`,{headers:{...(session?{cookie:session}:{}),...(includeToken?{'X-Service-Token':serviceToken}:{})},signal:AbortSignal.timeout(10000)});
+ assert.equal(r.status,status,'internal credential response status');return {body:await r.json(),response:r};
+}
+async function startBFF(goUrl,modelUrl){const p=await port();base=`http://127.0.0.1:${p}`;bff=await launch(process.execPath,['apps/bff/dist/server.js'],{BFF_PORT:String(p),GO_API_URL:goUrl,SERVICE_TOKEN:serviceToken,ALLOWED_ORIGINS:origin,ENFORCE_SHARED_MODEL_QUOTA:'true',MODEL_API_KEY:'global-environment-key-must-be-ignored',MODEL_BASE_URL:modelUrl,MODEL_NAME:'global-environment-model-must-be-ignored'},`${base}/health`)}
 let failure;
 try{
- const goPort=await port();const goUrl=`http://127.0.0.1:${goPort}`;
- await launch(resolve(args.get('--binary')),[],{...serviceEnvironment,GO_ADDR:`127.0.0.1:${goPort}`,SERVICE_TOKEN:serviceToken,ALLOWED_ORIGINS:origin},`${goUrl}/api/v1/health`);
- await startBFF(goUrl);
+ modelServer.listen(0,'127.0.0.1');await once(modelServer,'listening');
+ const modelUrl=`http://127.0.0.1:${modelServer.address().port}/v1`,goPort=await port();goBase=`http://127.0.0.1:${goPort}`;
+ await launch(resolve(args.get('--binary')),[],{...serviceEnvironment,GO_ADDR:`127.0.0.1:${goPort}`,SERVICE_TOKEN:serviceToken,ALLOWED_ORIGINS:origin,MODEL_CREDENTIAL_ENCRYPTION_KEY:Buffer.alloc(32,0x4b).toString('base64'),CAREERLAB_BYOK_HTTP_FIXTURE:'true',BYOK_FIXTURE_BASE_URL:modelUrl},`${goBase}/api/v1/health`);
+ await startBFF(goBase,modelUrl);
  await request('POST','/interviews/no-session/generate',{requestId:'unauthenticated-request',expectedVersion:1},401);
+ await request('GET','/me/model-config',undefined,401);
  const health=(await request('GET','/health')).body;assert.equal(health.storage,'mysql');assert.equal(health.redisAvailable,true);
  const registration=await request('POST','/auth/register',{email:accountEmail,password:'bff-contract-test-password-123',name:'BFF本地验收'},201);cookie=registration.response.headers.get('set-cookie').split(';')[0];assert.match(cookie,/careerlab_session=/);
  const me=(await request('GET','/me')).body;assert.equal(me.user.email,accountEmail);
@@ -83,10 +103,30 @@ try{
  interview=(await request('POST',`/interviews/${interview.id}/plan/confirm`,{expectedVersion:interview.version,planHash:interview.plan.hash})).body;
  await request('GET',`/internal/interviews/${interview.id}/context`,undefined,403,{'X-Service-Token':serviceToken});
  checks.push({name:'BFF cookie forwarding, authentication, Origin and internal-service boundary',status:'passed'});
- const failed=await generation(interview.id,{requestId:'missing-model-request',expectedVersion:interview.version});assert.equal(failed.at(-1).event,'error');assert.equal(failed.at(-1).code,'MODEL_NOT_CONFIGURED');
- interview=(await request('GET',`/interviews/${interview.id}`)).body;assert.equal(interview.questions.length,0);assert.equal(interview.runs[failed[0].runId].status,'FAILED');
- checks.push({name:'Unconfigured model returns SSE error and durably fails its run without a fake question',status:'passed'});
- await stop(bff);modelServer.listen(0,'127.0.0.1');await once(modelServer,'listening');await startBFF(goUrl,`http://127.0.0.1:${modelServer.address().port}/v1`);
+ const emptyConfig=(await request('GET','/me/model-config')).body;assert.equal(emptyConfig.configured,false);assert.ok(emptyConfig.providers.some(provider=>provider.id==='OPENAI'));assert.equal(Object.hasOwn(emptyConfig,'apiKey'),false);
+ const missingKey=(await request('POST',`/interviews/${interview.id}/generate`,{requestId:'missing-model-request',expectedVersion:interview.version},503)).body;assert.equal(missingKey.error.code,'MODEL_KEY_REQUIRED');
+ assert.equal((await internalCredential(cookie,503)).body.error.code,'MODEL_KEY_REQUIRED');
+ await internalCredential(cookie,403,undefined,false);await internalCredential(undefined,401);
+ interview=(await request('GET',`/interviews/${interview.id}`)).body;assert.equal(interview.questions.length,0);assert.equal(Object.keys(interview.runs).length,0);assert.equal(modelCalls,0);
+ checks.push({name:'User credential required before a run is created; configured global environment key cannot enable AI and internal credentials require both session and service identity',status:'passed'});
+ await request('PUT','/me/model-config',{provider:'OPENAI',model:'local-fixture',apiKey:primaryKey});
+ const primaryConfig=(await request('GET','/me/model-config')).body;assert.equal(primaryConfig.configured,true);assert.equal(primaryConfig.provider,'OPENAI');assert.equal(primaryConfig.model,'local-fixture');assert.ok(primaryConfig.version>0);assert.equal(Object.hasOwn(primaryConfig,'apiKey'),false);assert.equal(JSON.stringify(primaryConfig).includes(primaryKey),false);
+ const primaryCredential=(await internalCredential(cookie,200,primaryConfig.version)).body;assert.equal(primaryCredential.apiKey,primaryKey);assert.equal(primaryCredential.baseURL,modelUrl);assert.equal(primaryCredential.model,'local-fixture');
+ await request('GET','/internal/me/model-credential',undefined,403,{'X-Service-Token':serviceToken});
+ const primaryCookie=cookie;
+ const secondaryRegistration=await request('POST','/auth/register',{email:`byok-two-${randomUUID()}@acceptance.test`,password:'bff-contract-test-password-123',name:'第二BYOK验收账号'},201);cookie=secondaryRegistration.response.headers.get('set-cookie').split(';')[0];
+ assert.equal((await request('GET','/me/model-config')).body.configured,false);assert.equal((await internalCredential(cookie,503)).body.error.code,'MODEL_KEY_REQUIRED');
+ await request('PUT','/me/model-config',{provider:'OPENAI',model:'local-fixture',apiKey:secondaryKey});
+ const secondaryConfig=(await request('GET','/me/model-config')).body;assert.equal(secondaryConfig.configured,true);assert.equal(JSON.stringify(secondaryConfig).includes(secondaryKey),false);assert.equal((await internalCredential(cookie,200,secondaryConfig.version)).body.apiKey,secondaryKey);
+ const secondaryResume=(await request('POST','/resumes',{name:'第二账号专用资料',text:'第二账号验证自己的API Key，不能使用第一个账号的配置。',consent:true})).body;
+ await request('POST',`/resumes/${secondaryResume.id}/analyze`,{requestId:'secondary-own-key-analysis'});assert.equal(credentialCalls.secondary,1);
+ await request('PUT','/me/model-config',{provider:'OPENAI',model:'local-fixture',apiKey:rotatedSecondaryKey});
+ assert.equal((await internalCredential(cookie,409,secondaryConfig.version)).body.error.code,'MODEL_CREDENTIAL_CHANGED');
+ const rotatedConfig=(await request('GET','/me/model-config')).body;assert.ok(rotatedConfig.version>secondaryConfig.version);assert.equal((await internalCredential(cookie,200,rotatedConfig.version)).body.apiKey,rotatedSecondaryKey);
+ await request('DELETE','/me/model-config');assert.equal((await request('GET','/me/model-config')).body.configured,false);
+ const afterDeleteCalls=modelCalls;assert.equal((await request('POST',`/resumes/${secondaryResume.id}/analyze`,{requestId:'secondary-after-key-delete'},503)).body.error.code,'MODEL_KEY_REQUIRED');assert.equal(modelCalls,afterDeleteCalls);assert.equal((await internalCredential(cookie,503)).body.error.code,'MODEL_KEY_REQUIRED');
+ cookie=primaryCookie;assert.equal((await request('GET','/me/model-config')).body.configured,true);assert.equal((await internalCredential(cookie,200,primaryConfig.version)).body.apiKey,primaryKey);
+ checks.push({name:'Per-user BYOK configuration exposes redacted metadata only; two accounts use distinct credentials, rotation rejects stale versions, deletion blocks new AI, and the other account remains configured',status:'passed'});
  const resume=(await request('POST','/resumes',{name:'BFF替身资料',text:'我负责稳定轮次保存，并验证事务失败后的恢复。',consent:true})).body;
  const analyzed=(await request('POST',`/resumes/${resume.id}/analyze`,{requestId:'fixture-resume-analysis'})).body;
  assert.equal(analyzed.persisted,true);assert.equal(analyzed.resume.claims.length,0);assert.equal(analyzed.resume.analysis.claims[0].quote,resume.text);
@@ -181,7 +221,15 @@ try{
  assert.equal(hintReplay.replayed,true);assert.equal(modelCalls,hintCalls);assert.deepEqual(hintReplay.assistance,hinted.assistance);assert.deepEqual(hintReplay.interview.questions,trainingBefore.questions);
  for(const kind of ['REFERENCE','CLARIFY']){await request('POST',`/interviews/${training.id}/assistance`,{...hintBody,kind},409);assert.equal(modelCalls,hintCalls)}
  checks.push({name:'Training HINT persists assistance provenance through real Go+BFF/provider fixture without answering/advancing; exact replay and changed-kind conflicts avoid another provider call',status:'passed'});
+ const savedWithoutFutureKey=(await request('POST',`/interviews/${training.id}/turns`,{requestId:'answer-before-key-removal',expectedVersion:hintReplay.interview.version,intent:'ANSWER',text:'这个回答在移除模型Key后也应保留。'})).body;
+ await request('DELETE','/me/model-config');
+ const callsBeforeRemovedKey=modelCalls;
+ const blockedAcceptedRun=(await request('POST',`/interviews/${training.id}/generate`,{requestId:'answer-before-key-removal',expectedVersion:savedWithoutFutureKey.interview.version,runId:savedWithoutFutureKey.run.id},503)).body;assert.equal(blockedAcceptedRun.error.code,'MODEL_KEY_REQUIRED');
+ const preserved=(await request('GET',`/interviews/${training.id}`)).body;assert.equal(preserved.turns.length,1);assert.equal(preserved.turns[0].text,'这个回答在移除模型Key后也应保留。');assert.equal(preserved.runs[savedWithoutFutureKey.run.id].status,'FAILED');assert.equal(modelCalls,callsBeforeRemovedKey);
+ const ruleWithoutKey=(await request('POST',`/interviews/${training.id}/intent`,{requestId:'rule-without-model-key',expectedVersion:preserved.version,text:'再说一次问题'})).body;assert.equal(ruleWithoutKey.intent,'REPEAT');assert.equal(ruleWithoutKey.source,'RULE');assert.equal(modelCalls,callsBeforeRemovedKey);
+ const savedReviewWithoutKey=(await request('POST',`/interviews/${interview.id}/review`,{requestId:'fixture-reference-review'})).body;assert.equal(savedReviewWithoutKey.replayed,true);assert.equal(savedReviewWithoutKey.assessment.id,assessed.id);assert.equal(modelCalls,callsBeforeRemovedKey);
+ checks.push({name:'Removing a key fails an already accepted generation run while retaining the answer; deterministic intent and replay of persisted review remain available without calling AI',status:'passed'});
 }catch(error){failure=error}finally{releaseModel?.();for(const child of children.reverse())await stop(child);if(modelServer.listening){modelServer.closeAllConnections();await new Promise(done=>modelServer.close(done))}if(failure)await writeFile(resolve(testDir,'process-diagnostics.txt'),safeDiagnostic(children.map(c=>c.acceptanceLogs?.()??'').join('\n')));}
-const result={status:failure?'failed':'passed',completedAt:new Date().toISOString(),storage:'mysql',redis:true,scope:'Real local Go+BFF HTTP with real MySQL and isolated Redis test database; unconfigured-model failure and seven explicit local Agent provider roles, including formal clarification and training assistance. No external model, no Judge, no browser.',checks,modelFixtureCalls:modelCalls,fixtureRoles:modelRoles,processStopped:children.every(c=>c.exitCode!==null||c.signalCode!==null),...(failure?{error:safeDiagnostic(failure.stack??failure)}:{})};
+const result={status:failure?'failed':'passed',completedAt:new Date().toISOString(),storage:'mysql',redis:true,scope:'Real local Go+BFF HTTP with real MySQL and isolated Redis test database; per-user encrypted BYOK configuration, key isolation/rotation/deletion and eight explicit local Agent provider roles. Provider URL override exists only in the explicitly selected Go test binary. No external model, no Judge, no browser.',checks,modelFixtureCalls:modelCalls,fixtureRoles:modelRoles,fixtureCredentialAccounts:credentialCalls,generationTimings,processStopped:children.every(c=>c.exitCode!==null||c.signalCode!==null),...(failure?{error:safeDiagnostic(failure.stack??failure)}:{})};
 if(args.get('--output'))await writeFile(resolve(args.get('--output')),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
 if(failure)throw new Error(safeDiagnostic(failure.stack??failure));

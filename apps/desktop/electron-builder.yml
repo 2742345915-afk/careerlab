@@ -1,0 +1,17 @@
+appId: com.careerlab.desktop
+productName: CareerLab
+asar: true
+directories:
+  output: release
+files:
+  - dist/**
+  - renderer/**
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  runAfterFinish: true

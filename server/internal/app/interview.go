@@ -119,15 +119,33 @@ func (s *Server) interviewRoutes() {
 	// Queries also reclaim expired leases durably, so a BFF crash cannot leave the
 	// UI displaying an active run forever. This adapter is single-process only.
 	s.route("GET /api/v1/interviews", true, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+		limit, cursor, paged, err := parsePage(r)
+		if err != nil {
+			return nil, err
+		}
 		items := []*Interview{}
 		for _, v := range d.Interviews {
-			if v.OwnerID == u.ID && !v.Deleted {
+			if v.OwnerID == u.ID && !v.Deleted && isAfterPageCursor(v.CreatedAt, v.ID, cursor) {
 				expireRuns(v, time.Now().UTC())
 				items = append(items, v)
 			}
 		}
-		sort.Slice(items, func(a, b int) bool { return items[a].CreatedAt.After(items[b].CreatedAt) })
-		return map[string]any{"items": items}, nil
+		sort.Slice(items, func(a, b int) bool {
+			if items[a].CreatedAt.Equal(items[b].CreatedAt) {
+				return items[a].ID > items[b].ID
+			}
+			return items[a].CreatedAt.After(items[b].CreatedAt)
+		})
+		if !paged {
+			return map[string]any{"items": items}, nil
+		}
+		var nextCursor string
+		if len(items) > limit {
+			last := items[limit-1]
+			nextCursor = encodePageCursor(last.CreatedAt, last.ID)
+			items = items[:limit]
+		}
+		return map[string]any{"items": items, "nextCursor": nextCursor}, nil
 	})
 	s.route("GET /api/v1/interviews/{id}", true, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
 		i, err := ownedInterview(d, u.ID, r.PathValue("id"))
@@ -217,14 +235,52 @@ func (s *Server) interviewRoutes() {
 		i.TemplateVersion = frozen.TemplateVersion
 		i.OriginalMode = b.Mode
 		if b.CodingEnabled {
-			i.ProblemID = "original-missing-integer"
-			i.ProblemVersion = "problem-v1"
+			problemVersion := ""
 			published, err := catalog.ActiveProblemTx(r.Context(), d.sqlTx)
 			if err != nil {
 				return nil, fail(503, "CATALOG_UNAVAILABLE", "发布题目暂不可用，面试尚未创建")
 			}
 			if published.ID != "" {
-				i.ProblemVersion = published.ID
+				problemVersion = published.ID
+			}
+			var problems []catalog.Problem
+			if problemVersion != "" {
+				problems, err = catalog.ResolveProblemsTx(r.Context(), d.sqlTx, problemVersion)
+			} else {
+				problems, err = catalog.BuiltInProblems()
+			}
+			if err != nil || len(problems) == 0 {
+				return nil, fail(503, "CATALOG_UNAVAILABLE", "没有可用的已注册原创题目，面试尚未创建")
+			}
+			recent := make([]*Interview, 0, 5)
+			for _, other := range d.Interviews {
+				if other.OwnerID == u.ID && other.CodingEnabled && other.ProblemID != "" && !other.Deleted {
+					recent = append(recent, other)
+				}
+			}
+			sort.Slice(recent, func(a, b int) bool {
+				if recent[a].CreatedAt.Equal(recent[b].CreatedAt) {
+					return recent[a].ID > recent[b].ID
+				}
+				return recent[a].CreatedAt.After(recent[b].CreatedAt)
+			})
+			recentIDs := make([]string, 0, len(recent))
+			for n, other := range recent {
+				if n >= 5 {
+					break
+				}
+				recentIDs = append(recentIDs, other.ProblemID)
+			}
+			selection, selectErr := catalog.SelectProblem(problems, i.ID, b.Topics, b.Difficulty, recentIDs)
+			if selectErr != nil {
+				return nil, fail(503, "PROBLEM_UNAVAILABLE", "没有符合当前难度的已注册题目")
+			}
+			i.ProblemID = selection.Problem.ProblemID
+			i.ProblemSelectionFallback = selection.Fallback
+			if problemVersion == "" {
+				i.ProblemVersion = selection.Problem.ProtocolVersion
+			} else {
+				i.ProblemVersion = problemVersion
 			}
 		}
 		d.Interviews[i.ID] = i
@@ -441,14 +497,32 @@ func (s *Server) interviewRoutes() {
 	})
 	s.route("POST /api/v1/interviews/{id}/report", true, false, s.report)
 	s.route("GET /api/v1/reports", false, false, func(w http.ResponseWriter, r *http.Request, d *Data, u userRecord) (any, error) {
+		limit, cursor, paged, err := parsePage(r)
+		if err != nil {
+			return nil, err
+		}
 		items := []*Report{}
 		for _, v := range d.Reports {
-			if v.OwnerID == u.ID && visibleReport(d, v) {
+			if v.OwnerID == u.ID && visibleReport(d, v) && isAfterPageCursor(v.CreatedAt, v.ID, cursor) {
 				items = append(items, reportView(d, v))
 			}
 		}
-		sort.Slice(items, func(a, b int) bool { return items[a].CreatedAt.After(items[b].CreatedAt) })
-		return map[string]any{"items": items}, nil
+		sort.Slice(items, func(a, b int) bool {
+			if items[a].CreatedAt.Equal(items[b].CreatedAt) {
+				return items[a].ID > items[b].ID
+			}
+			return items[a].CreatedAt.After(items[b].CreatedAt)
+		})
+		if !paged {
+			return map[string]any{"items": items}, nil
+		}
+		var nextCursor string
+		if len(items) > limit {
+			last := items[limit-1]
+			nextCursor = encodePageCursor(last.CreatedAt, last.ID)
+			items = items[:limit]
+		}
+		return map[string]any{"items": items, "nextCursor": nextCursor}, nil
 	})
 	s.assessmentRoutes()
 }

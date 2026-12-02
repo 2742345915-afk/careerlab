@@ -1,7 +1,36 @@
 {
-  "checkedAt": "2026-11-14T04:42:57.048Z",
+  "checkedAt": "2026-11-14T12:44:49.560Z",
+  "status": "passed",
   "ownerLoginStatus": 200,
   "sessionIdentityStatus": 200,
+  "ownerModelConfigStatus": 200,
+  "ownerModelConfig": {
+    "configured": false,
+    "provider": "",
+    "model": "",
+    "keyHint": "",
+    "version": 0,
+    "providers": [
+      {
+        "id": "OPENAI",
+        "label": "OpenAI",
+        "baseURL": "https://api.openai.com/v1",
+        "defaultModel": "gpt-4o-mini"
+      },
+      {
+        "id": "DEEPSEEK",
+        "label": "DeepSeek",
+        "baseURL": "https://api.deepseek.com/v1",
+        "defaultModel": "deepseek-chat"
+      },
+      {
+        "id": "DASHSCOPE",
+        "label": "阿里云百炼",
+        "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "defaultModel": "qwen-plus"
+      }
+    ]
+  },
   "consoleCapabilitiesStatus": 200,
   "capabilities": {
     "items": [
@@ -26,6 +55,12 @@
     "status": "ok",
     "storage": "mysql",
     "version": "0.2.0"
+  },
+  "bffHealth": {
+    "status": "ok",
+    "modelConfigured": false,
+    "aiCredentialMode": "USER_API_KEY",
+    "userKeyRequired": true
   },
   "endpoints": [
     {
@@ -53,6 +88,9 @@
       "status": 200
     }
   ],
-  "scope": "Real configured business MySQL/Redis with RabbitMQ enabled after final source restart; HTTP only, no browser/model/Judge execution",
+  "mysqlRuntimeMode": "Direct mysqld process using the existing MySQL84 configuration and official configured datadir; no Windows service ACL was changed.",
+  "mysqlServiceStatus": "stopped",
+  "mysqlDatadirVerified": "C:/ProgramData/MySQL/MySQL Server 8.4/Data",
+  "scope": "Real configured business MySQL/Redis with RabbitMQ enabled after final application startup; HTTP only, no browser/model/Judge execution",
   "logoutStatus": 200
 }

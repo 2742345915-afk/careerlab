@@ -9,12 +9,34 @@ import (
 	"strings"
 	"testing"
 
+	"careerlab/server/internal/modules/codingprotocol"
 	"careerlab/server/internal/platform/judge"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/propagation"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func fixtureSpec() judge.ExecutionSpec {
 	code := "function missingInteger(nums) { return 1; }"
 	return judge.ExecutionSpec{AttemptID: "attempt-fixture", IdempotencyKey: "attempt-fixture", ProblemID: "original-missing-integer", ProblemVersion: "problem-v1", Language: "JAVASCRIPT", Code: code, CodeHash: digest([]byte(code)), Kind: "SAMPLE", RuntimeVersion: "node-fixture", TestSetVersion: "missing-integer-sample-v1", ComparatorVersion: "json-integer-exact-v1", Driver: jsDriver, Tests: []judge.Test{{Input: []int{0, 2, 2, 4}, Expected: 1}, {Input: []int{1, 2, 3}, Expected: 0}, {Input: []int{}, Expected: 0}}, Limits: judge.Limits{CPUTimeMS: 2000, WallTimeMS: 5000, MemoryKiB: 262144, Processes: 16, FilesBytes: 1048576, OutputBytes: 4096}}
+}
+
+func TestGatewayAcceptsOnlyRegisteredProtocolVariants(t *testing.T) {
+	cfg := Config{GoRuntime: "go-fixture", JavaScriptRuntime: "node-fixture"}
+	for _, definition := range codingprotocol.All() {
+		for _, language := range []string{"GO", "JAVASCRIPT"} {
+			code, _ := definition.Template(language)
+			driver, _ := definition.Driver(language)
+			tests, testSet, _ := definition.Tests("FORMAL")
+			runtime := cfg.GoRuntime
+			if language == "JAVASCRIPT" { runtime = cfg.JavaScriptRuntime }
+			spec := judge.ExecutionSpec{AttemptID: "attempt-" + definition.ID, IdempotencyKey: "attempt-" + definition.ID, ProblemID: definition.ID, ProblemVersion: "catalog-snapshot-123", ProtocolVersion: definition.Version, Language: language, Code: code, CodeHash: digest([]byte(code)), Kind: "FORMAL", RuntimeVersion: runtime, TestSetVersion: testSet, ComparatorVersion: definition.ComparatorVersion, Driver: driver, Tests: tests, Limits: definition.Limits}
+			if err := validate(spec, cfg); err != nil { t.Fatalf("%s/%s: %v", definition.ID, language, err) }
+			spec.Driver = spec.Driver + "\n"
+			if err := validate(spec, cfg); err == nil { t.Fatalf("modified %s driver accepted", definition.ID) }
+		}
+	}
 }
 func TestRejectsModifiedLimitsDriverRuntimeAndTests(t *testing.T) {
 	cfg := Config{GoRuntime: "go-fixture", JavaScriptRuntime: "node-fixture"}
@@ -69,6 +91,35 @@ func TestJudge0RequestContainsOneInputAndEnforcesLimits(t *testing.T) {
 	}
 	if strings.Contains(string(stdin), "expected") {
 		t.Fatal("hidden expected output entered sandbox")
+	}
+}
+
+func TestJudge0RequestInjectsTraceparent(t *testing.T) {
+	provider := sdktrace.NewTracerProvider()
+	previousProvider := otel.GetTracerProvider()
+	previousPropagator := otel.GetTextMapPropagator()
+	otel.SetTracerProvider(provider)
+	otel.SetTextMapPropagator(propagation.TraceContext{})
+	t.Cleanup(func() {
+		_ = provider.Shutdown(context.Background())
+		otel.SetTracerProvider(previousProvider)
+		otel.SetTextMapPropagator(previousPropagator)
+	})
+	var received string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		received = r.Header.Get("traceparent")
+		_, _ = w.Write([]byte(`{"token":"fixture-token-123"}`))
+	}))
+	defer server.Close()
+	g := &Gateway{cfg: Config{Judge0URL: server.URL, JavaScriptLanguageID: 63}, http: server.Client()}
+	traceID, _ := trace.TraceIDFromHex("4bf92f3577b34da6a3ce929d0e0e4736")
+	spanID, _ := trace.SpanIDFromHex("00f067aa0ba902b7")
+	ctx := trace.ContextWithSpanContext(context.Background(), trace.NewSpanContext(trace.SpanContextConfig{TraceID: traceID, SpanID: spanID, TraceFlags: trace.FlagsSampled}))
+	if _, err := g.submitTest(ctx, fixtureSpec(), 0); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(received, "00-4bf92f3577b34da6a3ce929d0e0e4736-") || strings.HasSuffix(received, "-00f067aa0ba902b7-01") {
+		t.Fatalf("Judge0 traceparent = %q, expected a child span", received)
 	}
 }
 func TestTrustedComparatorAndBoundedResultNeverReturnHiddenOutput(t *testing.T) {

@@ -1,4 +1,4 @@
-import { list, post, request } from './index';
+import { list, pagedList, post, request, type Page } from './index';
 
 export interface Registration { id: string; sessionId: string; userId: string; status: string; queueOrder: number; autoPromote: boolean; version: number; createdAt: string; updatedAt: string }
 export interface PracticeSession { id: string; organizerId: string; title: string; startsAt: string; endsAt: string; registrationDeadline: string; capacity: number; visibility: 'PRIVATE'|'PUBLIC'; participantRole: string; location: string; meetingUrl: string; status: string; version: number; createdAt: string; confirmedCount: number; registration?: Registration }
@@ -11,7 +11,7 @@ export interface MemoryInput { requestId: string; category: MemoryEntry['categor
 export interface NotificationMessage { id: string; eventId: string; kind: string; aggregateId: string; aggregateVersion: number; readAt: string|null; createdAt: string }
 const put = <T>(path: string, value: unknown) => request<T>(path, { method: 'PUT', body: JSON.stringify(value) });
 export const collaboration = {
-  practices: () => list<PracticeSession>('/practices'), practice: (id: string) => request<PracticeSession>(`/practices/${id}`),
+  practices: () => list<PracticeSession>('/practices'), practicePage: (cursor = '', limit = 50): Promise<Page<PracticeSession>> => pagedList<PracticeSession>('/practices', cursor, limit), practice: (id: string) => request<PracticeSession>(`/practices/${id}`),
   create: (input: PracticeInput) => post<PracticeSession>('/practices', input),
   update: (id: string, input: PracticeInput & {expectedVersion: number; confirmAffected: boolean}) => put<PracticeSession>(`/practices/${id}`, input),
   command: <T=PracticeSession>(id: string, action: string, input: Record<string, unknown>) => post<T>(`/practices/${id}/${action}`, input),

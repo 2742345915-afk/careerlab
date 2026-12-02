@@ -1,26 +1,21 @@
 {
-  "checkedAt": "2026-11-14T05:48:14.178Z",
   "status": "passed",
-  "scope": "Full Go suite with real isolated MySQL/Redis/RabbitMQ credentials. No real Judge/model/browser.",
-  "durationMs": 38108,
-  "passedTests": 93,
-  "skippedTests": [],
-  "failed": [],
-  "checks": [
-    {
-      "command": "vet ./...",
-      "exitCode": 0,
-      "durationMs": 1981
-    },
-    {
-      "command": "build -o C:/Users/lin/Documents/Codex/2026-11-13/gen/work/careerlab-delivery-api.exe ./cmd/api",
-      "exitCode": 0,
-      "durationMs": 1934
-    },
-    {
-      "command": "build -o C:/Users/lin/Documents/Codex/2026-11-13/gen/work/judge-gateway.exe ./cmd/judge-gateway",
-      "exitCode": 0,
-      "durationMs": 1584
-    }
-  ]
+  "command": "go test ./... -p 1 -count=1",
+  "scope": "Full Go suite with isolated MySQL/Redis and dedicated RabbitMQ test vhost",
+  "testCompletedAt": "2026-11-15T03:26:51.322+08:00",
+  "checkedAt": "2026-11-14T19:26:51.3222532Z",
+  "testCasesRun": 122,
+  "testCasesPassed": 122,
+  "testCasesSkipped": 0,
+  "testCasesFailed": 0,
+  "passingTestEvents": 122,
+  "packagePassEvents": 21,
+  "packagesWithoutTestFiles": 9,
+  "goVet": "passed",
+  "builds": "passed",
+  "externalModel": "not run",
+  "judgeSandbox": "not run",
+  "browser": "not run",
+  "rawJsonl": "go-test-final-serial.jsonl",
+  "rawSummary": "go-test-final-serial-summary.json"
 }

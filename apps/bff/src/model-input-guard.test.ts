@@ -1,3 +1,4 @@
+import {withUserModelCredential} from './user-model.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -16,9 +17,10 @@ test('资料在首次模型请求后撤回，schema修正前重新检查并拒�
  const previous={MODEL_API_KEY:process.env.MODEL_API_KEY,MODEL_BASE_URL:process.env.MODEL_BASE_URL,MODEL_NAME:process.env.MODEL_NAME};
  try{
   server.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address!=='string');
-  Object.assign(process.env,{MODEL_API_KEY:'local-guard-fixture-only',MODEL_BASE_URL:`http://127.0.0.1:${address.port}/v1`,MODEL_NAME:'local-guard-fixture'});
+  await withUserModelCredential({provider:'OPENAI',apiKey:'local-guard-fixture-only',baseURL:`http://127.0.0.1:${address.port}/v1`,model:'local-guard-fixture',version:1},async()=>{},async()=>{
   await assert.rejects(withModelInputGuard(async()=>{if(++checks>1)throw new Error('SOURCE_UNAVAILABLE');},()=>runStructuredAgent('guard_fixture','guard-fixture-v1',z.object({value:z.number()}),'Return the requested structure.',{text:'explicit test fixture'})),/SOURCE_UNAVAILABLE/);
   assert.equal(checks,2);assert.equal(calls,1);
+ });
  }finally{
   for(const [key,value] of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}
   server.closeAllConnections();await new Promise<void>(done=>server.close(()=>done()));
@@ -36,10 +38,11 @@ test('SDK结构错误仅允许一次修正，持续失败后无第三次provider
  const previous={MODEL_API_KEY:process.env.MODEL_API_KEY,MODEL_BASE_URL:process.env.MODEL_BASE_URL,MODEL_NAME:process.env.MODEL_NAME};
  try{
   server.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address!=='string');
-  Object.assign(process.env,{MODEL_API_KEY:'local-guard-fixture-only',MODEL_BASE_URL:`http://127.0.0.1:${address.port}/v1`,MODEL_NAME:'local-guard-fixture'});
+  await withUserModelCredential({provider:'OPENAI',apiKey:'local-guard-fixture-only',baseURL:`http://127.0.0.1:${address.port}/v1`,model:'local-guard-fixture',version:1},async()=>{},async()=>{
   const invoke=()=>runStructuredAgent('bounded_fixture','bounded-fixture-v1',z.object({value:z.number()}),'Return the requested structure.',{text:'explicit test fixture'});
   const repaired=await invoke();assert.equal(repaired.result.value,7);assert.equal(calls,2);
   validAfterRepair=false;calls=0;await assert.rejects(invoke(),/INVALID_MODEL_OUTPUT/);assert.equal(calls,2);
+ });
  }finally{
   for(const [key,value] of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}
   server.closeAllConnections();await new Promise<void>(done=>server.close(()=>done()));

@@ -9,4 +9,6 @@ type API interface {
 	Login(context.Context, Login) (Authentication, error)
 	Authenticate(context.Context, string) (User, error)
 	Logout(context.Context, string) error
+	CreateRecoveryCode(context.Context, string, string) (string, error)
+	Recover(context.Context, Recovery) error
 }

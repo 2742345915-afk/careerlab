@@ -1,7 +1,8 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
+const desktopBuild = process.env.CAREERLAB_DESKTOP_BUILD === '1';
 export default defineConfig({
-  output: { assetPrefix: 'auto' }, plugins: [pluginReact()], html: { title: 'CareerLab · AI 模拟面试' },
+  output: { assetPrefix: desktopBuild ? '/remotes/interview/' : 'auto' }, plugins: [pluginReact()], html: { title: 'CareerLab · AI 模拟面试' },
   server: { host: '127.0.0.1', port: 3003, strictPort: true, headers: { 'Access-Control-Allow-Origin': 'http://localhost:3001' }, proxy: { '/api': { target: 'http://127.0.0.1:3000', changeOrigin: false } } },
   dev: { assetPrefix: 'http://localhost:3003/', lazyCompilation: false },
   moduleFederation: { options: {

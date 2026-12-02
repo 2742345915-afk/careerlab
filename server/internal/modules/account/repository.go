@@ -7,6 +7,8 @@ type Reader interface {
 	FindByEmail(email string) (Credential, bool)
 	FindByID(id string) (Credential, bool)
 	FindSession(tokenHash string) (Session, bool)
+	FindRecoveryCode(email string) (Credential, RecoveryCode, bool)
+	FindEmailTokenByDigest(digest, kind string) (Credential, EmailToken, bool)
 }
 
 type Writer interface {
@@ -14,6 +16,11 @@ type Writer interface {
 	SaveCredential(Credential)
 	SaveSession(tokenHash string, session Session)
 	DeleteSession(tokenHash string)
+	SaveRecoveryCode(userID string, code RecoveryCode)
+	DeleteRecoveryCode(userID string)
+	DeleteSessionsByUser(userID string)
+	SaveEmailToken(userID string, token EmailToken)
+	DeleteEmailToken(userID, kind string)
 }
 
 // Repository executes short read/write transactions. An Update error must roll

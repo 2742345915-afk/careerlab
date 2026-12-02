@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "completedAt": "2026-11-14T04:42:57.029Z",
+  "completedAt": "2026-11-14T06:04:47.251Z",
   "scope": "Read-only local HTTP assets, dependency availability, JSX module factories and same-origin API proxy. No browser execution, rendering or end-user flow acceptance.",
   "checks": [
     {

@@ -32,6 +32,13 @@ func TestMySQLAccountDeletionCleansPrivateCopiesAndPreservesOtherParticipants(t 
 		}
 		for _, uid := range users {
 			for _, q := range []string{`DELETE s FROM memory_sources s JOIN memory_entries m ON m.id=s.entry_id WHERE m.owner_id=?`, `DELETE FROM memory_entries WHERE owner_id=?`, `DELETE FROM memory_summaries WHERE owner_id=?`, `DELETE FROM memory_requests WHERE actor_id=?`, `DELETE FROM practice_requests WHERE actor_id=?`, `DELETE FROM account_users WHERE id=?`} {
+				if q == `DELETE FROM account_users WHERE id=?` {
+					// Notifications can target another participant after the
+					// organizer is erased; remove delivery copies before users.
+					if _, err := db.ExecContext(clean, `DELETE FROM notification_notifications WHERE recipient_id=?`, uid); err != nil {
+						t.Error(err)
+					}
+				}
 				if _, err := db.ExecContext(clean, q, uid); err != nil {
 					t.Error(err)
 				}

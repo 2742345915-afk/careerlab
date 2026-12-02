@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-15T09:52:12.2611206+08:00",
+  "command": "go test -json ./... -p 1 -count=1",
+  "exitCode": 0,
+  "testCasesRun": 150,
+  "testCasesPassed": 150,
+  "testCasesFailed": 0,
+  "testCasesSkipped": 0,
+  "packagePassEvents": 24,
+  "packagesWithoutTestFiles": 9,
+  "mysql": "isolated MySQL 8.4 127.0.0.1:3311 with dedicated business and key-rotation schemas",
+  "redis": "authenticated isolated Redis DB 14",
+  "rabbit": "dedicated RabbitMQ careerlab_test vhost",
+  "failures": [],
+  "rawOutput": "go-test-v1-final-full-20261115.jsonl",
+  "staticChecks": {
+    "goVet": "passed",
+    "goBuild": "passed: ./cmd/api ./cmd/judge-gateway ./cmd/openapi-gate ./cmd/rotate-model-credentials"
+  }
+}

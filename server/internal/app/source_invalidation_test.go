@@ -164,7 +164,7 @@ func TestMySQLSourceRevocationClearsDerivedMemoryAtomically(t *testing.T) {
 		_ = tx.Rollback()
 		t.Fatal(err)
 	}
-	before, err := readCore(ctx, q)
+	before, err := readCore(ctx, tx, q)
 	if err != nil {
 		_ = tx.Rollback()
 		t.Fatal(err)

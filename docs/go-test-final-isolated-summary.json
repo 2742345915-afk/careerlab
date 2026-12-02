@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-14T19:22:34.6491876Z",
+  "exitCode": 1,
+  "testCasesRun": 119,
+  "testCasesPassed": 119,
+  "testCasesFailed": 1,
+  "testCasesSkipped": 2,
+  "packagePassEvents": 20,
+  "packagesWithoutTestFiles": 9,
+  "mysql": "temporary isolated MySQL 8.4 on 127.0.0.1:3311/careerlab_acceptance_test",
+  "redis": "127.0.0.1:6379/15",
+  "rabbit": "dedicated configured test vhost"
+}
